@@ -208,14 +208,14 @@ export function App() {
             <td data-fit>EX-1042</td>
             <td>佐藤 美咲</td>
             <td data-numeric>¥12,800</td>
-            <td data-fit><Badge variant="warning">承認待ち</Badge></td>
+            <td data-fit><Badge tone="warning">承認待ち</Badge></td>
           </tr>
           <tr data-selected="">
             <td><Checkbox defaultChecked aria-label="EX-1041 を選択" /></td>
             <td data-fit>EX-1041</td>
             <td>田中 健太</td>
             <td data-numeric>¥3,240</td>
-            <td data-fit><Badge variant="success">承認済み</Badge></td>
+            <td data-fit><Badge tone="success">承認済み</Badge></td>
           </tr>
         </tbody>
       </Table>
@@ -409,8 +409,8 @@ export function App() {
         <Button variant="outline">キャンセル</Button>
         <Button variant="ghost">あとで</Button>
         <Button variant="danger" size="sm">削除</Button>
-        <Badge variant="success">公開中</Badge>
-        <Badge variant="warning">承認待ち</Badge>
+        <Badge tone="success">公開中</Badge>
+        <Badge tone="warning">承認待ち</Badge>
       </Group>
 
       <h2 style={h2}>Field（Ark）</h2>

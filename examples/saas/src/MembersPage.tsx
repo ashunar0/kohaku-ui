@@ -29,7 +29,7 @@ type State = "active" | "invited" | "suspended"
 
 const roleLabel: Record<Role, string> = { admin: "管理者", approver: "承認者", member: "一般" }
 const stateLabel: Record<State, string> = { active: "有効", invited: "招待中", suspended: "利用停止" }
-const stateVariant = { active: "success", invited: "info", suspended: undefined } as const
+const stateTone = { active: "success", invited: "info", suspended: undefined } as const
 
 type Member = { id: string; name: string; email: string; dept: string; role: Role; state: State; lastLogin: string | null }
 
@@ -126,7 +126,7 @@ export function MembersPage() {
                 <td>{m.email}</td>
                 <td>{m.dept}</td>
                 <td data-fit>{roleLabel[m.role]}</td>
-                <td data-fit><Badge variant={stateVariant[m.state]}>{stateLabel[m.state]}</Badge></td>
+                <td data-fit><Badge tone={stateTone[m.state]}>{stateLabel[m.state]}</Badge></td>
                 <td data-fit>{formatLogin(m.lastLogin)}</td>
                 <td data-fit>
                   <Menu.Root

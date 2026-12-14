@@ -27,7 +27,7 @@ import { expenses, formatDate, statusLabel, yen, type Status } from "./data"
 
 const PER_PAGE = 8
 
-const statusVariant: Record<Status, "warning" | "success" | "danger" | "neutral"> = {
+const statusTone: Record<Status, "warning" | "success" | "danger" | "neutral"> = {
   pending: "warning",
   approved: "success",
   rejected: "danger",
@@ -234,7 +234,7 @@ export function ExpensesPage() {
                 <td>{e.dept}</td>
                 <td>{e.category}</td>
                 <td data-numeric>{yen(e.amount)}</td>
-                <td data-fit><Badge variant={statusVariant[e.status]}>{statusLabel[e.status]}</Badge></td>
+                <td data-fit><Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge></td>
                 <td data-fit>
                   <Menu.Root
                     positioning={{ placement: "bottom-end" }}

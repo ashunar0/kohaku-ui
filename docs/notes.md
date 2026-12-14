@@ -2342,3 +2342,22 @@ kohaku に「数値の列は既定で中身の幅」を入れるかは未決（�
 - 幅は新しい属性を作らず、素の `style={{ width }}` で決める（割合でも rem でも）。考え方は table.css の先頭と
   Storybook の Columns に書いた: **空きは揃えの反対側に出る**
 - 勘定科目は app.css の CSS を消して属性に置き換え、見た目は同じ（スイッチの中心のずれ 0）。ほかの画面の列の幅は変わらない
+
+### Badge と Card をマークアップの契約（v0）に合わせた（2026-12-14）
+
+hisui と同じマークアップに CSS を当てて、読み込む CSS だけでデザインシステムを入れ替えられるかを試すため
+（取り決めは `docs/contract.md`）。見た目は変えていない。Storybook の Badge・Card と、Badge・Card を使う
+Table / Menu / Tag / Timeline / Spinner のストーリーで、直す前と後の computed style と矩形を light / dark で比べて差は 0。
+
+- **Badge の `variant` を `tone`（色の意味）と `emphasis`（塗り方）に分けた。** 1 つの variant に色と塗り方が
+  混ざっていた（accent だけ塗り、outline だけ線、ほかは淡い地）。既定は neutral の subtle
+- **accent の淡い地（tone="accent" だけ）は用意しない。** 近い色の `--kh-color-accent-subtle` は選択した行の帯の色で、
+  意味が違う。tone="accent" だけを渡すと neutral の見た目になる。必要になったら足す
+- **solid は accent だけ。** danger などの塗りのバッジは今の画面に無い
+- **props の型は契約の値をすべて受ける**（surface / plain なども）。kohaku が見た目を用意していない値は既定の見た目になる。
+  CSS を hisui に差し替えたとき、同じマークアップで hisui の値が使えるようにするため
+- **Card の子にも `data-scope="card"` を付けた。** 子孫セレクタ（`[data-kh="card"] [data-part="title"]`）をやめ、
+  要素単体で当てる。divided だけは root の状態を見るので子の結合子が残る（Card は Portal に飛ばないので困らない）
+- Card の子は `[data-scope]` になったので、`part.css` の土台（`font: inherit` など）が当たるようになった。
+  title・description は自分の CSS で上書きしているので見た目は同じ
+- Card の `data-emphasis` / `data-size` は用意していない（今の 1 種だけ）

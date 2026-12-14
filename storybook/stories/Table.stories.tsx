@@ -96,7 +96,7 @@ export const InList: Story = {
               </td>
               <td>{r.cat}</td>
               <td data-numeric>{r.amount}</td>
-              <td data-fit><Badge variant={r.v}>{r.status}</Badge></td>
+              <td data-fit><Badge tone={r.v}>{r.status}</Badge></td>
               <td data-fit><More label={`${r.id} の操作`} /></td>
             </tr>
           ))}

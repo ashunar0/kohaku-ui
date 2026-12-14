@@ -1,5 +1,8 @@
 @layer kohaku {
-  [data-kh="badge"] {
+  /* マークアップは docs/contract.md の取り決めどおり。
+     tone: accent / danger / warning / success / info（neutral は既定）
+     emphasis: subtle（既定）/ solid（accent だけ）/ outline */
+  [data-scope="badge"][data-part="root"] {
     --kh-badge-bg: var(--kh-color-neutral-soft);
     --kh-badge-fg: var(--kh-color-fg-body);
     /* 6px。スケール(4/8/12)の中間なので L3 に literal で持つ。
@@ -22,13 +25,18 @@
     white-space: nowrap;
   }
 
-  [data-kh="badge"][data-variant="accent"]  { --kh-badge-bg: var(--kh-color-accent);       --kh-badge-fg: var(--kh-color-accent-fg); }
-  [data-kh="badge"][data-variant="danger"]  { --kh-badge-bg: var(--kh-color-danger-soft);  --kh-badge-fg: var(--kh-color-danger-deep); }
-  [data-kh="badge"][data-variant="warning"] { --kh-badge-bg: var(--kh-color-warning-soft); --kh-badge-fg: var(--kh-color-warning-deep); }
-  [data-kh="badge"][data-variant="success"] { --kh-badge-bg: var(--kh-color-success-soft); --kh-badge-fg: var(--kh-color-success-deep); }
-  [data-kh="badge"][data-variant="info"]    { --kh-badge-bg: var(--kh-color-info-soft);    --kh-badge-fg: var(--kh-color-info-deep); }
+  [data-scope="badge"][data-part="root"][data-tone="danger"]  { --kh-badge-bg: var(--kh-color-danger-soft);  --kh-badge-fg: var(--kh-color-danger-deep); }
+  [data-scope="badge"][data-part="root"][data-tone="warning"] { --kh-badge-bg: var(--kh-color-warning-soft); --kh-badge-fg: var(--kh-color-warning-deep); }
+  [data-scope="badge"][data-part="root"][data-tone="success"] { --kh-badge-bg: var(--kh-color-success-soft); --kh-badge-fg: var(--kh-color-success-deep); }
+  [data-scope="badge"][data-part="root"][data-tone="info"]    { --kh-badge-bg: var(--kh-color-info-soft);    --kh-badge-fg: var(--kh-color-info-deep); }
 
-  [data-kh="badge"][data-variant="outline"] {
+  /* accent の淡い地は持たない（accent-subtle は選択の帯の色で、意味が違う）。塗りだけ */
+  [data-scope="badge"][data-part="root"][data-tone="accent"][data-emphasis="solid"] {
+    --kh-badge-bg: var(--kh-color-accent);
+    --kh-badge-fg: var(--kh-color-accent-fg);
+  }
+
+  [data-scope="badge"][data-part="root"][data-emphasis="outline"] {
     --kh-badge-bg: transparent;
     box-shadow: inset 0 0 0 1px var(--kh-color-border-strong);
   }

@@ -6,9 +6,13 @@ const meta = {
   component: Badge,
   args: { children: "公開中" },
   argTypes: {
-    variant: {
+    tone: {
       control: "inline-radio",
-      options: ["neutral", "outline", "accent", "danger", "warning", "success", "info"],
+      options: [undefined, "accent", "success", "warning", "danger", "info"],
+    },
+    emphasis: {
+      control: "inline-radio",
+      options: [undefined, "solid", "outline"],
     },
   },
 } satisfies Meta<typeof Badge>
@@ -18,16 +22,20 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
-export const Variants: Story = {
+/**
+ * tone は色の意味、emphasis は塗り方（docs/contract.md）。既定は neutral の subtle。
+ * solid は accent だけ用意している
+ */
+export const States: Story = {
   render: () => (
     <Group>
       <Badge>neutral</Badge>
-      <Badge variant="outline">outline</Badge>
-      <Badge variant="accent">accent</Badge>
-      <Badge variant="success">公開中</Badge>
-      <Badge variant="warning">承認待ち</Badge>
-      <Badge variant="danger">停止中</Badge>
-      <Badge variant="info">ベータ</Badge>
+      <Badge emphasis="outline">outline</Badge>
+      <Badge tone="accent" emphasis="solid">accent</Badge>
+      <Badge tone="success">公開中</Badge>
+      <Badge tone="warning">承認待ち</Badge>
+      <Badge tone="danger">停止中</Badge>
+      <Badge tone="info">ベータ</Badge>
     </Group>
   ),
 }

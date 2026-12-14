@@ -32,6 +32,26 @@ export const Elevated: Story = { args: { elevated: true } }
 /** 既定は余白で区切る。線が要るときだけ divided */
 export const Divided: Story = { args: { divided: true } }
 
+/** 既定（線だけ）/ elevated / divided を並べたもの */
+export const States: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(3, 1fr)", maxWidth: "60rem" }}>
+      {([["既定", {}], ["elevated", { elevated: true }], ["divided", { divided: true }]] as const).map(([name, props]) => (
+        <Card.Root key={name} {...props}>
+          <Card.Header>
+            <Card.Title>{name}</Card.Title>
+            <Card.Description>招待リンクは 7 日で失効します。</Card.Description>
+          </Card.Header>
+          <Card.Body style={{ fontSize: ".875rem" }}>メンバーは 12 人です。</Card.Body>
+          <Card.Footer>
+            <Button variant="outline" size="sm">招待リンクを発行</Button>
+          </Card.Footer>
+        </Card.Root>
+      ))}
+    </div>
+  ),
+}
+
 /** 実際の画面に組んだところ */
 export const InLayout: Story = {
   render: () => (
@@ -44,7 +64,7 @@ export const InLayout: Story = {
           <Card.Header>
             <Group>
               <Card.Title>{name as string}</Card.Title>
-              <Badge variant={v as "success"}>{label as string}</Badge>
+              <Badge tone={v as "success"}>{label as string}</Badge>
             </Group>
             <Card.Description>{desc as string}</Card.Description>
           </Card.Header>

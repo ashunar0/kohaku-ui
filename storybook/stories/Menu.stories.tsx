@@ -83,7 +83,7 @@ export const InTable: Story = {
           <tr key={id as string}>
             <td data-fit>{id as string}</td>
             <td>{cat as string}</td>
-            <td data-fit><Badge variant={v as "warning"}>{status as string}</Badge></td>
+            <td data-fit><Badge tone={v as "warning"}>{status as string}</Badge></td>
             <td data-fit>
               <Menu.Root positioning={{ placement: "bottom-end" }}>
                 <Menu.Trigger asChild>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
+/** docs/contract.md の軸。kohaku が見た目を用意している値は badge.css の先頭に書いてある */
 defineProps<{
-  variant?: "neutral" | "outline" | "accent" | "danger" | "warning" | "success" | "info"
+  tone?: "neutral" | "accent" | "success" | "danger" | "warning" | "info"
+  emphasis?: "solid" | "subtle" | "outline" | "surface" | "plain"
 }>()
 </script>
 
 <template>
-  <span data-kh="badge" :data-variant="variant"><slot /></span>
+  <span data-scope="badge" data-part="root" :data-tone="tone" :data-emphasis="emphasis"><slot /></span>
 </template>

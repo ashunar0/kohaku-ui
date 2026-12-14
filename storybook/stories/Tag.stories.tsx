@@ -37,8 +37,8 @@ export const WithBadge: Story = {
         <Tag type="部署" onRemove={() => {}}>営業部</Tag>
       </HStack>
       <HStack>
-        <Badge variant="warning">承認待ち</Badge>
-        <Badge variant="success">承認済み</Badge>
+        <Badge tone="warning">承認待ち</Badge>
+        <Badge tone="success">承認済み</Badge>
       </HStack>
     </HStack>
   ),

@@ -7,7 +7,7 @@ import { formatDate } from "./data"
 
 type Kind = "request" | "rejected" | "approved" | "system"
 const kindLabel: Record<Kind, string> = { request: "承認依頼", rejected: "差し戻し", approved: "承認", system: "お知らせ" }
-const kindVariant = { request: "warning", rejected: "danger", approved: "success", system: "neutral" } as const
+const kindTone = { request: "warning", rejected: "danger", approved: "success", system: "neutral" } as const
 
 export type Notice = { id: string; at: string; kind: Kind; text: string; ref?: string; unread: boolean }
 
@@ -60,7 +60,7 @@ export function NotificationsPage({ items, setItems }: { items: Notice[]; setIte
                   <tr key={n.id}>
                     <td data-fit><span className="notice-dot" data-unread={n.unread ? "" : undefined}>{n.unread ? <VisuallyHidden>未読</VisuallyHidden> : null}</span></td>
                     <td data-fit className="notice-at"><time dateTime={n.at}>{formatDate(n.at.slice(0, 10))} {n.at.slice(11)}</time></td>
-                    <td data-fit><Badge variant={kindVariant[n.kind]}>{kindLabel[n.kind]}</Badge></td>
+                    <td data-fit><Badge tone={kindTone[n.kind]}>{kindLabel[n.kind]}</Badge></td>
                     <td>
                       {n.text}
                       {n.ref ? (

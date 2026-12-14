@@ -17,14 +17,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const variant = { 完了: "success", 承認待ち: "warning", 差し戻し: "danger", 未着手: undefined } as const
+const tone = { 完了: "success", 承認待ち: "warning", 差し戻し: "danger", 未着手: undefined } as const
 
 /** 段階名とバッジの行は高さを 1 行に固定し、バッジを段階名の行の中心にそろえる（丸も同じ行の中心） */
-const row = (name: string, who: string, state: keyof typeof variant) => (
+const row = (name: string, who: string, state: keyof typeof tone) => (
   <>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", height: "1lh" }}>
       <span>{name}</span>
-      <Badge variant={variant[state]}>{state}</Badge>
+      <Badge tone={tone[state]}>{state}</Badge>
     </div>
     <span style={{ fontSize: "var(--kh-text-sm)", color: "var(--kh-color-fg-muted)" }}>{who}</span>
   </>

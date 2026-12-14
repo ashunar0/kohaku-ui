@@ -8,5 +8,5 @@ defineProps<{
 </script>
 
 <template>
-  <div data-kh="card" :data-elevated="elevated ? '' : undefined" :data-divided="divided ? '' : undefined"><slot /></div>
+  <div data-scope="card" data-part="root" :data-elevated="elevated ? '' : undefined" :data-divided="divided ? '' : undefined"><slot /></div>
 </template>

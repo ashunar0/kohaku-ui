@@ -202,8 +202,8 @@ export function ImportPage() {
                         )}
                       </td>
                       <td data-fit>
-                        {r.state === "imported" ? <Badge variant="neutral">取込済み</Badge> : null}
-                        {r.state === "error" ? <Badge variant="danger">{r.reason}</Badge> : null}
+                        {r.state === "imported" ? <Badge>取込済み</Badge> : null}
+                        {r.state === "error" ? <Badge tone="danger">{r.reason}</Badge> : null}
                       </td>
                     </tr>
                   ))}

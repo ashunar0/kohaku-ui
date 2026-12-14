@@ -18,7 +18,7 @@ import { expenses, formatDate, statusLabel, yen, type Expense, type Status } fro
 
 /* 申請の詳細と承認（#/expenses/<申請番号>）。説明の並び・承認の流れ・差し戻しの理由で kohaku の穴を探すための画面 */
 
-const statusVariant: Record<Status, "warning" | "success" | "danger" | undefined> = {
+const statusTone: Record<Status, "warning" | "success" | "danger" | undefined> = {
   pending: "warning",
   approved: "success",
   rejected: "danger",
@@ -35,7 +35,7 @@ const approverOf: Record<string, string> = {
 type Step = { name: string; who: string; state: "done" | "current" | "rejected" | "waiting"; date?: string }
 
 const stepLabel: Record<Step["state"], string> = { done: "完了", current: "承認待ち", rejected: "差し戻し", waiting: "未着手" }
-const stepVariant: Record<Step["state"], "success" | "warning" | "danger" | undefined> = {
+const stepTone: Record<Step["state"], "success" | "warning" | "danger" | undefined> = {
   done: "success", current: "warning", rejected: "danger", waiting: undefined,
 }
 
@@ -75,7 +75,7 @@ export function ExpenseDetailPage({ id }: { id: string }) {
       <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
         <HStack gap={3} wrap={false}>
           <h1 className="row-id">{e.id}</h1>
-          <Badge variant={statusVariant[e.status]}>{statusLabel[e.status]}</Badge>
+          <Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge>
         </HStack>
         {e.status === "pending" ? (
           <Actions>
@@ -139,7 +139,7 @@ export function ExpenseDetailPage({ id }: { id: string }) {
                 <Timeline.Item key={s.name} state={s.state}>
                   <div className="step-head">
                     <span>{s.name}</span>
-                    <Badge variant={stepVariant[s.state]}>{stepLabel[s.state]}</Badge>
+                    <Badge tone={stepTone[s.state]}>{stepLabel[s.state]}</Badge>
                   </div>
                   <span className="muted">{s.who}{s.date ? `・${formatDate(s.date)}` : ""}</span>
                 </Timeline.Item>
