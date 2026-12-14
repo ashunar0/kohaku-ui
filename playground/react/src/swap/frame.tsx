@@ -241,6 +241,19 @@ function Page() {
         </div>
       </Section>
 
+      <Section title="Stack の中の文字組み（周りは 12px・行間 1.2）">
+        <div data-testid="small-region" style={{ fontSize: 12, lineHeight: 1.2, fontFamily: "serif" }}>
+          <Stack direction="row" gap="sm" align="start">
+            <span data-testid="text-in-stack">Stack の中の素の文字は周りのまま（12px・serif）</span>
+            <Badge tone="info">Badge</Badge>
+            <Card.Root data-testid="card-in-stack" style={{ width: 240 }}>
+              <Card.Header><Card.Title>Stack の中の Card</Card.Title></Card.Header>
+              <Card.Body>起点として自分の文字組みを持つ</Card.Body>
+            </Card.Root>
+          </Stack>
+        </div>
+      </Section>
+
       <Section title="Icon — size と、文の中（指定なしは 1em）">
         <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
           {sizes.map((s) => (

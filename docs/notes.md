@@ -2479,3 +2479,5 @@ hisui の文字組み・body だけの Card）は解消した。テーマはど�
   Stack・Actions の中にある部品は、外にあるのと同じく起点として文字組みを始めるようにした。
   Storybook で変わったのは Avatar の字送りだけ（Stack の中で 0.28px → 0.24px）。今までは Stack が起点になって 14px の 0.02em を
   受け継いでいたのが、Avatar が自分の大きさ（12px）の 0.02em を持つようになった
+- 確認ページの hisui の CSS を 4ac31df に取り直した。処理中のボタンは両側とも薄くならない（opacity 1）。emphasis なしのアイコンだけのボタンは両側とも ghost。
+  12px・行間 1.2 の中に置いた Stack は両側とも周りのまま、Stack の中の Card と Badge は両側とも自分の文字組みを持つ

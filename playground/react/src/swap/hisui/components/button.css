@@ -6,7 +6,8 @@
                   data-icon が付いていて emphasis が無いときは ghost
    data-size      md（既定） / xs / sm / lg / xl（xl の大きさは仮・あとで決める）
    data-icon      アイコンだけの正方形のボタン
-   data-loading   処理中。くるくるは ::before で描く（マークアップには置かない）
+   data-loading   処理中。くるくるは ::before で描く（マークアップには置かない）。
+                  マークアップ層が aria-disabled="true" も付けるが、処理中は薄くしない
 
    tone が「どの色か」を L3 の変数に入れ、emphasis が「どの変数で塗るか」を決める。
    tone × emphasis の組み合わせは書き並べない
@@ -226,8 +227,9 @@
   }
 
   /* ---- state ----------------------------------------------------------- */
+  /* 処理中は aria-disabled が付くが、押せない見た目にはしない（くるくるで処理中だと分かるため） */
   [data-scope="button"][data-part="root"]:disabled,
-  [data-scope="button"][data-part="root"][aria-disabled="true"] {
+  [data-scope="button"][data-part="root"][aria-disabled="true"]:not([data-loading]) {
     pointer-events: none;
     opacity: 0.5;
   }
