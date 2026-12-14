@@ -2391,3 +2391,30 @@ CSS はタグ名で当てない）のに合わせた。上の「accent の淡い
 - **契約の外の部品は当たらない。** Button（`data-kh="button"`）と Actions（`data-kh="actions"`）は hisui 側でブラウザ既定の見た目になり、
   footer の `Actions align="between"` も効かない
 - 入れ子の Card は、両方とも外側の状態（size・emphasis・divided）が中に漏れない。h2 に替えた title は両方とも h3 と同じ見た目
+
+### ダークテーマを任意の要素で効くようにした（2026-12-14）
+
+契約の 3 章（`data-theme="dark"` を付けた要素の中を dark にする）に合わせて、tokens.css の `:root` を `:root, [data-theme]`、
+`:root[data-theme="dark"]` を `[data-theme="dark"]` にした。
+
+- **light の宣言も `[data-theme]` の要素ごとにやり直す。** custom property は宣言された要素で `var()` が解決されて受け継がれるので、
+  `--kh-color-link: var(--kh-color-accent)` のような合成は、テーマを替えた要素で組み直さないと外側のテーマの値のまま残る。
+  dark の中に `data-theme="light"` を置けば light に戻る
+- 確かめたこと: Storybook の Badge・Card で、要素ひとつに `data-theme="dark"` を付けたときと、html に付けたときの色が一致する
+  （dark の中に light を置く形も一致）。html に付けたときの見た目は前と同じ（差 0）
+- **文字色と地の色は受け継がれたまま。** Group のように自分で色を持たない箱は、外側（body）の文字色のままになる。
+  範囲だけ dark にするときは、その要素に `color` と `background` をページ側で当てる（body に当てているのと同じ）
+- **Portal で `<body>` 直下に飛ぶ部品（Dialog・Menu など）は、範囲の外に出るので light になる。** 範囲だけ dark にする使い方では、
+  Portal の行き先をその要素の中にする
+- 利用側が `:root { --kh-color-accent: … }` で L2 を上書きしていると、`data-theme` を付けた要素の中では kohaku の値に戻る。
+  上書きは `:root, [data-theme]` に書く
+
+### 起点の部品の文字組み（同日）
+
+契約の 3 章「起点の部品は書体・文字サイズ・行間を自分で持つ」を確かめた。part.css の起点の指定は書体・行間・字送りを持つが、
+文字サイズは持っていなかった。
+
+- **part.css には足さず、Card の root に `font-size: var(--kh-text-md)` を足した。** part.css で全部の起点に持たせると、
+  Link のように文の中に置く部品が、周りの大きさ（12px の補足文など）を無視して 14px になる。Badge・Button などは
+  もともと自分で持っている。base.css を読むページでは body が 14px なので、見た目は変わらない（差 0）
+- 契約の決まりは、文の中に置く部品（Link・Icon）には当てないほうがいい。brain-db に伝えた

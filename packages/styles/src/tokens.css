@@ -8,9 +8,15 @@
    L1 はパレットの写し、L2 の割り当ては freee Vibes の「色についての方針」に従い、
    Vibes が決めていない役割（枠線・hover・dark など）だけ kohaku が決める。
    段の番号は freee と同じ（P5 = --kh-blue-5）。名前に freee は入れない
+
+   テーマは data-theme 属性で切り替える（docs/contract.md の 3 章）。<html> に付ければページ全体、
+   任意の要素に付ければその中だけ。light の宣言も [data-theme] の要素ごとにやり直す。
+   custom property は宣言された要素で var() が解決されて受け継がれるので、
+   --kh-color-link: var(--kh-color-accent) のような合成は、テーマを替えた要素で組み直さないと
+   外側のテーマの値のまま残るため。dark の中に data-theme="light" を置けば light に戻る
    ========================================================================== */
 
-:root {
+:root, [data-theme] {
   /* スクロールバー・textarea のつまみなど、ブラウザが描く部品の色。dark で切り替える */
   color-scheme: light;
 
@@ -250,7 +256,7 @@
 /* ---- dark: L2 だけ差し替える -------------------------------------------
    freee に dark は無い。同じパレットの暗い段から kohaku が組む。
    status は soft = 10、line = 7、deep = 2（10 の上で 5.45〜9.69:1） */
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
   --kh-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bebaba' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 

@@ -14,6 +14,9 @@
     border: 1px solid var(--kh-color-border);
     border-radius: var(--kh-radius-lg);
     color: var(--kh-color-fg-body);
+    /* 本文の大きさは自分で持つ（docs/contract.md の 3 章）。書体と行間は part.css の起点の指定が持つ。
+       part.css で全部の起点に持たせないのは、Link のように文の中に置く部品は周りの大きさに合わせるため */
+    font-size: var(--kh-text-md);
   }
 
   /* 影より先に線。flat が既定 */

@@ -55,7 +55,7 @@ const h2 = {
         テーマ: {{ theme }}
       </Button>
       <span style="font-size: 0.75rem; color: var(--kh-color-fg-muted)">
-        dark は :root[data-theme="dark"] で L2 トークンだけ差し替わる
+        dark は data-theme="dark" を付けた要素の中で L2 トークンだけ差し替わる
       </span>
     </div>
 
