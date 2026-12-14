@@ -3,7 +3,7 @@ import {
   FileUpload, Icon, IconButton, Input, PasswordInput, Menu, Pagination, RadioGroup, Popover, Progress, Select, Switch, Table, Tabs, Toaster, Tooltip,
   createListCollection, createToaster, parseDate,
 } from "@kohaku/react"
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 
 const plans = createListCollection({
   items: [
@@ -54,7 +54,33 @@ export function App() {
         </span>
       </div>
 
-      <h2 style={{ ...h2, marginTop: 0 }}>PasswordInput — 右端のボタンで表示を切り替える。Tab で止まる</h2>
+      {/* 比較: Badge の tone="accent"（emphasis なし）の地と文字。仮で B を tokens に入れた。正式に決めたら消す */}
+      <h2 style={{ ...h2, marginTop: 0 }}>比較: Badge tone="accent" の淡い地（info は P1 地 / P8 字、dark は P10 / P2）</h2>
+      <div style={{ display: "grid", gap: ".75rem", marginBottom: "2rem" }}>
+        {([
+          ["A", "P2 / P7", "P9 / P2", "--kh-blue-2", "--kh-blue-7", "--kh-blue-9", "--kh-blue-2"],
+          ["B", "P3 / P10", "P8 / P1", "--kh-blue-3", "--kh-blue-10", "--kh-blue-8", "--kh-blue-1"],
+          ["C", "P2 / P10", "P9 / P1", "--kh-blue-2", "--kh-blue-10", "--kh-blue-9", "--kh-blue-1"],
+        ] as const).map(([name, l, d, lbg, lfg, dbg, dfg]) => (
+          <div key={name} style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
+            <span style={{ width: "9rem", fontSize: ".75rem", color: "var(--kh-color-fg-muted)" }}>
+              {name}: {theme === "light" ? l : d}
+            </span>
+            <Badge>neutral</Badge>
+            <Badge tone="accent" style={{
+              "--kh-badge-bg": `var(${theme === "light" ? lbg : dbg})`,
+              "--kh-badge-fg": `var(${theme === "light" ? lfg : dfg})`,
+            } as CSSProperties}>accent</Badge>
+            <Badge tone="info">info</Badge>
+            <Badge tone="success">success</Badge>
+            <Badge tone="warning">warning</Badge>
+            <Badge tone="danger">danger</Badge>
+            <Badge tone="accent" emphasis="solid">accent solid</Badge>
+          </div>
+        ))}
+      </div>
+
+      <h2 style={h2}>PasswordInput — 右端のボタンで表示を切り替える。Tab で止まる</h2>
       <div style={{ display: "grid", gap: "1rem", maxWidth: "20rem" }}>
         <PasswordInput label="パスワード" defaultValue="abcd1234" autoComplete="current-password" />
         <Field.Root invalid required>

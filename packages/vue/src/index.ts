@@ -143,4 +143,4 @@ export const FileUpload = Object.assign(FileUploadVue, {
 // Ark をそのまま使うもの（隠すものが無いので再輸出）
 export { Collapsible, Field, Fieldset, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/vue"
 
-export type { Size, FieldSize, Space } from "./types"
+export type { Tone, Emphasis, Size, FieldSize, Space } from "./types"

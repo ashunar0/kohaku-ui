@@ -32,9 +32,12 @@ kohaku が見た目を用意している値は次のとおり。ほかの値は�
 
 | | 値 |
 |---|---|
-| Badge `data-tone` | `accent`（`data-emphasis="solid"` と組み合わせる）/ `success` / `warning` / `danger` / `info`。既定は neutral |
+| Badge `data-tone` | `accent` / `success` / `warning` / `danger` / `info`。既定は neutral。emphasis なしで 6 つとも描き分ける |
 | Badge `data-emphasis` | `solid`（accent だけ）/ `outline`。既定は subtle |
+| Badge `data-size` | 無し |
 | Card | `data-elevated` / `data-divided`。`data-emphasis` / `data-size` は無し |
+
+`@kohaku/react` / `@kohaku/vue` は、CSS が用意していない値も含めて契約の値をすべて受けて属性に出す。
 
 ## 使い方
 

@@ -1,4 +1,5 @@
 import CardRoot from "./CardRoot.vue"
+import CardTitle from "./CardTitle.vue"
 import { part } from "./part"
 
 export const Card = {
@@ -6,6 +7,6 @@ export const Card = {
   Header: part("header", "div", "card"),
   Body: part("body", "div", "card"),
   Footer: part("footer", "div", "card"),
-  Title: part("title", "h3", "card"),
+  Title: CardTitle,
   Description: part("description", "p", "card"),
 }

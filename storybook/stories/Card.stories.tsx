@@ -52,6 +52,18 @@ export const States: Story = {
   ),
 }
 
+/** 見出しのレベルは画面に合わせて替える（既定は h3）。asChild で子の要素に属性だけ渡す */
+export const TitleLevel: Story = {
+  render: () => (
+    <Card.Root style={{ maxWidth: "24rem" }}>
+      <Card.Header>
+        <Card.Title asChild><h2>経費の内訳</h2></Card.Title>
+        <Card.Description>見出しは h2。見た目は h3 のときと同じ。</Card.Description>
+      </Card.Header>
+    </Card.Root>
+  ),
+}
+
 /** 実際の画面に組んだところ */
 export const InLayout: Story = {
   render: () => (

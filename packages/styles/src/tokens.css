@@ -181,6 +181,10 @@
   --kh-color-accent-fg:     #ffffff;
   --kh-color-accent-subtle:       var(--kh-blue-2);  /* P2 選んだ行・範囲の帯。P1 より帯がはっきりする */
   --kh-color-accent-subtle-hover: var(--kh-blue-3);  /* P3 帯の上の hover。S2・S4 だと帯と差が出ない */
+  /* Badge など、塗らずに accent の意味を出す淡い地と文字。info（P1 / P8）と見分けるため 1 段ずつ濃い。
+     仮の値（2026-12-14）。正式に決めるのは後で（docs/notes.md） */
+  --kh-color-accent-soft:   var(--kh-blue-3);   /* P3 */
+  --kh-color-accent-deep:   var(--kh-blue-10);  /* P10  P3 の上で 7.07:1 */
   /* 帯の上の補助文字。fg-muted（S9）は P2 の上で 4.28:1 で割れるので 1 段濃い S10（7.94:1） */
   --kh-color-fg-muted-on-subtle:  var(--kh-gray-10);
 
@@ -270,6 +274,8 @@
   --kh-color-accent-fg:     var(--kh-mono-10);
   --kh-color-accent-subtle:       var(--kh-blue-10);
   --kh-color-accent-subtle-hover: var(--kh-blue-9);
+  --kh-color-accent-soft:   var(--kh-blue-8);   /* 仮 */
+  --kh-color-accent-deep:   var(--kh-blue-1);   /* 仮  P8 の上で 7.48:1 */
   --kh-color-fg-muted-on-subtle:  var(--kh-gray-6);   /* fg-muted のまま。P10 の上で 6.22:1 */
 
   --kh-color-neutral-soft:  var(--kh-gray-10);

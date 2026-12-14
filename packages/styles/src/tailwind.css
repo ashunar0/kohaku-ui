@@ -28,6 +28,8 @@
   --color-accent-hover:  var(--kh-color-accent-hover);
   --color-accent-fg:     var(--kh-color-accent-fg);
   --color-accent-subtle: var(--kh-color-accent-subtle);
+  --color-accent-soft:   var(--kh-color-accent-soft);
+  --color-accent-deep:   var(--kh-color-accent-deep);
 
   --color-link:          var(--kh-color-link);
 

@@ -1,11 +1,13 @@
 <script setup lang="ts">
-/** docs/contract.md の軸。kohaku が見た目を用意している値は badge.css の先頭に書いてある */
+import type { Emphasis, Size, Tone } from "./types"
+
 defineProps<{
-  tone?: "neutral" | "accent" | "success" | "danger" | "warning" | "info"
-  emphasis?: "solid" | "subtle" | "outline" | "surface" | "plain"
+  tone?: Tone
+  emphasis?: Emphasis
+  size?: Size
 }>()
 </script>
 
 <template>
-  <span data-scope="badge" data-part="root" :data-tone="tone" :data-emphasis="emphasis"><slot /></span>
+  <span data-scope="badge" data-part="root" :data-tone="tone" :data-emphasis="emphasis" :data-size="size"><slot /></span>
 </template>

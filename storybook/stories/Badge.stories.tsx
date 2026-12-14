@@ -24,7 +24,7 @@ export const Default: Story = {}
 
 /**
  * tone は色の意味、emphasis は塗り方（docs/contract.md）。既定は neutral の subtle。
- * solid は accent だけ用意している
+ * tone は emphasis なしで 6 つとも描き分ける。solid は accent だけ用意している
  */
 export const States: Story = {
   render: () => (
@@ -32,6 +32,7 @@ export const States: Story = {
       <Badge>neutral</Badge>
       <Badge emphasis="outline">outline</Badge>
       <Badge tone="accent" emphasis="solid">accent</Badge>
+      <Badge tone="accent">新機能</Badge>
       <Badge tone="success">公開中</Badge>
       <Badge tone="warning">承認待ち</Badge>
       <Badge tone="danger">停止中</Badge>

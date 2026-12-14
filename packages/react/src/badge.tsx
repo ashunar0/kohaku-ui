@@ -1,11 +1,12 @@
 import type { ComponentPropsWithoutRef } from "react"
+import type { Emphasis, Size, Tone } from "./types"
 
-/** docs/contract.md の軸。kohaku が見た目を用意している値は badge.css の先頭に書いてある */
 export type BadgeProps = ComponentPropsWithoutRef<"span"> & {
-  tone?: "neutral" | "accent" | "success" | "danger" | "warning" | "info"
-  emphasis?: "solid" | "subtle" | "outline" | "surface" | "plain"
+  tone?: Tone
+  emphasis?: Emphasis
+  size?: Size
 }
 
-export function Badge({ tone, emphasis, ...props }: BadgeProps) {
-  return <span data-scope="badge" data-part="root" data-tone={tone} data-emphasis={emphasis} {...props} />
+export function Badge({ tone, emphasis, size, ...props }: BadgeProps) {
+  return <span data-scope="badge" data-part="root" data-tone={tone} data-emphasis={emphasis} data-size={size} {...props} />
 }

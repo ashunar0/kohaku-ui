@@ -1,6 +1,6 @@
 @layer kohaku {
   /* マークアップは docs/contract.md の取り決めどおり。
-     tone: accent / danger / warning / success / info（neutral は既定）
+     tone: accent / danger / warning / success / info（neutral は既定）。emphasis なしで 6 つとも描き分ける
      emphasis: subtle（既定）/ solid（accent だけ）/ outline */
   [data-scope="badge"][data-part="root"] {
     --kh-badge-bg: var(--kh-color-neutral-soft);
@@ -25,12 +25,13 @@
     white-space: nowrap;
   }
 
+  [data-scope="badge"][data-part="root"][data-tone="accent"]  { --kh-badge-bg: var(--kh-color-accent-soft);  --kh-badge-fg: var(--kh-color-accent-deep); }
   [data-scope="badge"][data-part="root"][data-tone="danger"]  { --kh-badge-bg: var(--kh-color-danger-soft);  --kh-badge-fg: var(--kh-color-danger-deep); }
   [data-scope="badge"][data-part="root"][data-tone="warning"] { --kh-badge-bg: var(--kh-color-warning-soft); --kh-badge-fg: var(--kh-color-warning-deep); }
   [data-scope="badge"][data-part="root"][data-tone="success"] { --kh-badge-bg: var(--kh-color-success-soft); --kh-badge-fg: var(--kh-color-success-deep); }
   [data-scope="badge"][data-part="root"][data-tone="info"]    { --kh-badge-bg: var(--kh-color-info-soft);    --kh-badge-fg: var(--kh-color-info-deep); }
 
-  /* accent の淡い地は持たない（accent-subtle は選択の帯の色で、意味が違う）。塗りだけ */
+  /* 塗りは accent だけ */
   [data-scope="badge"][data-part="root"][data-tone="accent"][data-emphasis="solid"] {
     --kh-badge-bg: var(--kh-color-accent);
     --kh-badge-fg: var(--kh-color-accent-fg);

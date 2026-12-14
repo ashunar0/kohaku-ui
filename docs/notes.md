@@ -2361,3 +2361,18 @@ Table / Menu / Tag / Timeline / Spinner のストーリーで、直す前と後�
 - Card の子は `[data-scope]` になったので、`part.css` の土台（`font: inherit` など）が当たるようになった。
   title・description は自分の CSS で上書きしているので見た目は同じ
 - Card の `data-emphasis` / `data-size` は用意していない（今の 1 種だけ）
+
+### 契約の更新に合わせた追加（2026-12-14）
+
+`docs/contract.md` が更新された（tone は emphasis なしで 6 つとも描き分ける / マークアップ層は契約の値をすべて受ける /
+CSS はタグ名で当てない）のに合わせた。上の「accent の淡い地は用意しない」「solid は accent だけ」のうち、前者は取り消し。
+
+- **Badge の tone="accent" に淡い地を足した（仮）。** `--kh-color-accent-soft` / `--kh-color-accent-deep`。
+  light は P3 地 / P10 字（7.07:1）、dark は P8 地 / P1 字（7.48:1）。info（P1 / P8、dark は P10 / P2）が同じ青なので、
+  見分けやすさを優先して 1 段ずつ濃い組を選んだ。候補は P2 / P7、P3 / P10、P2 / P10 の 3 つを playground に並べた
+- **この色は未決。** あさひ「あとで正確には決めるから、ここでは良しなにやって」。比較セクションは playground の先頭に
+  残してある。決めたら tokens を直し、比較セクションを消す。info を青以外にする選択肢もある（そうすれば accent は P2 / P7 の控えめな組でも見分けられる）
+- **Badge / Card の size と Card の emphasis を props に足した。** CSS はまだ当てていない（属性が出るだけ）。
+  値の型（Tone / Emphasis / Size）は `types.ts` に置いた。Size は既存の型と同じ 4 段だったので共用した
+- **Card の title の要素は `asChild` で替える。** Button / Link / Icon と同じ作法。`as="h2"` のような props は
+  kohaku のどの部品にも無いので足さなかった。React と Vue で同じ（Vue は `as-child`）

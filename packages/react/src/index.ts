@@ -14,7 +14,7 @@ export { Button, IconButton, type ButtonProps, type IconButtonProps } from "./bu
 export { Badge, type BadgeProps } from "./badge"
 export { Tag, type TagProps } from "./tag"
 export { VisuallyHidden, type VisuallyHiddenProps } from "./visually-hidden"
-export { Card, type CardRootProps } from "./card"
+export { Card, type CardRootProps, type CardTitleProps } from "./card"
 export { Table, type TableProps } from "./table"
 export { Link, type LinkProps } from "./link"
 export { Spinner, type SpinnerProps } from "./spinner"
@@ -49,4 +49,4 @@ export { FileUpload, type FileUploadProps } from "./file-upload"
 // Ark をそのまま使うもの（隠すものが無いので再輸出）
 export { Collapsible, Field, Fieldset, Portal, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/react"
 
-export type { Size, FieldSize } from "./types"
+export type { Tone, Emphasis, Size, FieldSize } from "./types"
