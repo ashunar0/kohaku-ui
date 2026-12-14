@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取り決めが成り立つかを先に確かめる。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -33,6 +33,8 @@ v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取�
   root の属性を子に写すと、マークアップ層の仕事が増えるため
   root で CSS 変数を宣言し、子がそれを読む形（継承）でもよい。入れ子の部品で外側の状態が
   漏れないよう、変数は root ごとに宣言し直す
+- **契約に入っている部品どうしなら、直下の結合子で指してよい。**
+  例: `[data-scope="card"][data-part="footer"] > [data-scope="actions"]`。指す相手が契約にあれば、差し替えても両方に当たる
 - **CSS はタグ名で当てない。** 要素は部品ごとに既定を決めるが、マークアップ層が替えてよい
   （見出しのレベルを画面に合わせる、など）
 
@@ -43,8 +45,8 @@ v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取�
 | 属性 | 意味 | 値 |
 |---|---|---|
 | `data-tone` | 色が表す意味 | `neutral` / `accent` / `success` / `danger` / `warning` / `info` |
-| `data-emphasis` | 塗り方 | `solid` / `subtle` / `outline` / `surface` / `plain` |
-| `data-size` | 大きさ | `xs` / `sm` / `md` / `lg` |
+| `data-emphasis` | 塗り方 | `solid` / `subtle` / `outline` / `surface` / `ghost` / `plain` |
+| `data-size` | 大きさ | `xs` / `sm` / `md` / `lg` / `xl` |
 
 この 3 つに当てはまらない、その部品だけの切り替えは、真偽の属性にする（例: `data-elevated`）。
 
@@ -78,6 +80,8 @@ v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取�
 **起点の部品（ほかの部品の中にいない部品）は、書体・文字サイズ・行間を自分で持つ。**
 ページの `body` の指定（reset や base）に頼らない。差し替えたときに、ページ側の CSS が
 片方のデザインシステムに合わせて書かれていても、部品の見た目が崩れないようにするため。
+
+- 文の中に置く部品（Icon、リンクなど）は、文字サイズを自分で持たない。周りの文字の大きさに合わせるため
 
 - reset と base（ページ全体に効く CSS）は契約に含めない。入れるかどうかはページが決める
 - 書体のファイルを読み込むのはページの責任。各デザインシステムは、必要な書体を README に書く
@@ -127,6 +131,108 @@ v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取�
 | `data-elevated` | 地から浮かせる（影を付ける） |
 | `data-divided` | header と footer の境界に線を引く |
 
+### Button
+
+```html
+<button type="button" data-scope="button" data-part="root" data-tone="danger" data-emphasis="outline" data-size="sm">削除</button>
+<a href="/new" data-scope="button" data-part="root">新規申請</a>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `button`（画面を移る操作なら `a` に替えてよい） |
+
+使う軸: `data-tone` / `data-emphasis` / `data-size`
+
+- 既定（属性なし）は「その画面の主な操作」のボタン。見た目はデザインシステムが決める（kohaku は青の塗り、hisui は黒の塗り）
+
+その部品だけの属性:
+
+| 属性 | 意味 |
+|---|---|
+| `data-loading` | 処理中。押しても何も起きない。マークアップ層は `aria-busy="true"` も付ける。くるくるはマークアップに置かず、CSS が描く |
+| `data-icon` | アイコンだけのボタン（正方形）。名前は `aria-label` で持つ |
+| `data-indicator` | 右上に点を出す（未読など）。用意しないデザインシステムは無視してよい |
+
+押せない状態は、属性ではなく `disabled`（`button`）か `aria-disabled="true"`（`a` や、処理中でフォーカスを残したいとき）で表す。
+CSS は両方に当てる（`:disabled, [aria-disabled="true"]`）。
+
+### Actions
+
+ボタンを並べる行。Card の footer や Dialog の下に置く。
+
+```html
+<div data-scope="actions" data-part="root" data-align="between">
+  <button data-scope="button" data-part="root" data-emphasis="ghost">キャンセル</button>
+  <button data-scope="button" data-part="root">保存</button>
+</div>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `div` |
+
+使う軸: なし
+
+その部品だけの属性:
+
+| 属性 | 意味 |
+|---|---|
+| `data-align` | `start` / `between`。指定しなければ右寄せ（`end`） |
+
+- Card の footer の直下に置いた Actions は、footer の幅いっぱいに伸びる（`align` を効かせるため）。
+  CSS は `[data-scope="card"][data-part="footer"] > [data-scope="actions"]` で当てる（1 章の部品をまたぐ結合子）
+
+### Stack
+
+縦に積む・横に並べる箱。振る舞いも見た目（色・線）も持たず、間隔と揃えだけを持つ。
+
+```html
+<div data-scope="stack" data-part="root" data-direction="row" data-gap="sm" data-align="center">…</div>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `div` |
+
+使う軸: なし（`data-size` は使わない。部品の大きさではなく間隔なので）
+
+その部品だけの属性:
+
+| 属性 | 意味 | 値 |
+|---|---|---|
+| `data-direction` | 並べる向き | `row`（横）。指定しなければ縦 |
+| `data-gap` | 間隔 | `none` / `2xs` / `xs` / `sm` / `md` / `lg` / `xl` / `2xl` |
+| `data-align` | 交差軸の揃え | `start` / `center` / `end` / `stretch` / `baseline` |
+| `data-justify` | 主軸の揃え | `start` / `center` / `end` / `between` |
+| `data-wrap` | 幅が足りないとき折り返す | 真偽 |
+
+- **Stack の属性の既定値は契約が決める**（デザインシステムに任せない）。並べ方は画面の構造で、差し替えで
+  変わると画面が崩れるため。既定: 縦、折り返さない、`gap` は `md`、`align` は `stretch`（縦）・`center`（横）、`justify` は `start`
+- `data-gap` の名前は段の順番だけを決める。実際の長さはデザインシステムが決める（小さい順に並んでいればよい）。
+  差し替えたときに、詰まり具合もそのデザインシステムのものになる
+
+### Icon
+
+ボタンなどの中に差し込む svg。大きさを属性で指せるようにするために契約に入れる（CSS はタグ名で当てないため）。
+
+```html
+<button data-scope="button" data-part="root">
+  <svg data-scope="icon" data-part="root" aria-hidden="true">…</svg>
+  保存
+</button>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `svg` |
+
+使う軸: `data-size`
+
+- 絵柄は Lucide の幾何（viewBox 24 / stroke-width 2 / round / currentColor）を前提にする
+- 部品の中に置いたときの大きさは、置かれた部品の CSS が決める（Button の size に合わせる、など）
+- 文の中に置く部品なので、3 章の「文字サイズを自分で持つ」は当てない
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -144,6 +250,25 @@ v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取�
 `data-kh` は `components/part.css` の土台（`:where([data-kh], [data-scope])`）でも使っているので、
 読み替えたら `[data-scope]` だけにする。
 
+v1 で足した部品:
+
+| 今 | 契約 |
+|---|---|
+| `data-kh="button"` | `data-scope="button" data-part="root"` |
+| Button `variant` なし / `"solid"` | 指定なし |
+| Button `variant="outline"` | `emphasis="outline"` |
+| Button `variant="ghost"` | `emphasis="ghost"` |
+| Button `variant="danger"` | `tone="danger"`（emphasis は既定の solid） |
+| Button `size` | そのまま |
+| Button `loading` | `data-loading` + `aria-busy`。今の `aria-disabled` はそのまま |
+| IconButton | Button に `data-icon`。`label` は `aria-label` |
+| IconButton `indicator` | `data-indicator` |
+| `data-kh="actions"` / `align` | `data-scope="actions" data-part="root"` / そのまま |
+| `data-kh="hstack"` | `data-scope="stack" data-direction="row"`。**今の既定の折り返しは `data-wrap` を付ける**（`wrap={false}` のときは付けない） |
+| `data-kh="vstack"` | `data-scope="stack"`（direction なし） |
+| VStack / HStack `gap={n}` | `data-gap` の名前。どの番号をどの名前にするかは kohaku が決める |
+| `data-kh="icon"` | `data-scope="icon" data-part="root"` |
+
 ### hisui
 
 | 今 | 契約 |
@@ -154,15 +279,26 @@ v0 の範囲は Badge と Card の 2 つ。振る舞いのない部品で、取�
 | Card `variant="outline"` / `"subtle"` | `emphasis="outline"` / `"subtle"` |
 | Card `size` | そのまま |
 
-## 6. まだ決めていないこと
+v1 で足した部品:
 
-- **v1 で足す部品。** Button、Actions（ボタンを並べる箱）、横に並べる箱（kohaku の Group / HStack）。
-  Card の中にほぼ必ず入るため、これが無いと差し替えが実用にならない（差し替えの確認ページで判明）
-- **契約の外の部品が中に入ったときの扱い。** kohaku の Card は footer の中の Actions（`data-kh="actions"`）を
-  card.css から参照している。Actions を契約に入れるまで、差し替えるとそこだけ当たらなくなる
+| 今 | 契約 |
+|---|---|
+| Button / IconButton の `variant` | `emphasis`（`ghost` を含む） |
+| Button / IconButton の `colorPalette` | `tone` |
+| Button の既定 `variant="solid"` `colorPalette="neutral"` | 指定なし |
+| IconButton | Button に `data-icon`（既定の emphasis が ghost なのは、hisui の CSS が `[data-icon]` に対して決める） |
+| Button `loading` / `loadingText` | `data-loading` + `aria-busy`。`loadingText` は契約に入れない（くるくるは CSS が描く） |
+| Stack `direction="row"` | `data-direction="row"` |
+| Stack の既定 `direction="column"` `gap="md"` | 指定なし |
+| Stack `gap` / `align` / `justify` / `wrap` | `data-gap` / `data-align` / `data-justify` / `data-wrap`（`around` / `evenly` は契約に無い） |
+| Stack `direction="row-reverse"` / `"column-reverse"` | 契約に無い（使っていなければ外す） |
+| Button の中の svg（`className="size-4"`） | `data-scope="icon" data-part="root"` |
+
+## 6. まだ決めていないこと
 
 - **Tailwind に流すトークンの名前。** 差し替えたあとも利用側の Tailwind の指定（`bg-surface` など）が
   そのまま使えるように、共通の名前をそろえたい。今は fg / surface / border あたりが両方にある
 - **Ark UI に被せる部品の扱い。** `data-scope` と `data-part` は Ark が出すので決まっているが、
   `data-tone` などの軸を Ark の部品にどう渡すか
 - **この文書の置き場所。** kohaku にも hisui にも属さないので、いずれ別の場所に移す
+- **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる
