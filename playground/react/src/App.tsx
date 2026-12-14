@@ -260,7 +260,7 @@ export function App() {
 
       <h2 style={h2}>IconButton — 正方形になる。label は必須</h2>
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-        {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).map(([v, props]) => (
+        {([["solid", { emphasis: "solid" }], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).map(([v, props]) => (
           <IconButton key={v} {...props} label={`${v} の操作`}>
             <Icon><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></Icon>
           </IconButton>

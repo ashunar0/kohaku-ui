@@ -3,7 +3,8 @@
 
    data-tone      既定は主な操作の青（accent と同じ）。neutral / accent / success / danger / warning / info を
                   既定の emphasis（solid）で描き分ける
-   data-emphasis  solid（既定）/ outline / ghost。subtle・surface・plain は用意していない（solid になる）
+   data-emphasis  solid（既定）/ outline / ghost。subtle・surface・plain は用意していない（solid になる）。
+                  data-icon は emphasis を指定しなければ ghost（契約）
    data-size      xs / sm / md（既定）/ lg
    data-loading   くるくるは ::before で描く（マークアップに置かない）
    data-icon      アイコンだけのボタン（正方形）
@@ -130,7 +131,7 @@
   [data-scope="button"][data-part="root"][data-tone="info"]    { --kh-button-bg: var(--kh-color-info);    --kh-button-fg: var(--kh-color-info-fg);    --kh-button-tone-fg: var(--kh-color-info-deep); }
 
   /* 塗りの hover は accent だけ持つ（ほかの tone は今まで danger も持っていなかった） */
-  [data-scope="button"][data-part="root"]:is(:not([data-tone]), [data-tone="accent"]):is(:not([data-emphasis]), [data-emphasis="solid"]):hover {
+  [data-scope="button"][data-part="root"]:is(:not([data-tone]), [data-tone="accent"]):is(:not([data-emphasis], [data-icon]), [data-emphasis="solid"]):hover {
     --kh-button-bg: var(--kh-color-accent-hover);
   }
 
@@ -144,11 +145,14 @@
     --kh-button-bg: var(--kh-color-surface-muted);
   }
 
-  [data-scope="button"][data-part="root"][data-emphasis="ghost"] {
+  /* アイコンだけのボタンは、emphasis を指定しなければ ghost（契約。ツールバーに並べる前提で控えめにする） */
+  [data-scope="button"][data-part="root"][data-emphasis="ghost"],
+  [data-scope="button"][data-part="root"][data-icon]:not([data-emphasis]) {
     --kh-button-bg: transparent;
     --kh-button-fg: var(--kh-button-tone-fg, var(--kh-color-fg-muted));
   }
-  [data-scope="button"][data-part="root"][data-emphasis="ghost"]:hover {
+  [data-scope="button"][data-part="root"][data-emphasis="ghost"]:hover,
+  [data-scope="button"][data-part="root"][data-icon]:not([data-emphasis]):hover {
     --kh-button-bg: var(--kh-color-surface-muted);
     --kh-button-fg: var(--kh-button-tone-fg, var(--kh-color-fg));
   }

@@ -247,7 +247,7 @@ const h2 = {
 
     <h2 :style="h2">IconButton — 正方形になる。label は必須</h2>
     <div :style="{ display: 'flex', alignItems: 'center', gap: '.5rem', flexWrap: 'wrap' }">
-      <IconButton v-for="[v, props] in ([['solid', {}], ['outline', { emphasis: 'outline' }], ['ghost', { emphasis: 'ghost' }], ['danger', { tone: 'danger' }]] as const)" :key="v" v-bind="props" :label="`${v} の操作`">
+      <IconButton v-for="[v, props] in ([['solid', { emphasis: 'solid' }], ['outline', { emphasis: 'outline' }], ['ghost', { emphasis: 'ghost' }], ['danger', { tone: 'danger' }]] as const)" :key="v" v-bind="props" :label="`${v} の操作`">
         <Icon><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></Icon>
       </IconButton>
       <IconButton v-for="sz in (['xs', 'sm', 'md', 'lg'] as const)" :key="sz" emphasis="outline" :size="sz" :label="`${sz} の操作`">

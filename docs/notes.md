@@ -2468,3 +2468,14 @@ hisui の文字組み・body だけの Card）は解消した。テーマはど�
 - **kohaku の Stack と Actions は文字サイズを持っていない（kohaku で直すもの）。** 契約の 3 章では起点の部品は文字サイズを持つ。
   kohaku は base.css が body を 14px にしているので今は困らないが、base.css を読まないページでは周りの大きさになる
 - 書体のファイル（hisui の Wix Madefor Text）は確認ページでは読み込んでいないので、hisui 側は system-ui で表示される（契約どおりページの責任）
+
+### 処理中・アイコンだけのボタンの既定・並べる箱の文字組み（2026-12-14、契約の更新）
+
+- **処理中:** 契約どおり data-loading + aria-busy + aria-disabled。押せない見た目は処理中を除く。kohaku はもともとこの形だった
+- **アイコンだけのボタンは、emphasis を指定しなければ ghost**（契約）。`[data-icon]:not([data-emphasis])` を ghost と同じにし、塗りの hover から外した。
+  塗りのまま残したい storybook / playground の IconButton には `emphasis="solid"` を書いた。Storybook で変わったのは
+  IconButton の Default（青の塗り → ghost）と、States に足した「emphasis なし」の段だけ
+- **Stack と Actions は文字組みを持たず、起点にも数えない**（契約の 3 章）。part.css の起点の指定から外し、
+  Stack・Actions の中にある部品は、外にあるのと同じく起点として文字組みを始めるようにした。
+  Storybook で変わったのは Avatar の字送りだけ（Stack の中で 0.28px → 0.24px）。今までは Stack が起点になって 14px の 0.02em を
+  受け継いでいたのが、Avatar が自分の大きさ（12px）の 0.02em を持つようになった

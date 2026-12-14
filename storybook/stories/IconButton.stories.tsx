@@ -10,6 +10,9 @@ const Search = () => (
  * tone / emphasis / size / state はそのまま効く。幅は `--kh-button-height` を見るので
  * 祖先でサイズを寄せても正方形のまま付いてくる。
  *
+ * emphasis を指定しなければ ghost（docs/contract.md。ツールバーに並べる前提で控えめにする）。
+ * 塗りにしたいときは emphasis="solid" を書く。
+ *
  * `label` は必須。アイコンしか無いので名前が無いと読み上げが「ボタン」になる。
  * 書くのは **操作の名前**で、絵柄の名前ではない（虫眼鏡なら「拡大」ではなく「探す」）。
  *
@@ -32,7 +35,7 @@ export const States: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "1rem" }}>
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-        {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).map(([v, props]) => (
+        {([["solid", { emphasis: "solid" }], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).map(([v, props]) => (
           <IconButton key={v} {...props} label={`${v} の操作`}><Search /></IconButton>
         ))}
         <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>tone / emphasis</span>
@@ -46,8 +49,14 @@ export const States: Story = {
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
         <IconButton emphasis="outline" disabled label="無効な操作"><Search /></IconButton>
         <IconButton emphasis="outline" loading label="探す"><Search /></IconButton>
-        <IconButton loading label="探す"><Search /></IconButton>
+        <IconButton emphasis="solid" loading label="探す"><Search /></IconButton>
         <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>disabled / loading</span>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+        <IconButton label="探す"><Search /></IconButton>
+        <IconButton tone="danger" label="削除"><Search /></IconButton>
+        <IconButton loading label="探す"><Search /></IconButton>
+        <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>emphasis なし（ghost）/ tone / loading</span>
       </div>
     </div>
   ),
@@ -79,7 +88,7 @@ export const Indicator: Story = {
 export const Round: Story = {
   render: () => (
     <div style={{ display: "flex", gap: ".5rem" }}>
-      {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }]] as const).map(([v, props]) => (
+      {([["solid", { emphasis: "solid" }], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }]] as const).map(([v, props]) => (
         <IconButton
           key={v}
           {...props}
