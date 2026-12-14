@@ -1,0 +1,20 @@
+/* ==========================================================================
+   部品の土台 — 利用側の reset に頼らなくても部品が崩れないための最低限
+
+   全部 :where() で詳細度 0。各部品の CSS が必ず勝つ。
+   ========================================================================== */
+
+@layer hisui {
+  :where([data-scope]),
+  :where([data-scope])::before,
+  :where([data-scope])::after {
+    box-sizing: border-box;
+  }
+
+  /* 起点の部品（hisui の部品の中にいないもの）で hisui の書体を始める。
+     Portal で <body> 直下に移った部品もここに当たる。
+     文字色と行の高さは持たない（周りから受け継ぐ） */
+  :where([data-scope]):where(:not([data-scope] *)) {
+    font-family: var(--hs-font-sans);
+  }
+}

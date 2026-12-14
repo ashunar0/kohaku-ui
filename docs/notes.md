@@ -2376,3 +2376,18 @@ CSS はタグ名で当てない）のに合わせた。上の「accent の淡い
   値の型（Tone / Emphasis / Size）は `types.ts` に置いた。Size は既存の型と同じ 4 段だったので共用した
 - **Card の title の要素は `asChild` で替える。** Button / Link / Icon と同じ作法。`as="h2"` のような props は
   kohaku のどの部品にも無いので足さなかった。React と Vue で同じ（Vue は `as-child`）
+
+### kohaku と hisui の CSS の差し替えを確かめるページ（2026-12-14）
+
+`playground/react/swap.html`（`pnpm dev:react` → http://localhost:5174/swap.html）。同じ `@kohaku/react` の Badge と Card を
+左右の iframe に置き、左は `@kohaku/styles`、右は hisui の CSS の書き写し（`playground/react/src/swap/hisui/`）だけを読む。
+2 つの CSS が同じ文書に入らないよう、iframe ごとに別の文書にした。playground に置いたのは、契約が固まるまでの作業台だから。
+
+- **テーマの切り替え方が違う。** kohaku は `<html data-theme="dark">`、hisui は `.dark` クラス（どの要素にも付けられる）。
+  ページ側で両方に合わせて切り替えている。地の色（kohaku は `--kh-color-canvas`、hisui は `--hs-color-canvas`）もページ側で当てている
+- **ページ全体の文字組みが入れ替わらない。** kohaku は base.css が body に行間 1.75・14px を持たせるが、hisui は持たない
+  （周りから受け継ぐ前提）。hisui 側では Card の本文が 16px・行間 normal になる
+- **hisui の書体（Wix Madefor Text）は CSS に入っていない。** フォントのファイルを別に読まないと system-ui で表示される
+- **契約の外の部品は当たらない。** Button（`data-kh="button"`）と Actions（`data-kh="actions"`）は hisui 側でブラウザ既定の見た目になり、
+  footer の `Actions align="between"` も効かない
+- 入れ子の Card は、両方とも外側の状態（size・emphasis・divided）が中に漏れない。h2 に替えた title は両方とも h3 と同じ見た目
