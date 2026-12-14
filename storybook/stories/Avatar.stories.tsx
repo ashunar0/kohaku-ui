@@ -26,7 +26,7 @@ const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 /** 文字だけ（和文・欧文）/ 画像あり / 画像が読み込めない（1 文字目に戻る） */
 export const States: Story = {
   render: () => (
-    <HStack gap={4}>
+    <HStack wrap gap="md">
       <Avatar name="あさひ" />
       <Avatar name="山田 太郎" />
       <Avatar name="Asahi" />
@@ -39,9 +39,9 @@ export const States: Story = {
 /** 表やサイドバーでは名前と並べる。Avatar は読み上げないので、名前は文字で置く */
 export const WithName: Story = {
   render: () => (
-    <HStack gap={3} wrap={false}>
+    <HStack gap="sm">
       <Avatar name="山田 太郎" />
-      <VStack gap={0}>
+      <VStack gap="none">
         <strong style={{ fontSize: "var(--kh-text-md)" }}>山田 太郎</strong>
         <small style={{ fontSize: "var(--kh-text-sm)", color: "var(--kh-color-fg-muted)" }}>yamada@example.com</small>
       </VStack>

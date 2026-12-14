@@ -46,8 +46,8 @@
   }
 
   /* ボタンの中では文字と同じ色・アイコンと同じ大きさ。accent のままだと青いボタンの上で消える。
-     Button の loading はこれを真ん中に重ねる（button.css） */
-  [data-kh="button"] [data-kh="spinner"] {
+     Button の処理中のくるくるはこれを使わず、button.css が ::before で描く（契約。マークアップに置かない） */
+  [data-scope="button"][data-part="root"] [data-kh="spinner"] {
     --kh-spinner-color: currentColor;
     --kh-spinner-size: var(--kh-icon-size, 1rem);
     margin-bottom: var(--kh-icon-optical-shift, 0.072em);

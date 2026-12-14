@@ -19,7 +19,7 @@ export const Default: Story = { args: { onRemove: () => {} } }
 /** 種別あり / なし、外せる / 外せない。hover と focus は外すボタンで確かめる */
 export const States: Story = {
   render: () => (
-    <HStack>
+    <HStack wrap gap="xs">
       <Tag type="状態" onRemove={() => {}}>承認待ち</Tag>
       <Tag onRemove={() => {}}>タクシー</Tag>
       <Tag type="期間">11/1〜11/30</Tag>
@@ -31,12 +31,12 @@ export const States: Story = {
 /** 絞り込みで適用中の条件。表の状態（Badge）とは形で見分ける */
 export const WithBadge: Story = {
   render: () => (
-    <HStack gap={4}>
-      <HStack>
+    <HStack wrap gap="md">
+      <HStack wrap gap="xs">
         <Tag type="状態" onRemove={() => {}}>承認待ち</Tag>
         <Tag type="部署" onRemove={() => {}}>営業部</Tag>
       </HStack>
-      <HStack>
+      <HStack wrap gap="xs">
         <Badge tone="warning">承認待ち</Badge>
         <Badge tone="success">承認済み</Badge>
       </HStack>

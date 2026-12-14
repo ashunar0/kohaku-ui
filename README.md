@@ -27,7 +27,7 @@ Ark UI が出す DOM は React / Vue / Solid / Svelte のどれでも同じな�
 | kohaku 独自 | Button / Badge / Card / Alert / Icon / Group / Affix |
 | Ark に被せる | Field / Fieldset / Input / Textarea / Checkbox / Switch / RadioGroup / Dialog / Select |
 
-Badge と Card は、hisui と共通のマークアップの取り決め（[`docs/contract.md`](docs/contract.md)）に従う。
+Badge / Card / Button / Actions / Stack / Icon は、hisui と共通のマークアップの取り決め（[`docs/contract.md`](docs/contract.md)）に従う。
 kohaku が見た目を用意している値は次のとおり。ほかの値は既定の見た目になる。
 
 | | 値 |
@@ -36,6 +36,13 @@ kohaku が見た目を用意している値は次のとおり。ほかの値は�
 | Badge `data-emphasis` | `solid`（accent だけ）/ `outline`。既定は subtle |
 | Badge `data-size` | 無し |
 | Card | `data-elevated` / `data-divided`。`data-emphasis` / `data-size` は無し |
+| Button `data-tone` | 6 つとも。既定は主な操作の青（accent と同じ） |
+| Button `data-emphasis` | `outline` / `ghost`。既定は solid |
+| Button `data-size` | `xs` / `sm` / `lg`。既定は md |
+| Button | `data-loading` / `data-icon` / `data-indicator` |
+| Actions | `data-align`（`start` / `between`）。既定は右寄せ |
+| Stack | 契約の値をすべて。`data-gap` は none 0 / 2xs 4 / xs 8 / sm 12 / md 16 / lg 24 / xl 32 / 2xl 48px |
+| Icon `data-size` | `sm` / `lg` / `xl`。指定がどこにも無ければ 1em |
 
 `@kohaku/react` / `@kohaku/vue` は、CSS が用意していない値も含めて契約の値をすべて受けて属性に出す。
 

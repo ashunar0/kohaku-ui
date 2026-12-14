@@ -62,8 +62,8 @@ export function CategoriesPage() {
               <th scope="col">科目名</th>
               <th scope="col">税区分</th>
               {/* 「有効」と「上限額」が何に効くかは、無いと結果が予想できないので書く。PC の業務画面なので、当てて読む形 */}
-              <th scope="col" data-numeric data-fit><HStack gap={1} wrap={false}>上限額（1 件あたり）<Help label="上限額">上限額を超える申請には、承認時に警告が表示されます。</Help></HStack></th>
-              <th scope="col" data-align="center" style={{ width: "20%" }}><HStack gap={1} wrap={false}>有効<Help label="有効">無効にした科目は、経費申請で選択できなくなります。</Help></HStack></th>
+              <th scope="col" data-numeric data-fit><HStack gap="2xs">上限額（1 件あたり）<Help label="上限額">上限額を超える申請には、承認時に警告が表示されます。</Help></HStack></th>
+              <th scope="col" data-align="center" style={{ width: "20%" }}><HStack gap="2xs">有効<Help label="有効">無効にした科目は、経費申請で選択できなくなります。</Help></HStack></th>
               <th scope="col" data-fit><VisuallyHidden>操作</VisuallyHidden></th>
             </tr>
           </thead>
@@ -79,7 +79,7 @@ export function CategoriesPage() {
                 <td data-fit>
                   <Menu.Root positioning={{ placement: "bottom-end" }}>
                     <Menu.Trigger asChild>
-                      <IconButton size="sm" variant="ghost" label={`${c.name} の操作`}>
+                      <IconButton size="sm" emphasis="ghost" label={`${c.name} の操作`}>
                         <Icon asChild><Ellipsis /></Icon>
                       </IconButton>
                     </Menu.Trigger>
@@ -97,8 +97,8 @@ export function CategoriesPage() {
   )
 
   return (
-    <VStack gap={4} className="page">
-      <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
+    <VStack gap="md" className="page">
+      <header className="page-head" data-scope="stack" data-part="root" data-direction="row" data-wrap="" data-justify="between" data-gap="md">
         <h1>勘定科目</h1>
         <Button onClick={() => setAdding(true)}>科目を追加</Button>
       </header>
@@ -116,7 +116,7 @@ function Help({ label, children }: { label: string; children: string }) {
   return (
     <Tooltip.Root openDelay={200}>
       <Tooltip.Trigger asChild>
-        <IconButton size="xs" variant="ghost" label={`「${label}」の説明`}>
+        <IconButton size="xs" emphasis="ghost" label={`「${label}」の説明`}>
           <Icon asChild><CircleHelp /></Icon>
         </IconButton>
       </Tooltip.Trigger>
@@ -148,7 +148,7 @@ function Add({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange: (open
       <Dialog.Content>
         <Dialog.Title>科目を追加</Dialog.Title>
         <form noValidate onSubmit={submit}>
-          <VStack gap={6}>
+          <VStack gap="lg">
             <Field.Root required invalid={!!error}>
               <Field.Label>科目名<Field.RequiredIndicator /></Field.Label>
               <Field.Input ref={input} value={name} onChange={(e) => setName(e.currentTarget.value)} />
@@ -180,7 +180,7 @@ function Add({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange: (open
             </Field.Root>
 
             <Actions>
-              <Button variant="ghost" onClick={close}>キャンセル</Button>
+              <Button emphasis="ghost" onClick={close}>キャンセル</Button>
               <Button type="submit">追加する</Button>
             </Actions>
           </VStack>

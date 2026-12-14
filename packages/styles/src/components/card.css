@@ -36,7 +36,8 @@
   }
   /* footer に Actions を置いたら幅いっぱいに伸ばす。伸ばさないと Actions ごと右に寄り、
      align（start / between）が効かない */
-  [data-scope="card"][data-part="footer"] > [data-kh="actions"] {
+  /* 部品をまたぐ結合子（契約の 1 章）。Actions も契約にあるので、差し替えても両方に当たる */
+  [data-scope="card"][data-part="footer"] > [data-scope="actions"] {
     flex: 1;
   }
 

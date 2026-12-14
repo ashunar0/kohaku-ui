@@ -69,6 +69,7 @@
   --kh-space-5: 1.25rem;
   --kh-space-6: 1.5rem;
   --kh-space-8: 2rem;
+  --kh-space-12: 3rem;  /* Stack の gap="2xl" */
 
   /* 12 / 14 / 16 / 20 / 24（実測と経緯は docs/notes.md）。13 は持たない（14 と見分けがつかない）。
      20 はページ見出し。40px のボタンと同じ行に並べたとき、16 では小さく 24 では主張しすぎた。
@@ -151,6 +152,11 @@
   --kh-glyph-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E");
   --kh-glyph-triangle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /%3E%3Cpath d='M12 9v4' /%3E%3Cpath d='M12 17h.01' /%3E%3C/svg%3E");
   --kh-glyph-circle-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='m16 9-5.5 5.5L8 12' /%3E%3C/svg%3E");
+
+  /* Button の処理中のくるくる（::before の mask）。Spinner と同じ動き: 弧が 1 → 90 に伸び、先端を進めながら縮む。
+     伸び縮みは SVG の animate が持ち、回転は CSS が持つ。still は動きを減らす設定のとき用（弧を止めて回すだけ） */
+  --kh-glyph-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-dasharray='1 200'%3E%3Canimate attributeName='stroke-dasharray' values='1 200;90 200;90 200' keyTimes='0;0.5;1' dur='1.4s' repeatCount='indefinite' calcMode='spline' keySplines='0.42 0 0.58 1;0.42 0 0.58 1'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-35;-124' keyTimes='0;0.5;1' dur='1.4s' repeatCount='indefinite' calcMode='spline' keySplines='0.42 0 0.58 1;0.42 0 0.58 1'/%3E%3C/circle%3E%3C/svg%3E");
+  --kh-glyph-spinner-still: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-dasharray='90 200'/%3E%3C/svg%3E");
 
   --kh-duration-fast: 120ms;
   --kh-duration-md:   180ms;

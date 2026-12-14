@@ -2418,3 +2418,38 @@ CSS はタグ名で当てない）のに合わせた。上の「accent の淡い
   Link のように文の中に置く部品が、周りの大きさ（12px の補足文など）を無視して 14px になる。Badge・Button などは
   もともと自分で持っている。base.css を読むページでは body が 14px なので、見た目は変わらない（差 0）
 - 契約の決まりは、文の中に置く部品（Link・Icon）には当てないほうがいい。brain-db に伝えた
+
+### 契約 v1（Button / IconButton / Actions / Stack / Icon）に合わせた（2026-12-14）
+
+`docs/contract.md` の v1 に合わせて、5 つの部品を `data-scope` / `data-part` と契約の軸に移した。
+Storybook の全 164 ストーリーで、直す前と後の computed style と矩形を light / dark で比べた。差は次のものだけ:
+
+- 処理中のくるくるの要素が無くなった（くるくるは CSS が描く。下）
+- Icon の Default（文の外に置いた Icon）が 16px → 14px（契約の「指定が無いときは 1em」。周りは 14px）
+- ストーリーの説明の文字（IconButton の「variant」→「tone / emphasis」、Stack の Gap の「gap={4}」→「gap="md"」）と、Button の States に足した段
+- Spinner の回転中の矩形の 0.1px の揺れ（測るたびに出る）
+
+判断:
+
+- **Button の既定（tone なし）は、今までどおり青の塗り。** tone="accent" も同じ青。tone="neutral" の塗りは反転した面（Tooltip と同じ `--kh-color-inverse`）。
+  契約は「指定なし」と「neutral」を別のものとして扱うので、kohaku の Badge（指定なし = neutral）と既定の意味が違ってよい
+- **success / warning / info の塗りを足した。** status の塗りの色（`--kh-color-success` など）をそのまま使う。
+  **info（P5）は light で accent（P7）と近い（仮）。** Badge の accent と同じ「info が青」の問題で、info の色を決めるときに一緒に見直す
+- **outline / ghost に tone を付けると、文字の色が tone になる**（線は今までどおり border-strong）。tone の文字の色は「地の上の文字」の色
+  （danger は `--kh-color-invalid`、ほかは `*-deep`）。tone を付けないときは今までどおり
+- **subtle / surface / plain は用意していない**（solid になる）
+- **処理中のくるくるは `::before` の `mask` で描く。** 絵は `--kh-glyph-spinner`（SVG の animate で弧を伸び縮みさせる）、回転は CSS。
+  Spinner と同じ動きで、動きを減らす設定では弧を止めて 2.4s で回す（`--kh-glyph-spinner-still`）。読み上げは aria-busy に任せ、
+  今までの「処理中」などの読み上げ（loadingLabel）は無くなった。examples の loadingLabel も外した
+- **押せない状態は `:disabled` / `aria-disabled="true"` に当てる（契約）。ただし処理中（aria-disabled を付けている）は薄くしない**
+- **VStack / HStack は Stack の薄い別名として残した。** 向きだけを決め、既定は Stack と同じ（gap は md、折り返さない）。
+  freee Vibes と同じ名前で読みやすいため。今までの HStack の既定（8px・折り返す）は、使っている箇所に `gap="xs" wrap` と書いて残した
+- **gap の名前と長さ:** none 0 / 2xs 4 / xs 8 / sm 12 / md 16 / lg 24 / xl 32 / 2xl 48px。今使っている番号（0/1/2/3/4/6/8）を順に当て、
+  2xl のために `--kh-space-12`（3rem）を足した。20px（`--kh-space-5`）は Stack からは使えなくなった（使っている箇所は無かった）
+- **Icon の大きさの既定は 1em**（契約）。Button などが `--kh-icon-size` を決めている場所は変えていない
+- **Ark の部品に asChild で渡したときは、契約の data-scope / data-part を残す（契約 1 章の暫定）。** React は props より後ろに、
+  Vue は `inheritAttrs: false` にして attrs を先に bind し、契約の属性を後ろに書いた。Badge / Card / Stack / Actions / Icon も同じにした。
+  Ark の Trigger（Dialog・Menu・Popover・Tooltip）と Dialog の CloseTrigger に Button を渡して、開閉・Esc・外側のクリック・
+  キーボード操作・フォーカスの戻りが直す前と同じに動くことを、React（Storybook）と Vue（playground）で確かめた。Ark は id で要素を探していた
+- Card の footer の Actions は、契約の「部品をまたぐ結合子」（`[data-scope="card"][data-part="footer"] > [data-scope="actions"]`）で当てた
+- Table のセルの中の HStack の扱い（行内の箱にする）は、`[data-scope="stack"][data-direction="row"]` に当てた

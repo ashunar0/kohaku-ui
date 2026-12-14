@@ -21,7 +21,7 @@ export const Default: Story = {
   render: () => (
     <DescriptionList style={{ maxWidth: "32rem" }}>
       <DescriptionList.Item term="申請者" align="center">
-        <HStack gap={2} wrap={false}>
+        <HStack gap="xs">
           <Avatar name="山田 太郎" />
           <span>山田 太郎</span>
         </HStack>

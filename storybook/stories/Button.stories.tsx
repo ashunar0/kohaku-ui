@@ -14,7 +14,8 @@ const meta = {
   component: Button,
   args: { children: "保存する" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["solid", "outline", "ghost", "danger"] },
+    tone: { control: "inline-radio", options: [undefined, "neutral", "accent", "success", "danger", "warning", "info"] },
+    emphasis: { control: "inline-radio", options: [undefined, "solid", "outline", "ghost"] },
     size: { control: "inline-radio", options: ["xs", "sm", "md", "lg"] },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
@@ -30,9 +31,9 @@ export const Variants: Story = {
   render: () => (
     <Group>
       <Button>solid</Button>
-      <Button variant="outline">outline</Button>
-      <Button variant="ghost">ghost</Button>
-      <Button variant="danger">danger</Button>
+      <Button emphasis="outline">outline</Button>
+      <Button emphasis="ghost">ghost</Button>
+      <Button tone="danger">danger</Button>
     </Group>
   ),
 }
@@ -57,7 +58,7 @@ export const WithIcon: Story = {
   render: () => (
     <Group>
       <Button><Save />保存する</Button>
-      <Button variant="outline" size="sm"><Save />下書き保存</Button>
+      <Button emphasis="outline" size="sm"><Save />下書き保存</Button>
     </Group>
   ),
 }
@@ -66,19 +67,18 @@ export const Disabled: Story = { args: { disabled: true } }
 
 /**
  * 処理中。文字をくるくるに入れ替え、幅はそのまま（並んだボタンが動かない）。
- * disabled にはしない（フォーカスが外れる）。aria-disabled を付けてクリックと送信を打ち消す。
- * 読み上げは loadingLabel（既定「処理中」）
+ * くるくるは CSS が ::before で描く（契約。マークアップには data-loading と aria-busy だけ）。
+ * disabled にはしない（フォーカスが外れる）。aria-disabled を付けてクリックと送信を打ち消す
  */
 export const Loading: Story = {
   render: () => (
     <Group>
-      <Button variant="outline">差し戻す</Button>
-      <Button loading loadingLabel="承認中">承認する</Button>
+      <Button emphasis="outline">差し戻す</Button>
+      <Button loading>承認する</Button>
     </Group>
   ),
 }
 
-/** variant ごとの状態。左から ふだん / 押せない / 処理中 */
 /**
  * 画面を移る操作は <a>（ルーターの Link）にする。`asChild` で子の要素に見た目だけ渡す。
  * <button> で移動すると、新しいタブで開く・URL をコピーするができない。
@@ -88,20 +88,40 @@ export const AsChild: Story = {
   render: () => (
     <Group>
       <Button asChild><a href="#new">新しい申請</a></Button>
-      <Button variant="outline" asChild><a href="#list">一覧に戻る</a></Button>
+      <Button emphasis="outline" asChild><a href="#list">一覧に戻る</a></Button>
     </Group>
   ),
 }
 
+const row = ([name, props]: readonly [string, object]) => [
+  <Button key={`${name}-n`} {...props}>{name}</Button>,
+  <Button key={`${name}-d`} {...props} disabled>{name}</Button>,
+  <Button key={`${name}-l`} {...props} loading>{name}</Button>,
+]
+const grid = { display: "grid", gridTemplateColumns: "repeat(3, max-content)", gap: "0.75rem 1rem" } as const
+
+/**
+ * 状態を並べたもの。左から ふだん / 押せない / 処理中。
+ * 下の段は tone（docs/contract.md。既定の emphasis で 6 つを描き分ける）と、tone を付けた outline / ghost
+ */
 export const States: Story = {
   render: () => (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", gap: "0.75rem 1rem" }}>
-      {(["solid", "outline", "ghost", "danger"] as const).flatMap((v) => [
-        <Button key={`${v}-n`} variant={v}>{v}</Button>,
-        <Button key={`${v}-d`} variant={v} disabled>{v}</Button>,
-        <Button key={`${v}-l`} variant={v} loading>{v}</Button>,
-      ])}
+    <div style={{ display: "grid", gap: "1.5rem" }}>
+      <div style={grid}>
+        {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).flatMap(row)}
+      </div>
+      <div style={grid}>
+        {([
+          ["neutral", { tone: "neutral" }],
+          ["accent", { tone: "accent" }],
+          ["success", { tone: "success" }],
+          ["warning", { tone: "warning" }],
+          ["info", { tone: "info" }],
+          ["danger outline", { tone: "danger", emphasis: "outline" }],
+          ["danger ghost", { tone: "danger", emphasis: "ghost" }],
+          ["success outline", { tone: "success", emphasis: "outline" }],
+        ] as const).flatMap(row)}
+      </div>
     </div>
   ),
 }
-

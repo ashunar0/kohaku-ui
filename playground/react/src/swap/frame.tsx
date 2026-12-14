@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Badge, Button, Card, type Emphasis, type Size, type Tone } from "@kohaku/react"
+import { Actions, Badge, Button, Card, HStack, Icon, IconButton, Stack, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -22,14 +22,38 @@ const themes = {
       await import("./hisui/components/badge.css")
       await import("./hisui/components/card.css")
     },
-    set: (dark: boolean) => document.documentElement.classList.toggle("dark", dark),
+    /* 契約は data-theme（3 章）。hisui の CSS を取り直すまでは今の .dark も付ける */
+    set: (dark: boolean) => {
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light")
+      document.documentElement.classList.toggle("dark", dark)
+    },
     page: { background: "var(--hs-color-canvas)", color: "var(--hs-color-fg)" },
   },
 }[ds]
 
 const tones: (Tone | undefined)[] = [undefined, "neutral", "accent", "success", "danger", "warning", "info"]
-const emphases: (Emphasis | undefined)[] = [undefined, "solid", "subtle", "outline", "surface", "plain"]
-const sizes: (Size | undefined)[] = [undefined, "xs", "sm", "md", "lg"]
+const emphases: (Emphasis | undefined)[] = [undefined, "solid", "subtle", "outline", "surface", "ghost", "plain"]
+const sizes: (Size | undefined)[] = [undefined, "xs", "sm", "md", "lg", "xl"]
+const gaps: Gap[] = ["none", "2xs", "xs", "sm", "md", "lg", "xl", "2xl"]
+
+/* Lucide の幾何（viewBox 24 / stroke 2 / round）。Icon が <svg> を出す */
+const SaveIcon = ({ size }: { size?: Size }) => (
+  <Icon size={size}>
+    <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+    <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+    <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+  </Icon>
+)
+const BellIcon = () => (
+  <Icon><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></Icon>
+)
+const Cell = ({ children }: { children: ReactNode }) => (
+  <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>{children}</div>
+)
+/* Stack の間隔が見えるように置く箱。どちらの CSS も当たらない */
+const Box = ({ children }: { children: ReactNode }) => (
+  <span style={{ padding: "2px 8px", border: "1px dashed currentColor", opacity: 0.6, fontSize: 12, fontFamily: "system-ui" }}>{children}</span>
+)
 const cardEmphases: (Emphasis | undefined)[] = [undefined, "outline", "subtle"]
 const cardStates = [
   { name: "flat" },
@@ -62,7 +86,10 @@ function SampleCard(props: { emphasis?: Emphasis; size?: Size; elevated?: boolea
       </Card.Header>
       <Card.Body>メンバーは 12 人です。</Card.Body>
       <Card.Footer>
-        <Button variant="outline" size="sm">招待リンクを発行</Button>
+        <Actions>
+          <Button emphasis="ghost" size="sm">キャンセル</Button>
+          <Button size="sm">招待リンクを発行</Button>
+        </Actions>
       </Card.Footer>
     </Card.Root>
   )
@@ -103,6 +130,126 @@ function Page() {
             ))}
           </div>
         ))}
+      </Section>
+
+      <Section title="Button — tone × emphasis">
+        <table style={{ borderCollapse: "separate", borderSpacing: "8px 8px" }}>
+          <thead>
+            <tr>
+              <th />
+              {emphases.map((e) => <th key={e ?? "none"} style={{ ...label, textAlign: "left" }}>{e ?? none}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {tones.map((t) => (
+              <tr key={t ?? "none"}>
+                <th style={{ ...label, textAlign: "left" }}>{t ?? none}</th>
+                {emphases.map((e) => (
+                  <td key={e ?? "none"}><Button tone={t} emphasis={e} size="sm">{t ?? "既定"}</Button></td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <Section title="Button — size">
+        <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+          {sizes.map((s) => (
+            <Cell key={s ?? "none"}><span style={label}>{s ?? none}</span><Button size={s}>保存する</Button></Cell>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Button — 状態（ふだん / disabled / aria-disabled のリンク / loading）とアイコン">
+        <div style={{ display: "flex", gap: 12, alignItems: "flex-end", flexWrap: "wrap" }}>
+          {([undefined, "outline", "ghost"] as const).map((e) => (
+            <Cell key={e ?? "none"}>
+              <span style={label}>{e ?? none}</span>
+              <div style={{ display: "flex", gap: 8 }}>
+                <Button emphasis={e}>保存</Button>
+                <Button emphasis={e} disabled>保存</Button>
+                <Button emphasis={e} asChild><a href="#" aria-disabled="true" onClick={(ev) => ev.preventDefault()}>一覧へ</a></Button>
+                <Button emphasis={e} loading>保存</Button>
+              </div>
+            </Cell>
+          ))}
+          <Cell>
+            <span style={label}>Icon + 文字 / data-icon / indicator / loading</span>
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <Button><SaveIcon />保存する</Button>
+              <Button emphasis="outline" size="sm"><SaveIcon />下書き</Button>
+              <IconButton label="保存" emphasis="outline"><SaveIcon /></IconButton>
+              <IconButton label="通知（未読あり）" emphasis="ghost" indicator><BellIcon /></IconButton>
+              <IconButton label="保存" loading><SaveIcon /></IconButton>
+              {(["xs", "sm", "md", "lg"] as const).map((s) => (
+                <IconButton key={s} label={`保存 ${s}`} emphasis="outline" size={s}><SaveIcon /></IconButton>
+              ))}
+            </div>
+          </Cell>
+        </div>
+      </Section>
+
+      <Section title="Actions — align">
+        <div style={{ display: "grid", gap: 8, maxWidth: 480 }}>
+          {([undefined, "start", "between"] as const).map((a) => (
+            <Cell key={a ?? "none"}>
+              <span style={label}>align: {a ?? none}</span>
+              <div style={{ width: "100%", outline: "1px dashed #8888" }}>
+                <Actions align={a}>
+                  <Button emphasis="ghost">キャンセル</Button>
+                  <Button>保存</Button>
+                </Actions>
+              </div>
+            </Cell>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Stack — direction と gap（8 段）">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div>
+            <span style={label}>direction: row（gap ごと）</span>
+            {gaps.map((g) => (
+              <div key={g} style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 4 }}>
+                <span style={{ ...label, width: 40 }}>{g}</span>
+                <Stack direction="row" gap={g}><Box>A</Box><Box>B</Box><Box>C</Box></Stack>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: 16 }}>
+            <div>
+              <span style={label}>（なし）= 縦・md</span>
+              <Stack><Box>A</Box><Box>B</Box><Box>C</Box></Stack>
+            </div>
+            <div>
+              <span style={label}>縦・xs・align end</span>
+              <Stack gap="xs" align="end"><Box>A</Box><Box>BBBB</Box><Box>C</Box></Stack>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Stack — wrap・justify・align（横）">
+        <div style={{ display: "grid", gap: 8, maxWidth: 320 }}>
+          <span style={label}>wrap（幅 320px）</span>
+          <Stack direction="row" gap="xs" wrap>{gaps.map((g) => <Box key={g}>{g}</Box>)}</Stack>
+          <span style={label}>wrap なし</span>
+          <Stack direction="row" gap="xs">{gaps.map((g) => <Box key={g}>{g}</Box>)}</Stack>
+          <span style={label}>justify: between / align: 既定（center）</span>
+          <Stack direction="row" justify="between"><Box>左</Box><Button size="sm">右</Button></Stack>
+        </div>
+      </Section>
+
+      <Section title="Icon — size と、文の中（指定なしは 1em）">
+        <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+          {sizes.map((s) => (
+            <Cell key={s ?? "none"}><span style={label}>{s ?? none}</span><SaveIcon size={s} /></Cell>
+          ))}
+          {[12, 14, 16, 20, 24].map((px) => (
+            <span key={px} style={{ fontSize: px, display: "inline-flex", gap: 4, alignItems: "center" }}><SaveIcon />{px}px の文</span>
+          ))}
+        </div>
       </Section>
 
       <Section title="Card — emphasis × elevated / divided">
@@ -149,7 +296,7 @@ function Page() {
           </Card.Root>
           <Card.Root divided>
             <Card.Header><Card.Title>header + footer</Card.Title></Card.Header>
-            <Card.Footer><Button size="sm" variant="outline">閉じる</Button></Card.Footer>
+            <Card.Footer><Button size="sm" emphasis="outline">閉じる</Button></Card.Footer>
           </Card.Root>
         </div>
       </Section>
@@ -167,21 +314,21 @@ function Page() {
                 <Card.Description>中側は既定（emphasis・size・divided なし）。</Card.Description>
               </Card.Header>
               <Card.Body>¥12,800</Card.Body>
-              <Card.Footer><Button size="sm" variant="outline">詳細</Button></Card.Footer>
+              <Card.Footer><Button size="sm" emphasis="outline">詳細</Button></Card.Footer>
             </Card.Root>
           </Card.Body>
-          <Card.Footer><Button size="sm" variant="outline">閉じる</Button></Card.Footer>
+          <Card.Footer><Button size="sm" emphasis="outline">閉じる</Button></Card.Footer>
         </Card.Root>
       </Section>
 
-      <Section title="Card — 中に置くもの（Badge・footer の Actions）">
+      <Section title="Card — 中に置くもの（Stack で並べた Badge・footer の Actions）">
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <Card.Root>
             <Card.Header>
-              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <HStack gap="xs">
                 <Card.Title>Pro</Card.Title>
                 <Badge tone="warning">承認待ち</Badge>
-              </div>
+              </HStack>
               <Card.Description>チームで使う</Card.Description>
             </Card.Header>
           </Card.Root>
@@ -189,8 +336,8 @@ function Page() {
             <Card.Header><Card.Title>Actions align="between"</Card.Title></Card.Header>
             <Card.Footer>
               <Actions align="between">
-                <Button variant="ghost" size="sm">キャンセル</Button>
-                <Button variant="outline" size="sm">ログアウト</Button>
+                <Button emphasis="ghost" size="sm">キャンセル</Button>
+                <Button emphasis="outline" size="sm">ログアウト</Button>
               </Actions>
             </Card.Footer>
           </Card.Root>

@@ -29,7 +29,7 @@ export const Attached: Story = {
   render: (args) => (
     <Group {...args}>
       <Input placeholder="キーワードで検索" />
-      <Button variant="outline">検索</Button>
+      <Button emphasis="outline">検索</Button>
     </Group>
   ),
 }
@@ -54,11 +54,11 @@ export const ActionsRow: StoryObj = {
   render: () => (
     <div style={{ display: "grid", gap: "1rem" }}>
       <Actions>
-        <Button variant="outline">キャンセル</Button>
+        <Button emphasis="outline">キャンセル</Button>
         <Button>保存する</Button>
       </Actions>
       <Actions align="between">
-        <Button variant="ghost">削除</Button>
+        <Button emphasis="ghost">削除</Button>
         <Button>保存する</Button>
       </Actions>
     </div>

@@ -1,7 +1,8 @@
+import type { Size } from "./types"
 import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from "react"
 
 /**
- * Lucide 等の SVG に kohaku のサイズ規約を与える。
+ * docs/contract.md の Icon。Lucide 等の SVG に大きさの規約を与える。
  * 期待する幾何: viewBox 0 0 24 24 / stroke-width 2 / round / currentColor
  *
  * 使い方は 2 つ。
@@ -15,7 +16,8 @@ import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, 
  *      <Icon asChild><Search /></Icon>
  */
 export type IconProps = ComponentPropsWithoutRef<"svg"> & {
-  size?: "sm" | "md" | "lg" | "xl"
+  /** kohaku は sm / md（既定）/ lg / xl を用意している */
+  size?: Size
   /** children の <svg> に data-* を付けるだけにする。kohaku は <svg> を出さない */
   asChild?: boolean
   children?: ReactNode
@@ -27,17 +29,18 @@ export function Icon({ size, asChild, children, ...props }: IconProps) {
     if (!isValidElement(child)) return null
     /* 利用側が child に直接書いた属性を勝たせる（kohaku は既定を与えるだけ） */
     return cloneElement(child as ReactElement<Record<string, unknown>>, {
-      "data-kh": "icon",
       "data-size": size,
       "aria-hidden": true,
       ...props,
       ...(child.props as Record<string, unknown>),
+      /* 契約の data-scope / data-part は最後（docs/contract.md の 1 章） */
+      "data-scope": "icon",
+      "data-part": "root",
     })
   }
 
   return (
     <svg
-      data-kh="icon"
       data-size={size}
       viewBox="0 0 24 24"
       fill="none"
@@ -47,6 +50,8 @@ export function Icon({ size, asChild, children, ...props }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
       {...props}
+      data-scope="icon"
+      data-part="root"
     >
       {children}
     </svg>

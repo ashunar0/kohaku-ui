@@ -46,7 +46,7 @@ export function App() {
         padding: ".75rem 0", marginBottom: "1.5rem",
         background: "var(--kh-color-canvas)", borderBottom: "1px solid var(--kh-color-border)",
       }}>
-        <Button variant="outline" size="sm" onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}>
+        <Button emphasis="outline" size="sm" onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}>
           テーマ: {theme}
         </Button>
         <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-muted)" }}>
@@ -91,31 +91,31 @@ export function App() {
       </div>
 
       <h2 style={h2}>Input numeric — 金額・数量。右寄せ・等幅数字・数字用の縦位置</h2>
-      <HStack gap={6}>
+      <HStack wrap gap="lg">
         <Group><Input numeric defaultValue="12,800" aria-label="金額" style={{ width: "10rem" }} /><Affix>円</Affix></Group>
         <Group><Input numeric defaultValue="3" aria-label="数量" style={{ width: "5rem" }} /><Affix>個</Affix></Group>
         <Input defaultValue="交通費" aria-label="科目" style={{ width: "10rem" }} />
       </HStack>
 
       <h2 style={h2}>Button loading — 文字をくるくるに入れ替える。幅は変わらない</h2>
-      <HStack>
-        <Button variant="outline" loading>差し戻す</Button>
-        <Button loading loadingLabel="承認中">承認する</Button>
-        <IconButton variant="ghost" label="ヘルプ" loading>{SearchGlyph}</IconButton>
+      <HStack wrap gap="xs">
+        <Button emphasis="outline" loading>差し戻す</Button>
+        <Button loading>承認する</Button>
+        <IconButton emphasis="ghost" label="ヘルプ" loading>{SearchGlyph}</IconButton>
         <Button onClick={() => { setSaving(true); setTimeout(() => setSaving(false), 1500) }} loading={saving}>押すと 1.5 秒</Button>
       </HStack>
 
       <h2 style={h2}>Button asChild — 画面を移る操作をボタンの形で出す</h2>
-      <HStack>
+      <HStack wrap gap="xs">
         <Button>新しい申請</Button>
         <Button asChild><a href="#new">新しい申請</a></Button>
-        <Button variant="outline" asChild><a href="#new">一覧に戻る</a></Button>
-        <IconButton variant="ghost" label="ヘルプ" asChild><a href="#help">{SearchGlyph}</a></IconButton>
-        <IconButton variant="ghost" label="通知（未読あり）" indicator asChild><a href="#help">{SearchGlyph}</a></IconButton>
+        <Button emphasis="outline" asChild><a href="#new">一覧に戻る</a></Button>
+        <IconButton emphasis="ghost" label="ヘルプ" asChild><a href="#help">{SearchGlyph}</a></IconButton>
+        <IconButton emphasis="ghost" label="通知（未読あり）" indicator asChild><a href="#help">{SearchGlyph}</a></IconButton>
       </HStack>
 
       <h2 style={h2}>Avatar — 画像が無い・読み込めないときは名前の 1 文字目</h2>
-      <HStack>
+      <HStack wrap gap="xs">
         <Avatar name="あさひ" />
         <Avatar name="山田 太郎" />
         <Avatar name="Asahi" />
@@ -138,7 +138,7 @@ export function App() {
 
       <h2 style={h2}>DescriptionList — 項目名を左の列にそろえ、1 項目 1 行</h2>
       <DescriptionList style={{ maxWidth: "28rem" }}>
-        <DescriptionList.Item term="申請者" align="center"><HStack gap={2} wrap={false}><Avatar name="山田 太郎" /><span>山田 太郎</span></HStack></DescriptionList.Item>
+        <DescriptionList.Item term="申請者" align="center"><HStack gap="xs"><Avatar name="山田 太郎" /><span>山田 太郎</span></HStack></DescriptionList.Item>
         <DescriptionList.Item term="部署">営業部</DescriptionList.Item>
         <DescriptionList.Item term="摘要">大阪支社との打ち合わせ（往復）。新幹線の指定席と、新大阪から支社までのタクシー代を含む</DescriptionList.Item>
       </DescriptionList>
@@ -149,7 +149,7 @@ export function App() {
       </p>
 
       <h2 style={h2}>Tag — 選んだ値の札。onRemove で外すボタンが出る</h2>
-      <HStack>
+      <HStack wrap gap="xs">
         <Tag type="状態" onRemove={() => toaster.create({ title: "状態の条件を外しました" })}>承認待ち</Tag>
         <Tag type="部署" onRemove={() => {}}>営業部</Tag>
         <Tag onRemove={() => {}}>タクシー</Tag>
@@ -157,11 +157,11 @@ export function App() {
       </HStack>
 
       <h2 style={h2}>VStack / HStack — 間隔は kohaku の間隔トークンの番号</h2>
-      <VStack gap={6} style={{ fontSize: ".875rem" }}>
-        <HStack>
+      <VStack gap="lg" style={{ fontSize: ".875rem" }}>
+        <HStack wrap gap="xs">
           <span style={{ padding: ".5rem .75rem", border: "1px dashed var(--kh-color-border-strong)", borderRadius: ".25rem" }}>HStack</span><span style={{ padding: ".5rem .75rem", border: "1px dashed var(--kh-color-border-strong)", borderRadius: ".25rem" }}>既定は 8px</span><span style={{ padding: ".5rem .75rem", border: "1px dashed var(--kh-color-border-strong)", borderRadius: ".25rem" }}>縦は中央</span>
         </HStack>
-        <HStack gap={4} justify="between">
+        <HStack wrap gap="md" justify="between">
           <span style={{ padding: ".5rem .75rem", border: "1px dashed var(--kh-color-border-strong)", borderRadius: ".25rem" }}>gap=4</span><span style={{ padding: ".5rem .75rem", border: "1px dashed var(--kh-color-border-strong)", borderRadius: ".25rem" }}>justify=between</span>
         </HStack>
         <VStack>
@@ -248,7 +248,7 @@ export function App() {
 
       <h2 style={h2}>Menu — Portal / Positioner は隠れている</h2>
       <Menu.Root positioning={{ placement: "bottom-start" }}>
-        <Menu.Trigger asChild><Button variant="outline">操作</Button></Menu.Trigger>
+        <Menu.Trigger asChild><Button emphasis="outline">操作</Button></Menu.Trigger>
         <Menu.Content>
           <Menu.Item value="view">内容を見る</Menu.Item>
           <Menu.Item value="copy">複製する</Menu.Item>
@@ -260,21 +260,21 @@ export function App() {
 
       <h2 style={h2}>IconButton — 正方形になる。label は必須</h2>
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-        {(["solid", "outline", "ghost", "danger"] as const).map((v) => (
-          <IconButton key={v} variant={v} label={`${v} の操作`}>
+        {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).map(([v, props]) => (
+          <IconButton key={v} {...props} label={`${v} の操作`}>
             <Icon><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></Icon>
           </IconButton>
         ))}
         {(["xs", "sm", "md", "lg"] as const).map((sz) => (
-          <IconButton key={sz} variant="outline" size={sz} label={`${sz} の操作`}>
+          <IconButton key={sz} emphasis="outline" size={sz} label={`${sz} の操作`}>
             <Icon><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></Icon>
           </IconButton>
         ))}
         {/* 円にしたいときは L3 で 1 行 */}
-        <IconButton variant="ghost" label="円形" style={{ "--kh-button-radius": "var(--kh-radius-full)" } as never}>
+        <IconButton emphasis="ghost" label="円形" style={{ "--kh-button-radius": "var(--kh-radius-full)" } as never}>
           <Icon><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></Icon>
         </IconButton>
-        <Button variant="outline">文字のボタンと並べる</Button>
+        <Button emphasis="outline">文字のボタンと並べる</Button>
       </div>
 
       <h2 style={h2}>Icon — asChild なら外の svg に data-* を足すだけ</h2>
@@ -300,12 +300,12 @@ export function App() {
       <h2 style={h2}>Toast — Toaster が中身を組み立てる</h2>
       <Toaster toaster={toaster} />
       <div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem" }}>
-        <Button variant="outline" size="sm" onClick={() => toaster.create({ title: "下書きを保存しました" })}>info（既定）</Button>
-        <Button variant="outline" size="sm" onClick={() => toaster.success({ title: "保存しました", description: "変更は全員に反映されます。" })}>success</Button>
-        <Button variant="outline" size="sm" onClick={() => toaster.warning({ title: "まもなくセッションが切れます" })}>warning</Button>
-        <Button variant="outline" size="sm" onClick={() => toaster.error({ title: "保存できませんでした", description: "通信が切れています。時間をおいてもう一度お試しください。" })}>error</Button>
-        <Button variant="outline" size="sm" onClick={() => toaster.create({ title: "3 件を削除しました", action: { label: "元に戻す", onClick: () => {} } })}>action</Button>
-        <Button variant="outline" size="sm" onClick={() => toaster.promise(new Promise((r) => setTimeout(r, 2000)), {
+        <Button emphasis="outline" size="sm" onClick={() => toaster.create({ title: "下書きを保存しました" })}>info（既定）</Button>
+        <Button emphasis="outline" size="sm" onClick={() => toaster.success({ title: "保存しました", description: "変更は全員に反映されます。" })}>success</Button>
+        <Button emphasis="outline" size="sm" onClick={() => toaster.warning({ title: "まもなくセッションが切れます" })}>warning</Button>
+        <Button emphasis="outline" size="sm" onClick={() => toaster.error({ title: "保存できませんでした", description: "通信が切れています。時間をおいてもう一度お試しください。" })}>error</Button>
+        <Button emphasis="outline" size="sm" onClick={() => toaster.create({ title: "3 件を削除しました", action: { label: "元に戻す", onClick: () => {} } })}>action</Button>
+        <Button emphasis="outline" size="sm" onClick={() => toaster.promise(new Promise((r) => setTimeout(r, 2000)), {
           loading: { title: "アップロード中…" }, success: { title: "アップロードしました" }, error: { title: "失敗しました" },
         })}>loading → success</Button>
       </div>
@@ -342,7 +342,7 @@ export function App() {
       <h2 style={h2}>Popover — Portal / Positioner は隠れている</h2>
       <Popover.Root positioning={{ placement: "bottom-start" }}>
         <Popover.Trigger asChild>
-          <Button variant="outline">表示項目</Button>
+          <Button emphasis="outline">表示項目</Button>
         </Popover.Trigger>
         <Popover.Content>
           <Popover.Title>表示する列</Popover.Title>
@@ -359,13 +359,13 @@ export function App() {
       <div style={{ display: "flex", gap: ".75rem", alignItems: "center" }}>
         <Tooltip.Root>
           <Tooltip.Trigger asChild>
-            <Button variant="outline">エクスポート</Button>
+            <Button emphasis="outline">エクスポート</Button>
           </Tooltip.Trigger>
           <Tooltip.Content>CSV でダウンロード</Tooltip.Content>
         </Tooltip.Root>
         <Tooltip.Root>
           <Tooltip.Trigger asChild>
-            <Button variant="ghost">招待</Button>
+            <Button emphasis="ghost">招待</Button>
           </Tooltip.Trigger>
           <Tooltip.Content>メンバーを招待するには管理者の権限が必要です。権限は組織の設定から変更できます。</Tooltip.Content>
         </Tooltip.Root>
@@ -432,9 +432,9 @@ export function App() {
           <Icon><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></Icon>
           保存する
         </Button>
-        <Button variant="outline">キャンセル</Button>
-        <Button variant="ghost">あとで</Button>
-        <Button variant="danger" size="sm">削除</Button>
+        <Button emphasis="outline">キャンセル</Button>
+        <Button emphasis="ghost">あとで</Button>
+        <Button tone="danger" size="sm">削除</Button>
         <Badge tone="success">公開中</Badge>
         <Badge tone="warning">承認待ち</Badge>
       </Group>
@@ -466,7 +466,7 @@ export function App() {
           <Field.HelperText>変更できません。</Field.HelperText>
         </Field.Root>
 
-        <Button variant="outline" size="sm" onClick={() => setInvalid((v) => !v)}>
+        <Button emphasis="outline" size="sm" onClick={() => setInvalid((v) => !v)}>
           invalid を切り替え（現在: {String(invalid)}）
         </Button>
       </div>
@@ -480,7 +480,7 @@ export function App() {
         <Input type="search" icon={SearchGlyph} placeholder="申請・メンバーを検索" aria-label="検索" />
         <Group attached>
           <Input placeholder="キーワードで検索" />
-          <Button variant="outline">検索</Button>
+          <Button emphasis="outline">検索</Button>
         </Group>
       </div>
 
@@ -514,7 +514,7 @@ export function App() {
         </Card.Header>
         <Card.Body style={{ fontSize: ".875rem" }}>招待リンクは 7 日で失効します。</Card.Body>
         <Card.Footer>
-          <Button variant="outline" size="sm">招待リンクを発行</Button>
+          <Button emphasis="outline" size="sm">招待リンクを発行</Button>
         </Card.Footer>
       </Card.Root>
 
@@ -531,7 +531,7 @@ export function App() {
             <Field.Input defaultValue="あさひ" />
           </Field.Root>
           <Actions>
-            <Dialog.CloseTrigger asChild><Button variant="outline">キャンセル</Button></Dialog.CloseTrigger>
+            <Dialog.CloseTrigger asChild><Button emphasis="outline">キャンセル</Button></Dialog.CloseTrigger>
             <Dialog.CloseTrigger asChild><Button>保存する</Button></Dialog.CloseTrigger>
           </Actions>
         </Dialog.Content>

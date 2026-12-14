@@ -21,7 +21,7 @@ export const Default: Story = {
     <div style={{ paddingBlock: "3rem" }}>
       <Tooltip.Root>
         <Tooltip.Trigger asChild>
-          <Button variant="outline">エクスポート</Button>
+          <Button emphasis="outline">エクスポート</Button>
         </Tooltip.Trigger>
         <Tooltip.Content>CSV でダウンロード</Tooltip.Content>
       </Tooltip.Root>
@@ -38,13 +38,13 @@ export const States: Story = {
     <div style={{ display: "flex", gap: "1rem", alignItems: "center", paddingBlock: "3rem 6rem" }}>
       <Tooltip.Root open positioning={{ placement: "top" }}>
         <Tooltip.Trigger asChild>
-          <Button variant="outline">1 行</Button>
+          <Button emphasis="outline">1 行</Button>
         </Tooltip.Trigger>
         <Tooltip.Content>CSV でダウンロード</Tooltip.Content>
       </Tooltip.Root>
       <Tooltip.Root open positioning={{ placement: "bottom" }}>
         <Tooltip.Trigger asChild>
-          <Button variant="ghost">折り返し</Button>
+          <Button emphasis="ghost">折り返し</Button>
         </Tooltip.Trigger>
         <Tooltip.Content>
           メンバーを招待するには管理者の権限が必要です。権限は組織の設定から変更できます。

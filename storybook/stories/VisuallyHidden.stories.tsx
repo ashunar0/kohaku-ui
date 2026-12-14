@@ -31,7 +31,7 @@ export const ColumnHeader: Story = {
         <tr>
           <td>佐藤 美咲</td>
           <td data-fit>
-            <IconButton size="sm" variant="ghost" label="佐藤 美咲の操作">
+            <IconButton size="sm" emphasis="ghost" label="佐藤 美咲の操作">
               <Icon><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></Icon>
             </IconButton>
           </td>

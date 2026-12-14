@@ -25,7 +25,7 @@
    高さ・中央寄せ・薄い文字。hover の地が付くのは消せていなかった */
 
 /* VStack / HStack — kohaku に入った。ページ・見出しの行・絞り込み・一括操作・表の下・ヘッダーで
-   flex を直書きしていた。header など意味のある要素には data-kh="hstack" を直接書く */
+   flex を直書きしていた。header など意味のある要素には data-scope="stack" data-part="root" data-direction="row" を直接書く */
 
 /* ===========================================================
    B. この画面固有のレイアウト（kohaku に入れるものではない）

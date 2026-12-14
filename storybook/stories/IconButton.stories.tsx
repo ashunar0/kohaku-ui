@@ -7,7 +7,7 @@ const Search = () => (
 
 /**
  * アイコンだけのボタン。CSS は Button と同じで `data-icon` が付くだけなので、
- * variant / size / state はそのまま効く。幅は `--kh-button-height` を見るので
+ * tone / emphasis / size / state はそのまま効く。幅は `--kh-button-height` を見るので
  * 祖先でサイズを寄せても正方形のまま付いてくる。
  *
  * `label` は必須。アイコンしか無いので名前が無いと読み上げが「ボタン」になる。
@@ -32,20 +32,20 @@ export const States: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "1rem" }}>
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-        {(["solid", "outline", "ghost", "danger"] as const).map((v) => (
-          <IconButton key={v} variant={v} label={`${v} の操作`}><Search /></IconButton>
+        {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }], ["danger", { tone: "danger" }]] as const).map(([v, props]) => (
+          <IconButton key={v} {...props} label={`${v} の操作`}><Search /></IconButton>
         ))}
-        <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>variant</span>
+        <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>tone / emphasis</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
         {(["xs", "sm", "md", "lg"] as const).map((sz) => (
-          <IconButton key={sz} variant="outline" size={sz} label={`${sz} の操作`}><Search /></IconButton>
+          <IconButton key={sz} emphasis="outline" size={sz} label={`${sz} の操作`}><Search /></IconButton>
         ))}
         <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>size（28 / 36 / 40 / 44）</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-        <IconButton variant="outline" disabled label="無効な操作"><Search /></IconButton>
-        <IconButton variant="outline" loading label="探す"><Search /></IconButton>
+        <IconButton emphasis="outline" disabled label="無効な操作"><Search /></IconButton>
+        <IconButton emphasis="outline" loading label="探す"><Search /></IconButton>
         <IconButton loading label="探す"><Search /></IconButton>
         <span style={{ fontSize: ".75rem", color: "var(--kh-color-fg-faint)" }}>disabled / loading</span>
       </div>
@@ -65,9 +65,9 @@ export const Indicator: Story = {
   render: () => (
     <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
       {(["xs", "sm", "md", "lg"] as const).map((sz) => (
-        <IconButton key={sz} variant="ghost" size={sz} indicator label="通知（未読 3 件）"><Bell /></IconButton>
+        <IconButton key={sz} emphasis="ghost" size={sz} indicator label="通知（未読 3 件）"><Bell /></IconButton>
       ))}
-      <IconButton variant="outline" indicator label="通知（未読 3 件）"><Bell /></IconButton>
+      <IconButton emphasis="outline" indicator label="通知（未読 3 件）"><Bell /></IconButton>
     </div>
   ),
 }
@@ -79,10 +79,10 @@ export const Indicator: Story = {
 export const Round: Story = {
   render: () => (
     <div style={{ display: "flex", gap: ".5rem" }}>
-      {(["solid", "outline", "ghost"] as const).map((v) => (
+      {([["solid", {}], ["outline", { emphasis: "outline" }], ["ghost", { emphasis: "ghost" }]] as const).map(([v, props]) => (
         <IconButton
           key={v}
-          variant={v}
+          {...props}
           label={`${v} の操作`}
           style={{ "--kh-button-radius": "var(--kh-radius-full)" } as never}
         >
@@ -98,7 +98,7 @@ export const InGroup: Story = {
   render: () => (
     <Group attached style={{ maxWidth: "20rem" }}>
       <Input placeholder="申請者・摘要で探す" aria-label="申請を探す" />
-      <IconButton variant="outline" label="探す"><Search /></IconButton>
+      <IconButton emphasis="outline" label="探す"><Search /></IconButton>
     </Group>
   ),
 }
@@ -111,7 +111,7 @@ export const WithTooltip: Story = {
   render: () => (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
-        <IconButton variant="ghost" label="内容を見る">
+        <IconButton emphasis="ghost" label="内容を見る">
           <Icon><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></Icon>
         </IconButton>
       </Tooltip.Trigger>
@@ -124,8 +124,8 @@ export const WithTooltip: Story = {
 export const WithTextButton: Story = {
   render: () => (
     <div style={{ display: "flex", gap: ".5rem", alignItems: "center" }}>
-      <Button variant="outline">CSV で書き出す</Button>
-      <IconButton variant="outline" label="探す"><Search /></IconButton>
+      <Button emphasis="outline">CSV で書き出す</Button>
+      <IconButton emphasis="outline" label="探す"><Search /></IconButton>
     </div>
   ),
 }

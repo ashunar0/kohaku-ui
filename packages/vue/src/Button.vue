@@ -1,7 +1,9 @@
 <script lang="ts">
 /**
- * 処理中の扱いと asChild は @kohaku/react の Button と同じ。
+ * docs/contract.md の Button（@kohaku/react と同じ）。tone / emphasis / size を属性に出すだけで、見た目は button.css が持つ。
  * attrs は自分で渡す（click を打ち消すため。自動のフォールスルーと重なると @click が 2 回走る）。
+ *
+ * 処理中のくるくるは CSS が描く（契約。マークアップに置かない）。読み上げは aria-busy に任せる。
  *
  * `as-child` で、slot の要素に見た目だけ渡す。画面を移る操作（<a>・RouterLink）をボタンの形で出すとき
  *   <Button as-child><a href="/new">新しい申請</a></Button>
@@ -11,31 +13,37 @@
  */
 import { firstElement } from "./as-child"
 import { cloneVNode, defineComponent, h, type PropType, type VNode } from "vue"
-import Spinner from "./Spinner.vue"
-import type { Size } from "./types"
+import type { Emphasis, Size, Tone } from "./types"
 
 export default defineComponent({
   name: "KhButton",
   inheritAttrs: false,
   props: {
-    variant: String as PropType<"solid" | "outline" | "ghost" | "danger">,
+    tone: String as PropType<Tone>,
+    emphasis: String as PropType<Emphasis>,
     size: String as PropType<Size>,
     type: { type: String as PropType<"button" | "submit" | "reset">, default: "button" },
-    /** 処理中。文字をくるくるに入れ替える（幅はそのまま）。押しても何も起きない */
+    /** 処理中。くるくるは CSS が描き（幅はそのまま）、押しても何も起きない */
     loading: { type: Boolean, default: false },
-    /** 処理中に読み上げる文言 */
-    loadingLabel: { type: String, default: "処理中" },
     /** slot の要素に見た目だけ渡す。kohaku は <button> を出さない */
     asChild: { type: Boolean, default: false },
   },
   setup(props, { slots, attrs }) {
     return () => {
       const nodes: VNode[] = slots.default?.() ?? []
-      const look = { "data-kh": "button", "data-variant": props.variant, "data-size": props.size }
+      // Ark の部品に as-child で渡されると、Ark の data-scope / data-part が attrs で来る。
+      // 契約の値を残すため、look は attrs より後ろに書く（docs/contract.md の 1 章、暫定）
+      const look = {
+        "data-scope": "button",
+        "data-part": "root",
+        "data-tone": props.tone,
+        "data-emphasis": props.emphasis,
+        "data-size": props.size,
+      }
       if (props.asChild) {
         const child = firstElement(nodes)
         if (!child) return null
-        return cloneVNode(child, { ...look, ...attrs })
+        return cloneVNode(child, { ...attrs, ...look })
       }
       // disabled にするとフォーカスが外れるので、押せないことは aria-disabled で伝え、
       // クリック（Enter・Space も含む）と送信を打ち消す
@@ -44,8 +52,14 @@ export default defineComponent({
         : attrs
       return h(
         "button",
-        { ...bound, ...look, "data-loading": props.loading ? "" : undefined, type: props.type },
-        [...nodes, props.loading ? h(Spinner, { label: props.loadingLabel }) : null],
+        {
+          ...bound,
+          ...look,
+          "data-loading": props.loading ? "" : undefined,
+          "aria-busy": props.loading ? "true" : undefined,
+          type: props.type,
+        },
+        nodes,
       )
     }
   },

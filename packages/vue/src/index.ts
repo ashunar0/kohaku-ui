@@ -58,6 +58,7 @@ export { default as Icon } from "./Icon.vue"
 export { default as Group } from "./Group.vue"
 export { default as Actions } from "./Actions.vue"
 export { default as Affix } from "./Affix.vue"
+export { default as Stack } from "./Stack.vue"
 export { default as VStack } from "./VStack.vue"
 export { default as HStack } from "./HStack.vue"
 export { Card } from "./card"
@@ -143,4 +144,4 @@ export const FileUpload = Object.assign(FileUploadVue, {
 // Ark をそのまま使うもの（隠すものが無いので再輸出）
 export { Collapsible, Field, Fieldset, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/vue"
 
-export type { Tone, Emphasis, Size, FieldSize, Space } from "./types"
+export type { Tone, Emphasis, Size, Gap, FieldSize } from "./types"

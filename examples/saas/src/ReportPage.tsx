@@ -141,8 +141,8 @@ export function ReportPage() {
   const [month, setMonth] = useState(["2026-11"])
 
   return (
-    <VStack gap={4} className="page">
-      <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
+    <VStack gap="md" className="page">
+      <header className="page-head" data-scope="stack" data-part="root" data-direction="row" data-wrap="" data-justify="between" data-gap="md">
         <h1>レポート</h1>
         <Actions>
           <Select.Root collection={months} value={month} onValueChange={(d) => setMonth(d.value)} className="report-month">
@@ -159,7 +159,7 @@ export function ReportPage() {
               ))}
             </Select.Content>
           </Select.Root>
-          <Button variant="outline">
+          <Button emphasis="outline">
             <Icon asChild><Download /></Icon>
             CSV 出力
           </Button>

@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Lucide 等の SVG に kohaku のサイズ規約を与える。
+ * docs/contract.md の Icon。Lucide 等の SVG に大きさの規約を与える。
  * 期待する幾何: viewBox 0 0 24 24 / stroke-width 2 / round / currentColor
  *
  * 使い方は 2 つ（@kohaku/react と同じ）。
@@ -15,15 +15,19 @@
  */
 import { firstElement } from "./as-child"
 import { cloneVNode, defineComponent, h, type PropType, type VNode } from "vue"
+import type { Size } from "./types"
 
 export default defineComponent({
   name: "KhIcon",
+  // Ark に as-child で渡されても契約の data-scope / data-part を残すため、attrs は自分で先に渡す（docs/contract.md の 1 章）
+  inheritAttrs: false,
   props: {
-    size: { type: String as PropType<"sm" | "md" | "lg" | "xl">, default: undefined },
+    /** kohaku は sm / md（既定）/ lg / xl を用意している */
+    size: { type: String as PropType<Size>, default: undefined },
     /** slot の <svg> に data-* を付けるだけにする。kohaku は <svg> を出さない */
     asChild: { type: Boolean, default: false },
   },
-  setup(props, { slots }) {
+  setup(props, { slots, attrs }) {
     return () => {
       const nodes: VNode[] = slots.default?.() ?? []
 
@@ -31,7 +35,9 @@ export default defineComponent({
         const child = firstElement(nodes)
         if (!child) return null
         return cloneVNode(child, {
-          "data-kh": "icon",
+          ...attrs,
+          "data-scope": "icon",
+          "data-part": "root",
           "data-size": props.size,
           "aria-hidden": "true",
         })
@@ -40,7 +46,9 @@ export default defineComponent({
       return h(
         "svg",
         {
-          "data-kh": "icon",
+          ...attrs,
+          "data-scope": "icon",
+          "data-part": "root",
           "data-size": props.size,
           viewBox: "0 0 24 24",
           fill: "none",

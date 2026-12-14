@@ -11,12 +11,12 @@ export function Group({ size, attached, ...props }: GroupProps) {
   return <div data-kh="group" data-size={size} data-attached={attached ? "" : undefined} {...props} />
 }
 
-/** 操作の行。既定は右寄せ */
+/** 操作の行（docs/contract.md の Actions）。既定は右寄せ */
 export type ActionsProps = ComponentPropsWithoutRef<"div"> & {
   align?: "start" | "end" | "between"
 }
 export function Actions({ align, ...props }: ActionsProps) {
-  return <div data-kh="actions" data-align={align === "end" ? undefined : align} {...props} />
+  return <div data-align={align === "end" ? undefined : align} {...props} data-scope="actions" data-part="root" />
 }
 
 /**

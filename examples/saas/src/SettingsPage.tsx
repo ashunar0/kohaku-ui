@@ -33,7 +33,7 @@ export function SettingsPage() {
   // 見出しの下はほかの画面と同じ 16px に見せる。タブは高さ 40px の真ん中に文字があり、上の縁が見えないので、
   // 箱の間を 16px にすると文字まで 27px 離れて見える。文字までが 16px 前後になるよう 4px にする
   return (
-    <VStack gap={1} className="page settings">
+    <VStack gap="2xs" className="page settings">
       <header className="page-head">
         <h1>設定</h1>
       </header>
@@ -73,7 +73,7 @@ function Profile() {
 
   return (
     <form noValidate onSubmit={submit} className="settings-form">
-      <VStack gap={6}>
+      <VStack gap="lg">
         <Field.Root required invalid={!!error}>
           <Field.Label>表示名<Field.RequiredIndicator /></Field.Label>
           <Field.Input value={name} onChange={(e) => setName(e.currentTarget.value)} />
@@ -112,7 +112,7 @@ function Profile() {
         <FileUpload label="プロフィール画像" accept="image/*" maxFiles={1} maxFileSize={2 * 1024 * 1024} />
 
         <Actions align="start">
-          <Button type="submit" loading={busy} loadingLabel="保存中">保存する</Button>
+          <Button type="submit" loading={busy}>保存する</Button>
         </Actions>
       </VStack>
     </form>
@@ -125,7 +125,7 @@ function Notify() {
 
   // 届く先（メール）と、各項目がいつ届くかは、名前だけでは読めないので書く
   return (
-    <VStack gap={6} className="settings-form">
+    <VStack gap="lg" className="settings-form">
       <p className="page-desc">オンにした項目は、メール（asahi@example.com）でお知らせします。</p>
       {notices.map((n) => (
         <Switch
@@ -152,14 +152,14 @@ function Account() {
   const word = "削除する"
 
   return (
-    <VStack gap={6} className="settings-form">
+    <VStack gap="lg" className="settings-form">
       <Card.Root>
         <Card.Header>
           <Card.Title>ログアウト</Card.Title>
         </Card.Header>
         <Card.Footer>
           <Actions align="start">
-            <Button variant="outline" onClick={() => toaster.create({ title: "すべての端末からログアウトしました" })}>
+            <Button emphasis="outline" onClick={() => toaster.create({ title: "すべての端末からログアウトしました" })}>
               すべての端末からログアウト
             </Button>
           </Actions>
@@ -173,7 +173,7 @@ function Account() {
         </Card.Header>
         <Card.Footer>
           <Actions align="start">
-            <Button variant="danger" onClick={() => setOpen(true)}>アカウントを削除</Button>
+            <Button tone="danger" onClick={() => setOpen(true)}>アカウントを削除</Button>
           </Actions>
         </Card.Footer>
       </Card.Root>
@@ -188,7 +188,7 @@ function Account() {
           <Dialog.Title ref={title} tabIndex={-1}>アカウントを削除しますか</Dialog.Title>
           <Dialog.Description>申請履歴と添付ファイルもすべて削除されます。この操作は取り消せません。</Dialog.Description>
 
-          <VStack gap={4}>
+          <VStack gap="md">
             <Alert.Root variant="danger">
               <Alert.Icon />
               <Alert.Title>承認待ちの申請が 3 件あります</Alert.Title>
@@ -201,9 +201,9 @@ function Account() {
           </VStack>
 
           <Actions>
-            <Dialog.CloseTrigger asChild><Button variant="ghost">キャンセル</Button></Dialog.CloseTrigger>
+            <Dialog.CloseTrigger asChild><Button emphasis="ghost">キャンセル</Button></Dialog.CloseTrigger>
             <Button
-              variant="danger"
+              tone="danger"
               disabled={confirm !== word}
               onClick={() => { setOpen(false); setConfirm(""); toaster.create({ title: "アカウントを削除しました" }) }}
             >

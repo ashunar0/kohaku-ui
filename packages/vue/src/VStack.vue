@@ -1,14 +1,8 @@
 <script setup lang="ts">
-/** 縦に積む。間隔の既定は 4（16px）、横幅いっぱいに伸ばす（@kohaku/react と同じ） */
-import type { Space } from "./types"
-
-defineProps<{
-  gap?: Space
-  align?: "start" | "center" | "end" | "stretch" | "baseline"
-  justify?: "start" | "center" | "end" | "between"
-}>()
+/** Stack の別名（縦）。向きだけを決め、ほかの既定は Stack と同じ。props は Stack に流れる（@kohaku/react と同じ） */
+import Stack from "./Stack.vue"
 </script>
 
 <template>
-  <div data-kh="vstack" :data-gap="gap" :data-align="align" :data-justify="justify"><slot /></div>
+  <Stack><slot /></Stack>
 </template>

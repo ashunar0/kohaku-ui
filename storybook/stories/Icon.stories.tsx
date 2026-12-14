@@ -46,7 +46,7 @@ export const InheritsColor: Story = {
 
 /**
  * `asChild` は、既に `<svg>` を出すコンポーネント（Lucide などのアイコンライブラリ）を
- * そのまま通すためのもの。kohaku は `data-kh="icon"` / `data-size` / `aria-hidden` を
+ * そのまま通すためのもの。kohaku は `data-scope="icon"` / `data-part="root"` / `data-size` / `aria-hidden` を
  * 足すだけで、幾何（viewBox・stroke）には触らない。入れ子の svg は作らない。
  *
  * Lucide の既定は kohaku が期待する幾何と同じなので、そのまま収まる。

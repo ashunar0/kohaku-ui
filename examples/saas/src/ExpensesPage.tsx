@@ -89,20 +89,20 @@ export function ExpensesPage() {
   // 見出しの下は 16px、まとまり（数字 / 一覧）の間は 32px、一覧の中（絞り込み・表・ページ送り）は 12px。
   // どこも同じ間隔だと、絞り込みがどの表に効くのか読めない
   return (
-    <VStack gap={4} className="page">
-      <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
+    <VStack gap="md" className="page">
+      <header className="page-head" data-scope="stack" data-part="root" data-direction="row" data-wrap="" data-justify="between" data-gap="md">
         <h1>経費申請</h1>
         <Actions>
-          <Button variant="outline">
+          <Button emphasis="outline">
             <Icon asChild><Download /></Icon>
             CSV 出力
           </Button>
-          <Button variant="outline" asChild><a href="#/import">明細の取り込み</a></Button>
+          <Button emphasis="outline" asChild><a href="#/import">明細の取り込み</a></Button>
           <Button asChild><a href="#/new">新規申請</a></Button>
         </Actions>
       </header>
 
-      <VStack gap={8}>
+      <VStack gap="xl">
       {/* ── サマリ ────────────────────────────────────────── */}
       <div className="stats">
         {[
@@ -119,9 +119,9 @@ export function ExpensesPage() {
         ))}
       </div>
 
-      <VStack gap={3}>
+      <VStack gap="sm">
       {/* ── 絞り込み ──────────────────────────────────────── */}
-      <HStack gap={3} className="filters">
+      <HStack wrap gap="sm" className="filters">
         <Group attached>
           <Input
             placeholder="申請者・摘要・申請番号で検索"
@@ -129,13 +129,13 @@ export function ExpensesPage() {
             onChange={(e) => { setQ(e.currentTarget.value); setPage(1) }}
             aria-label="申請を検索"
           />
-          <IconButton variant="outline" label="検索">
+          <IconButton emphasis="outline" label="検索">
             <Icon asChild><Search /></Icon>
           </IconButton>
         </Group>
 
         {/* 絞り込み 3 つは 1 かたまり。狭いときは 3 つ一緒に次の行へ落とす（日付だけ落ちると取り残されて見える） */}
-        <HStack gap={3} wrap={false}>
+        <HStack gap="sm">
           <Select.Root
             collection={statusFilter}
             value={[status]}
@@ -184,11 +184,11 @@ export function ExpensesPage() {
 
       {/* ── 一括操作 ──────────────────────────────────────── */}
       {picked.length > 0 ? (
-        <HStack gap={4} className="bulk">
+        <HStack wrap gap="md" className="bulk">
           <span>{picked.length} 件を選択中</span>
           <Actions align="start">
             <Button size="sm" onClick={() => approve(picked)}>一括承認</Button>
-            <Button size="sm" variant="outline" onClick={() => setPicked([])}>選択を解除</Button>
+            <Button size="sm" emphasis="outline" onClick={() => setPicked([])}>選択を解除</Button>
           </Actions>
         </HStack>
       ) : null}
@@ -252,7 +252,7 @@ export function ExpensesPage() {
                     }}
                   >
                     <Menu.Trigger asChild>
-                      <IconButton size="sm" variant="ghost" label={`${e.id} の操作`}>
+                      <IconButton size="sm" emphasis="ghost" label={`${e.id} の操作`}>
                         <Icon asChild><Ellipsis /></Icon>
                       </IconButton>
                     </Menu.Trigger>
@@ -284,7 +284,7 @@ export function ExpensesPage() {
           </tbody>
       </Table>
 
-      <HStack gap={4} justify="between" className="page-foot">
+      <HStack wrap gap="md" justify="between" className="page-foot">
         <p className="count">
           {rows.length === 0
             ? "0 件"

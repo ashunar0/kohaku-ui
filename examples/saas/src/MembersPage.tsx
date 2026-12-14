@@ -70,14 +70,14 @@ export function MembersPage() {
   )
 
   return (
-    <VStack gap={4} className="page">
-      <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
+    <VStack gap="md" className="page">
+      <header className="page-head" data-scope="stack" data-part="root" data-direction="row" data-wrap="" data-justify="between" data-gap="md">
         <h1>メンバー</h1>
         <Button onClick={() => setInviting(true)}>メンバーを招待</Button>
       </header>
 
-      <VStack gap={3}>
-        <HStack gap={3} className="filters">
+      <VStack gap="sm">
+        <HStack wrap gap="sm" className="filters">
           <Input
             icon={<Search />}
             type="search"
@@ -118,7 +118,7 @@ export function MembersPage() {
             {rows.map((m) => (
               <tr key={m.id}>
                 <td>
-                  <HStack gap={3} wrap={false}>
+                  <HStack gap="sm">
                     <Avatar name={m.name} />
                     <span>{m.name}</span>
                   </HStack>
@@ -138,7 +138,7 @@ export function MembersPage() {
                     }}
                   >
                     <Menu.Trigger asChild>
-                      <IconButton size="sm" variant="ghost" label={`${m.name} の操作`}>
+                      <IconButton size="sm" emphasis="ghost" label={`${m.name} の操作`}>
                         <Icon asChild><Ellipsis /></Icon>
                       </IconButton>
                     </Menu.Trigger>
@@ -203,7 +203,7 @@ function Invite({ open, onOpenChange }: { open: boolean; onOpenChange: (open: bo
       <Dialog.Content>
         <Dialog.Title>メンバーを招待</Dialog.Title>
         <form noValidate onSubmit={submit}>
-          <VStack gap={6}>
+          <VStack gap="lg">
             <Field.Root required invalid={!!error}>
               <Field.Label>メールアドレス<Field.RequiredIndicator /></Field.Label>
               <Field.Input ref={input} type="email" value={email} onChange={(e) => setEmail(e.currentTarget.value)} />
@@ -233,8 +233,8 @@ function Invite({ open, onOpenChange }: { open: boolean; onOpenChange: (open: bo
             </RadioGroup>
 
             <Actions>
-              <Button variant="ghost" onClick={close}>キャンセル</Button>
-              <Button type="submit" loading={busy} loadingLabel="送信中">招待する</Button>
+              <Button emphasis="ghost" onClick={close}>キャンセル</Button>
+              <Button type="submit" loading={busy}>招待する</Button>
             </Actions>
           </VStack>
         </form>

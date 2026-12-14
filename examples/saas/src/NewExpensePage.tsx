@@ -73,13 +73,13 @@ export function NewExpensePage() {
   const listed = order.filter((id) => errors[id])
 
   return (
-    <VStack gap={4} className="page new-expense">
+    <VStack gap="md" className="page new-expense">
       <header className="page-head">
         <h1>新規申請</h1>
       </header>
 
       <form noValidate onSubmit={submit} className="new-expense-form">
-        <VStack gap={6}>
+        <VStack gap="lg">
           {listed.length > 0 && (
             <Alert.Root variant="danger" ref={summary} tabIndex={-1}>
               <Alert.Icon />
@@ -170,8 +170,8 @@ export function NewExpensePage() {
           </Select.Root>
 
           <Actions align="start">
-            <Button type="submit" loading={busy} loadingLabel="申請中">申請する</Button>
-            <Button type="button" variant="outline" onClick={() => toaster.create({ title: "下書きを保存しました" })}>
+            <Button type="submit" loading={busy}>申請する</Button>
+            <Button type="button" emphasis="outline" onClick={() => toaster.create({ title: "下書きを保存しました" })}>
               下書きを保存
             </Button>
           </Actions>

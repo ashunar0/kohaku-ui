@@ -32,7 +32,7 @@ export const Default: Story = {
           <Steps.Content key={name} index={i} style={{ paddingTop: "2rem" }}>
             <p>{name}の中身</p>
             <Actions align="start">
-              {i > 0 ? <Button variant="outline" onClick={() => setStep(i - 1)}>戻る</Button> : null}
+              {i > 0 ? <Button emphasis="outline" onClick={() => setStep(i - 1)}>戻る</Button> : null}
               {i < steps.length - 1 ? <Button onClick={() => setStep(i + 1)}>次へ</Button> : null}
             </Actions>
           </Steps.Content>

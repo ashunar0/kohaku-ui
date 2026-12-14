@@ -25,7 +25,7 @@ export { PasswordInput, type PasswordInputProps } from "./password-input"
 export { Textarea, type TextareaProps } from "./textarea"
 export { Icon, type IconProps } from "./icon"
 export { Group, Actions, Affix, type GroupProps, type ActionsProps, type AffixProps } from "./layout"
-export { VStack, HStack, type VStackProps, type HStackProps, type Space } from "./stack"
+export { Stack, VStack, HStack, type StackProps, type VStackProps, type HStackProps } from "./stack"
 
 // Ark に組み立て規約を被せたもの
 export { Checkbox, type CheckboxProps } from "./checkbox"
@@ -49,4 +49,4 @@ export { FileUpload, type FileUploadProps } from "./file-upload"
 // Ark をそのまま使うもの（隠すものが無いので再輸出）
 export { Collapsible, Field, Fieldset, Portal, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/react"
 
-export type { Tone, Emphasis, Size, FieldSize } from "./types"
+export type { Tone, Emphasis, Size, Gap, FieldSize } from "./types"

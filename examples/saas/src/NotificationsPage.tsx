@@ -31,10 +31,10 @@ export function NotificationsPage({ items, setItems }: { items: Notice[]; setIte
   const read = (id: string) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, unread: false } : x)))
 
   return (
-    <VStack gap={1} className="page notifications">
-      <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
+    <VStack gap="2xs" className="page notifications">
+      <header className="page-head" data-scope="stack" data-part="root" data-direction="row" data-wrap="" data-justify="between" data-gap="md">
         <h1>通知</h1>
-        <Button variant="outline" disabled={!unread} onClick={() => setItems((xs) => xs.map((x) => ({ ...x, unread: false })))}>
+        <Button emphasis="outline" disabled={!unread} onClick={() => setItems((xs) => xs.map((x) => ({ ...x, unread: false })))}>
           すべて既読にする
         </Button>
       </header>

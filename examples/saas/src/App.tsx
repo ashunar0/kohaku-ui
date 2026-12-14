@@ -82,7 +82,7 @@ export function App() {
 
       <main className="app-main">
         {/* ── ヘッダー: 左にパンくず、右に全体の検索とヘルプ ─────── */}
-        <header className="app-head" data-kh="hstack" data-justify="between" data-gap="4" data-nowrap="">
+        <header className="app-head" data-scope="stack" data-part="root" data-direction="row" data-justify="between" data-gap="md">
           <Breadcrumbs>
             <Breadcrumbs.Item href="#">ホーム</Breadcrumbs.Item>
             {isNew || isImport || detailId ? (
@@ -94,12 +94,12 @@ export function App() {
               <Breadcrumbs.Item current>{page}</Breadcrumbs.Item>
             )}
           </Breadcrumbs>
-          <HStack wrap={false}>
+          <HStack gap="xs">
             <Input type="search" size="sm" icon={<Search />} placeholder="申請・メンバーを検索" aria-label="検索" className="app-search" />
-            <IconButton variant="ghost" size="sm" label={unread ? `通知（未読 ${unread} 件）` : "通知"} indicator={unread > 0} asChild>
+            <IconButton emphasis="ghost" size="sm" label={unread ? `通知（未読 ${unread} 件）` : "通知"} indicator={unread > 0} asChild>
               <a href="#/notifications"><Icon asChild><Bell /></Icon></a>
             </IconButton>
-            <IconButton variant="ghost" size="sm" label="ヘルプ">
+            <IconButton emphasis="ghost" size="sm" label="ヘルプ">
               <Icon asChild><CircleHelp /></Icon>
             </IconButton>
           </HStack>

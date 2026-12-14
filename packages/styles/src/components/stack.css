@@ -1,46 +1,48 @@
 /* ==========================================================================
-   VStack / HStack — 縦に積む・横に並べる（freee Vibes と同じ名前と形）
+   Stack — 縦に積む・横に並べる（docs/contract.md の Stack）
+
+   <div data-scope="stack" data-part="root" data-direction="row" data-gap="sm">
+   既定は契約が決める: 縦 / 折り返さない / gap は md / align は stretch（縦）・center（横）/ justify は start。
 
    Group はフォームの部品の高さ揃えと連結、Actions は操作の行。それ以外の並べる箱はこれ。
-   間隔は kohaku の間隔トークンの番号（data-gap="4" = --kh-space-4 = 16px。Tailwind の gap-4 と同じ）。
+   gap の名前は段の順番だけを契約が決め、長さは kohaku が決める（間隔トークンの番号）:
+     none 0 / 2xs 1（4px）/ xs 2（8px）/ sm 3（12px）/ md 4（16px）/ lg 6（24px）/ xl 8（32px）/ 2xl 12（48px）
 
    間隔は CSS 変数で渡さず、data-gap ごとに gap を直接書く。変数にすると、入れ子の内側の箱が
    外側の間隔を受け継いでしまう（data-gap を書いていない内側まで外と同じ間隔になる）。
    ========================================================================== */
 
 @layer kohaku {
-  [data-kh="vstack"] {
+  [data-scope="stack"][data-part="root"] {
     display: flex;
     flex-direction: column;
     gap: var(--kh-space-4);
   }
-  [data-kh="hstack"] {
-    display: flex;
-    flex-wrap: wrap;
+  [data-scope="stack"][data-part="root"][data-direction="row"] {
+    flex-direction: row;
     align-items: center;
-    gap: var(--kh-space-2);
   }
-  [data-kh="hstack"][data-nowrap] { flex-wrap: nowrap; }
+  [data-scope="stack"][data-part="root"][data-wrap] { flex-wrap: wrap; }
 
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="0"] { gap: 0; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="1"] { gap: var(--kh-space-1); }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="2"] { gap: var(--kh-space-2); }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="3"] { gap: var(--kh-space-3); }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="4"] { gap: var(--kh-space-4); }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="5"] { gap: var(--kh-space-5); }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="6"] { gap: var(--kh-space-6); }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-gap="8"] { gap: var(--kh-space-8); }
+  [data-scope="stack"][data-part="root"][data-gap="none"] { gap: 0; }
+  [data-scope="stack"][data-part="root"][data-gap="2xs"]  { gap: var(--kh-space-1); }
+  [data-scope="stack"][data-part="root"][data-gap="xs"]   { gap: var(--kh-space-2); }
+  [data-scope="stack"][data-part="root"][data-gap="sm"]   { gap: var(--kh-space-3); }
+  [data-scope="stack"][data-part="root"][data-gap="md"]   { gap: var(--kh-space-4); }
+  [data-scope="stack"][data-part="root"][data-gap="lg"]   { gap: var(--kh-space-6); }
+  [data-scope="stack"][data-part="root"][data-gap="xl"]   { gap: var(--kh-space-8); }
+  [data-scope="stack"][data-part="root"][data-gap="2xl"]  { gap: var(--kh-space-12); }
 
-  /* 交差軸（VStack なら横、HStack なら縦） */
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-align="start"] { align-items: flex-start; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-align="center"] { align-items: center; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-align="end"] { align-items: flex-end; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-align="stretch"] { align-items: stretch; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-align="baseline"] { align-items: baseline; }
+  /* 交差軸（縦なら横、横なら縦） */
+  [data-scope="stack"][data-part="root"][data-align="start"]    { align-items: flex-start; }
+  [data-scope="stack"][data-part="root"][data-align="center"]   { align-items: center; }
+  [data-scope="stack"][data-part="root"][data-align="end"]      { align-items: flex-end; }
+  [data-scope="stack"][data-part="root"][data-align="stretch"]  { align-items: stretch; }
+  [data-scope="stack"][data-part="root"][data-align="baseline"] { align-items: baseline; }
 
   /* 主軸 */
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-justify="start"] { justify-content: flex-start; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-justify="center"] { justify-content: center; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-justify="end"] { justify-content: flex-end; }
-  :is([data-kh="vstack"], [data-kh="hstack"])[data-justify="between"] { justify-content: space-between; }
+  [data-scope="stack"][data-part="root"][data-justify="start"]   { justify-content: flex-start; }
+  [data-scope="stack"][data-part="root"][data-justify="center"]  { justify-content: center; }
+  [data-scope="stack"][data-part="root"][data-justify="end"]     { justify-content: flex-end; }
+  [data-scope="stack"][data-part="root"][data-justify="between"] { justify-content: space-between; }
 }

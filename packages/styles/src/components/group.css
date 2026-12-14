@@ -37,15 +37,15 @@
   }
   [data-kh="group"][data-attached] > :focus-visible { position: relative; z-index: 1; }
 
-  /* アクションの行。既定は右寄せ（主要な操作を右端に置く）。
+  /* アクションの行（docs/contract.md の Actions）。既定は右寄せ（主要な操作を右端に置く）。
      Ark の Dialog には footer part が無いので kohaku が持つ。 */
-  [data-kh="actions"] {
+  [data-scope="actions"][data-part="root"] {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--kh-space-2);
     justify-content: flex-end;
   }
-  [data-kh="actions"][data-align="start"]   { justify-content: flex-start; }
-  [data-kh="actions"][data-align="between"] { justify-content: space-between; }
+  [data-scope="actions"][data-part="root"][data-align="start"]   { justify-content: flex-start; }
+  [data-scope="actions"][data-part="root"][data-align="between"] { justify-content: space-between; }
 }

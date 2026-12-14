@@ -69,7 +69,7 @@ export const WithActions: Story = {
       <Alert.Title>請求先情報が未入力です</Alert.Title>
       <Alert.Description>次回の請求までに入力してください。</Alert.Description>
       <Alert.Actions>
-        <Button variant="outline" size="sm">あとで</Button>
+        <Button emphasis="outline" size="sm">あとで</Button>
         <Button size="sm">入力する</Button>
       </Alert.Actions>
     </Alert.Root>

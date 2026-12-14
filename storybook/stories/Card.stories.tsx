@@ -15,7 +15,7 @@ const meta = {
       </Card.Header>
       <Card.Body style={{ fontSize: ".875rem" }}>招待リンクは 7 日で失効します。</Card.Body>
       <Card.Footer>
-        <Button variant="outline" size="sm">招待リンクを発行</Button>
+        <Button emphasis="outline" size="sm">招待リンクを発行</Button>
       </Card.Footer>
     </Card.Root>
   ),
@@ -44,7 +44,7 @@ export const States: Story = {
           </Card.Header>
           <Card.Body style={{ fontSize: ".875rem" }}>メンバーは 12 人です。</Card.Body>
           <Card.Footer>
-            <Button variant="outline" size="sm">招待リンクを発行</Button>
+            <Button emphasis="outline" size="sm">招待リンクを発行</Button>
           </Card.Footer>
         </Card.Root>
       ))}
@@ -81,7 +81,7 @@ export const InLayout: Story = {
             <Card.Description>{desc as string}</Card.Description>
           </Card.Header>
           <Card.Footer>
-            <Button size="sm" variant="outline">詳細</Button>
+            <Button size="sm" emphasis="outline">詳細</Button>
           </Card.Footer>
         </Card.Root>
       ))}
@@ -104,8 +104,8 @@ export const FooterAlign: Story = {
           </Card.Header>
           <Card.Footer>
             <Actions align={align}>
-              <Button variant="ghost" size="sm">やめる</Button>
-              <Button variant="outline" size="sm">ログアウト</Button>
+              <Button emphasis="ghost" size="sm">やめる</Button>
+              <Button emphasis="outline" size="sm">ログアウト</Button>
             </Actions>
           </Card.Footer>
         </Card.Root>

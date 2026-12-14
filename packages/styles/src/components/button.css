@@ -1,8 +1,20 @@
+/* ==========================================================================
+   Button — <button data-scope="button" data-part="root">（docs/contract.md）
+
+   data-tone      既定は主な操作の青（accent と同じ）。neutral / accent / success / danger / warning / info を
+                  既定の emphasis（solid）で描き分ける
+   data-emphasis  solid（既定）/ outline / ghost。subtle・surface・plain は用意していない（solid になる）
+   data-size      xs / sm / md（既定）/ lg
+   data-loading   くるくるは ::before で描く（マークアップに置かない）
+   data-icon      アイコンだけのボタン（正方形）
+   data-indicator 右上の点（::after）
+   ========================================================================== */
+
 @layer kohaku {
-  [data-kh="button"] {
+  [data-scope="button"][data-part="root"] {
     /* L3 component token — ピンポイント調整の逃げ道 */
-    --kh-button-bg: transparent;
-    --kh-button-fg: var(--kh-color-fg);
+    --kh-button-bg: var(--kh-color-accent);
+    --kh-button-fg: var(--kh-color-accent-fg);
     --kh-button-border: transparent;
 
     display: inline-flex;
@@ -43,22 +55,22 @@
      Field と同じ段（36 / 40 / 44）。既定は md = 40px。
      日本のデザインシステムはボタンを大きめに取る傾向があり、SmartHR は
      モバイルで「小」を使わないよう明記している（操作ミスが増えるため）。 */
-  [data-kh="button"][data-size="xs"] {
+  [data-scope="button"][data-part="root"][data-size="xs"] {
     --kh-button-height: 1.75rem;
     --kh-button-padding-x: var(--kh-space-2);
     --kh-button-font-size: var(--kh-text-sm);
   }
-  [data-kh="button"][data-size="sm"] {
+  [data-scope="button"][data-part="root"][data-size="sm"] {
     --kh-button-height: 2.25rem;
     --kh-button-padding-x: var(--kh-space-3);
     --kh-button-font-size: var(--kh-text-md);
   }
-  [data-kh="button"][data-size="md"] {
+  [data-scope="button"][data-part="root"][data-size="md"] {
     --kh-button-height: 2.5rem;
     --kh-button-padding-x: var(--kh-space-4);
     --kh-button-font-size: var(--kh-text-md);
   }
-  [data-kh="button"][data-size="lg"] {
+  [data-scope="button"][data-part="root"][data-size="lg"] {
     --kh-button-height: 2.75rem;
     --kh-button-padding-x: var(--kh-space-5);
     --kh-button-font-size: var(--kh-text-lg);
@@ -70,7 +82,7 @@
      Primer / Forma 36 / Gestalt は別部品を立てているが、kohaku は本体が CSS なので
      data-icon 1 つで variant・size・state をそのまま継承する。
      名前（aria-label）は書き味レイヤーの IconButton が label 必須で強制する。 */
-  [data-kh="button"][data-icon] {
+  [data-scope="button"][data-part="root"][data-icon] {
     width: var(--kh-button-height, 2.5rem);
     padding-inline: 0;
     /* Group の中で入力欄に押されて潰れる（実測 40 → 36.92px）。
@@ -80,10 +92,10 @@
   /* 未読などの印。アイコンの右上に accent の点を重ねる（赤は失敗・危険な操作の色なので使わない）。
      点は読み上げないので、label に状態を書く（「通知（未読 3 件）」）。
      位置はアイコンの右上の角。アイコンはボタンの高さの半分なので、角は端から高さの 1/4 */
-  [data-kh="button"][data-icon][data-indicator] {
+  [data-scope="button"][data-part="root"][data-icon][data-indicator] {
     position: relative;
   }
-  [data-kh="button"][data-icon][data-indicator]::after {
+  [data-scope="button"][data-part="root"][data-icon][data-indicator]::after {
     content: "";
     position: absolute;
     top: calc(var(--kh-button-height, 2.5rem) / 4 - 2px);
@@ -102,66 +114,83 @@
 
   /* 和文の ink box に合わせる補正は、隣に文字が無いなら要らない。
      入れたままだと絵柄が 0.5px 上にずれる（文字なしで実測） */
-  [data-kh="button"][data-icon] [data-kh="icon"] {
+  [data-scope="button"][data-part="root"][data-icon] > [data-scope="icon"] {
     margin-bottom: 0;
   }
 
-  /* ---- variant --------------------------------------------------------- */
-  [data-kh="button"][data-variant="solid"],
-  [data-kh="button"]:not([data-variant]) {
-    --kh-button-bg: var(--kh-color-accent);
-    --kh-button-fg: var(--kh-color-accent-fg);
-  }
-  [data-kh="button"][data-variant="solid"]:hover,
-  [data-kh="button"]:not([data-variant]):hover {
+  /* ---- tone ------------------------------------------------------------
+     塗り（solid）の色と、塗らないとき（outline / ghost）の文字の色（--kh-button-tone-fg）を決める。
+     tone を指定しないときの outline / ghost の文字は、今までどおり本文の色（ghost は薄い色） */
+  [data-scope="button"][data-part="root"][data-tone="neutral"] { --kh-button-bg: var(--kh-color-inverse); --kh-button-fg: var(--kh-color-inverse-fg); }
+  [data-scope="button"][data-part="root"][data-tone="accent"]  { --kh-button-tone-fg: var(--kh-color-accent); }
+  [data-scope="button"][data-part="root"][data-tone="success"] { --kh-button-bg: var(--kh-color-success); --kh-button-fg: var(--kh-color-success-fg); --kh-button-tone-fg: var(--kh-color-success-deep); }
+  [data-scope="button"][data-part="root"][data-tone="danger"]  { --kh-button-bg: var(--kh-color-danger);  --kh-button-fg: var(--kh-color-danger-fg);  --kh-button-tone-fg: var(--kh-color-invalid); }
+  [data-scope="button"][data-part="root"][data-tone="warning"] { --kh-button-bg: var(--kh-color-warning); --kh-button-fg: var(--kh-color-warning-fg); --kh-button-tone-fg: var(--kh-color-warning-deep); }
+  /* 仮。light では accent（P7）と近い（P5）。Badge の accent と同じく、info の色を決めるときに見直す */
+  [data-scope="button"][data-part="root"][data-tone="info"]    { --kh-button-bg: var(--kh-color-info);    --kh-button-fg: var(--kh-color-info-fg);    --kh-button-tone-fg: var(--kh-color-info-deep); }
+
+  /* 塗りの hover は accent だけ持つ（ほかの tone は今まで danger も持っていなかった） */
+  [data-scope="button"][data-part="root"]:is(:not([data-tone]), [data-tone="accent"]):is(:not([data-emphasis]), [data-emphasis="solid"]):hover {
     --kh-button-bg: var(--kh-color-accent-hover);
   }
 
-  [data-kh="button"][data-variant="outline"] {
+  /* ---- emphasis -------------------------------------------------------- */
+  [data-scope="button"][data-part="root"][data-emphasis="outline"] {
+    --kh-button-bg: transparent;
+    --kh-button-fg: var(--kh-button-tone-fg, var(--kh-color-fg));
     --kh-button-border: var(--kh-color-border-strong);
   }
-  [data-kh="button"][data-variant="outline"]:hover {
+  [data-scope="button"][data-part="root"][data-emphasis="outline"]:hover {
     --kh-button-bg: var(--kh-color-surface-muted);
   }
 
-  [data-kh="button"][data-variant="ghost"] {
-    --kh-button-fg: var(--kh-color-fg-muted);
+  [data-scope="button"][data-part="root"][data-emphasis="ghost"] {
+    --kh-button-bg: transparent;
+    --kh-button-fg: var(--kh-button-tone-fg, var(--kh-color-fg-muted));
   }
-  [data-kh="button"][data-variant="ghost"]:hover {
+  [data-scope="button"][data-part="root"][data-emphasis="ghost"]:hover {
     --kh-button-bg: var(--kh-color-surface-muted);
-    --kh-button-fg: var(--kh-color-fg);
+    --kh-button-fg: var(--kh-button-tone-fg, var(--kh-color-fg));
   }
 
-  [data-kh="button"][data-variant="danger"] {
-    --kh-button-bg: var(--kh-color-danger);
-    --kh-button-fg: var(--kh-color-danger-fg);
-  }
-
-  /* ---- state ----------------------------------------------------------- */
-  [data-kh="button"]:focus-visible {
+  /* ---- state -----------------------------------------------------------
+     押せない状態は disabled か aria-disabled（契約）。処理中も aria-disabled を付けるが、
+     薄くすると処理中に見えないので除く */
+  [data-scope="button"][data-part="root"]:focus-visible {
     outline: var(--kh-ring-width) solid var(--kh-color-ring);
     outline-offset: var(--kh-ring-offset);
   }
-  [data-kh="button"]:disabled,
-  [data-kh="button"][data-disabled] {
+  [data-scope="button"][data-part="root"]:is(:disabled, [aria-disabled="true"], [data-disabled]):not([data-loading]) {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
   /* ---- 処理中 -----------------------------------------------------------
-     文字（とアイコン）を透明にして幅を残し、真ん中に Spinner を重ねる。
-     幅が変わらないので、並んだボタンが動かない。押せないことは書き味レイヤーが
-     aria-disabled とクリックの打ち消しで持つ（disabled にするとフォーカスが外れる） */
-  [data-kh="button"][data-loading] {
+     文字（とアイコン）を透明にして幅を残し、真ん中にくるくるを重ねる。
+     幅が変わらないので、並んだボタンが動かない。くるくるはマークアップに置かず ::before で描く（契約）。
+     絵柄は Spinner と同じ動き（弧が伸び縮みしながら回る）。伸び縮みは mask の SVG が、回転は CSS が持つ。
+     押せないことは書き味レイヤーが aria-disabled とクリックの打ち消しで持つ（disabled にするとフォーカスが外れる） */
+  [data-scope="button"][data-part="root"][data-loading] {
     position: relative;
     color: transparent;
     cursor: progress;
   }
-  [data-kh="button"][data-loading] > [data-kh="spinner"] {
+  [data-scope="button"][data-part="root"][data-loading]::before {
+    content: "";
     position: absolute;
     inset: 0;
-    /* 隣に文字が無いので和文の補正は要らない（IconButton と同じ） */
     margin: auto;
-    --kh-spinner-color: var(--kh-button-fg);
+    width: var(--kh-icon-size, 1rem);
+    height: var(--kh-icon-size, 1rem);
+    background-color: var(--kh-button-fg);
+    mask: var(--kh-glyph-spinner) center / contain no-repeat;
+    animation: kh-spinner-rotate 1.4s linear infinite;
+  }
+  /* 止めると読み込み中だと伝わらないので、伸び縮みだけやめてゆっくり回す（Spinner と同じ） */
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope="button"][data-part="root"][data-loading]::before {
+      mask-image: var(--kh-glyph-spinner-still);
+      animation-duration: 2.4s;
+    }
   }
 }

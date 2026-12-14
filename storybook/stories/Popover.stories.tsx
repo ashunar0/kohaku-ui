@@ -29,7 +29,7 @@ export const Default: Story = {
   render: () => (
     <Popover.Root positioning={{ placement: "bottom-start" }}>
       <Popover.Trigger asChild>
-        <Button variant="outline">表示項目</Button>
+        <Button emphasis="outline">表示項目</Button>
       </Popover.Trigger>
       <Popover.Content>{body}</Popover.Content>
     </Popover.Root>
@@ -42,7 +42,7 @@ export const States: Story = {
     <div style={{ paddingBottom: "12rem" }}>
       <Popover.Root open positioning={{ placement: "bottom-start" }} closeOnInteractOutside={false}>
         <Popover.Trigger asChild>
-          <Button variant="outline">開いた状態</Button>
+          <Button emphasis="outline">開いた状態</Button>
         </Popover.Trigger>
         <Popover.Content>{body}</Popover.Content>
       </Popover.Root>

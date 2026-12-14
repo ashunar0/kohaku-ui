@@ -55,7 +55,7 @@ export function ExpenseDetailPage({ id }: { id: string }) {
 
   if (!e) {
     return (
-      <VStack gap={4} className="page">
+      <VStack gap="md" className="page">
         <header className="page-head"><h1>申請が見つかりません</h1></header>
         <p><Link href="#/">経費申請の一覧に戻る</Link></p>
       </VStack>
@@ -71,22 +71,22 @@ export function ExpenseDetailPage({ id }: { id: string }) {
   }
 
   return (
-    <VStack gap={4} className="page">
-      <header className="page-head" data-kh="hstack" data-justify="between" data-gap="4">
-        <HStack gap={3} wrap={false}>
+    <VStack gap="md" className="page">
+      <header className="page-head" data-scope="stack" data-part="root" data-direction="row" data-wrap="" data-justify="between" data-gap="md">
+        <HStack gap="sm">
           <h1 className="row-id">{e.id}</h1>
           <Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge>
         </HStack>
         {e.status === "pending" ? (
           <Actions>
-            <Button variant="outline" onClick={() => setRejecting(true)}>差し戻す</Button>
-            <Button loading={busy} loadingLabel="承認中" onClick={approve}>承認する</Button>
+            <Button emphasis="outline" onClick={() => setRejecting(true)}>差し戻す</Button>
+            <Button loading={busy} onClick={approve}>承認する</Button>
           </Actions>
         ) : null}
       </header>
 
       <div className="detail-layout">
-        <VStack gap={4}>
+        <VStack gap="md">
           <Card.Root>
             <Card.Header>
               <Card.Title>申請内容</Card.Title>
@@ -94,7 +94,7 @@ export function ExpenseDetailPage({ id }: { id: string }) {
             <Card.Body>
               <DescriptionList>
                 <DescriptionList.Item term="申請者" align="center">
-                  <HStack gap={2} wrap={false}>
+                  <HStack gap="xs">
                     <Avatar name={e.applicant} />
                     <span>{e.applicant}</span>
                   </HStack>
@@ -173,7 +173,7 @@ function Reject({ open, onOpenChange, id }: { open: boolean; onOpenChange: (open
           <Field.ErrorText>{error}</Field.ErrorText>
         </Field.Root>
         <Actions>
-          <Button variant="ghost" onClick={close}>キャンセル</Button>
+          <Button emphasis="ghost" onClick={close}>キャンセル</Button>
           <Button
             onClick={() => {
               if (!reason.trim()) { setError("理由を入力してください。"); input.current?.focus(); return }

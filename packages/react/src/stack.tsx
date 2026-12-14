@@ -1,36 +1,46 @@
 import type { ComponentPropsWithoutRef } from "react"
+import type { Gap } from "./types"
 
-/** kohaku の間隔トークンの番号。4 = --kh-space-4 = 16px（Tailwind の gap-4 と同じ） */
-export type Space = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8
-
-type StackProps = ComponentPropsWithoutRef<"div"> & {
-  gap?: Space
-  /** 交差軸の揃え（VStack なら横、HStack なら縦） */
+/**
+ * docs/contract.md の Stack。縦に積む・横に並べる箱。
+ * 既定は契約が決める: 縦 / 折り返さない / gap は md / align は stretch（縦）・center（横）
+ */
+export type StackProps = ComponentPropsWithoutRef<"div"> & {
+  /** row で横に並べる */
+  direction?: "row"
+  gap?: Gap
+  /** 交差軸の揃え（縦なら横、横なら縦） */
   align?: "start" | "center" | "end" | "stretch" | "baseline"
   /** 主軸の揃え */
   justify?: "start" | "center" | "end" | "between"
-}
-
-/** 縦に積む。間隔の既定は 4（16px）、横幅いっぱいに伸ばす */
-export type VStackProps = StackProps
-export function VStack({ gap, align, justify, ...props }: VStackProps) {
-  return <div data-kh="vstack" data-gap={gap} data-align={align} data-justify={justify} {...props} />
-}
-
-/** 横に並べる。間隔の既定は 2（8px）、縦は中央揃え、幅が足りなければ折り返す */
-export type HStackProps = StackProps & {
-  /** false で折り返さない */
+  /** 幅が足りないとき折り返す */
   wrap?: boolean
 }
-export function HStack({ gap, align, justify, wrap, ...props }: HStackProps) {
+
+export function Stack({ direction, gap, align, justify, wrap, ...props }: StackProps) {
   return (
     <div
-      data-kh="hstack"
+      data-direction={direction}
       data-gap={gap}
       data-align={align}
       data-justify={justify}
-      data-nowrap={wrap === false ? "" : undefined}
+      data-wrap={wrap ? "" : undefined}
       {...props}
+      /* 契約の data-scope / data-part は props より後ろ（docs/contract.md の 1 章） */
+      data-scope="stack"
+      data-part="root"
     />
   )
+}
+
+/** Stack の別名（縦）。向きだけを決め、ほかの既定は Stack と同じ */
+export type VStackProps = Omit<StackProps, "direction">
+export function VStack(props: VStackProps) {
+  return <Stack {...props} />
+}
+
+/** Stack の別名（横）。向きだけを決め、ほかの既定は Stack と同じ（gap は md、折り返さない） */
+export type HStackProps = Omit<StackProps, "direction">
+export function HStack(props: HStackProps) {
+  return <Stack direction="row" {...props} />
 }

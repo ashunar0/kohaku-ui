@@ -1,8 +1,8 @@
 /** docs/contract.md の軸。CSS が見た目を用意しているかに関係なく、契約の値をすべて受けて属性に出す */
 export type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info"
-export type Emphasis = "solid" | "subtle" | "outline" | "surface" | "plain"
-export type Size = "xs" | "sm" | "md" | "lg"
+export type Emphasis = "solid" | "subtle" | "outline" | "surface" | "ghost" | "plain"
+export type Size = "xs" | "sm" | "md" | "lg" | "xl"
+/** Stack の間隔。名前は段の順番だけを決め、長さはデザインシステムが決める（kohaku は stack.css の先頭） */
+export type Gap = "none" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl"
 export type FieldSize = "sm" | "md" | "lg"
 
-/** kohaku の間隔トークンの番号。4 = --kh-space-4 = 16px（Tailwind の gap-4 と同じ） */
-export type Space = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8

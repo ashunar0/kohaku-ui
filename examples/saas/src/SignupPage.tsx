@@ -111,7 +111,7 @@ export function SignupPage() {
 
       <main className="signup-main">
         <form noValidate onSubmit={submit}>
-          <VStack gap={8}>
+          <VStack gap="xl">
             <div className="signup-head">
               <h1>アカウントを作成</h1>
             </div>
@@ -137,7 +137,7 @@ export function SignupPage() {
             {/* ── お名前 ─────────────────────────────── */}
             <section className="signup-section">
               <h2>基本情報</h2>
-              <VStack gap={6}>
+              <VStack gap="lg">
                 <Fieldset.Root invalid={!!(err("lastName") || err("firstName"))}>
                   <Fieldset.Legend data-required>氏名</Fieldset.Legend>
                   <Group>
@@ -195,7 +195,7 @@ export function SignupPage() {
             {/* ── 連絡先 ─────────────────────────────── */}
             <section className="signup-section">
               <h2>連絡先</h2>
-              <VStack gap={6}>
+              <VStack gap="lg">
                 <Field.Root required invalid={!!err("email")} id="email">
                   <Field.Label>メールアドレス<Field.RequiredIndicator /></Field.Label>
                   <Field.Input type="email" autoComplete="email" placeholder="asahi@example.com" {...bind("email")} />
@@ -213,7 +213,7 @@ export function SignupPage() {
             {/* ── 住所 ───────────────────────────────── */}
             <section className="signup-section">
               <h2>住所</h2>
-              <VStack gap={6}>
+              <VStack gap="lg">
                 <Group>
                   <Field.Root required invalid={!!err("postal")} id="postal" style={{ flex: "0 0 8rem" }}>
                     <Field.Label>郵便番号<Field.RequiredIndicator /></Field.Label>
@@ -252,7 +252,7 @@ export function SignupPage() {
             {/* ── ご利用の形態 ───────────────────────── */}
             <section className="signup-section">
               <h2>契約情報</h2>
-              <VStack gap={6}>
+              <VStack gap="lg">
                 <RadioGroup label="利用形態" value={plan} onValueChange={(d) => setPlan(d.value ?? "personal")}>
                   <RadioGroup.Item value="personal">個人（フリーランス・個人事業主）</RadioGroup.Item>
                   <RadioGroup.Item value="corp">法人</RadioGroup.Item>
@@ -280,7 +280,7 @@ export function SignupPage() {
             </section>
 
             {/* ── 同意と送信 ─────────────────────────── */}
-            <VStack gap={4}>
+            <VStack gap="md">
               <Checkbox checked={news} onCheckedChange={(d) => setNews(d.checked === true)}>
                 新機能のお知らせをメールで受け取る
               </Checkbox>
@@ -294,7 +294,7 @@ export function SignupPage() {
             </VStack>
 
             <Actions align="start">
-              <Button type="submit" size="lg" loading={busy} loadingLabel="登録中">登録する</Button>
+              <Button type="submit" size="lg" loading={busy}>登録する</Button>
             </Actions>
           </VStack>
         </form>

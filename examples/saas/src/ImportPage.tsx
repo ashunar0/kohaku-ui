@@ -84,7 +84,7 @@ export function ImportPage() {
   const importedCount = rows.filter((r) => r.state === "imported").length
 
   return (
-    <VStack gap={4} className="page">
+    <VStack gap="md" className="page">
       <header className="page-head">
         <h1>カード明細の取り込み</h1>
       </header>
@@ -93,7 +93,7 @@ export function ImportPage() {
 
         {/* ── 1. ファイル選択 ─────────────────────────── */}
         <Steps.Content index={0}>
-          <VStack gap={6} className="import-form">
+          <VStack gap="lg" className="import-form">
             <Field.Root required invalid={!!errors.card}>
               <Select.Root collection={cards} value={card} onValueChange={(d) => setCard(d.value)}>
                 <Select.Label>カード<Field.RequiredIndicator /></Select.Label>
@@ -137,7 +137,7 @@ export function ImportPage() {
           {loaded < 100 ? (
             <Progress label="明細を読み込み中" value={loaded} showValue className="import-progress" />
           ) : (
-            <VStack gap={3}>
+            <VStack gap="sm">
               {errorCount > 0 ? (
                 <Alert.Root variant="danger">
                   <Alert.Icon />
@@ -215,8 +215,8 @@ export function ImportPage() {
               </p>
 
               <Actions align="start">
-                <Button variant="outline" onClick={() => setStep(0)}>戻る</Button>
-                <Button loading={busy} loadingLabel="取り込み中" disabled={!picked.length} onClick={importRows}>
+                <Button emphasis="outline" onClick={() => setStep(0)}>戻る</Button>
+                <Button loading={busy} disabled={!picked.length} onClick={importRows}>
                   {picked.length} 件を取り込む
                 </Button>
               </Actions>
@@ -226,11 +226,11 @@ export function ImportPage() {
 
         {/* ── 3. 完了 ─────────────────────────────────── */}
         <Steps.Content index={2}>
-          <VStack gap={4}>
+          <VStack gap="md">
             <p>{picked.length} 件を下書きとして取り込みました。</p>
             <Actions align="start">
               <Button asChild><a href="#/">経費申請の一覧へ</a></Button>
-              <Button variant="outline" onClick={restart}>続けて取り込む</Button>
+              <Button emphasis="outline" onClick={restart}>続けて取り込む</Button>
             </Actions>
           </VStack>
         </Steps.Content>

@@ -8,5 +8,6 @@ export type BadgeProps = ComponentPropsWithoutRef<"span"> & {
 }
 
 export function Badge({ tone, emphasis, size, ...props }: BadgeProps) {
-  return <span data-scope="badge" data-part="root" data-tone={tone} data-emphasis={emphasis} data-size={size} {...props} />
+  /* 契約の data-scope / data-part は props より後ろ（Ark に asChild で渡されても残す。docs/contract.md の 1 章） */
+  return <span data-tone={tone} data-emphasis={emphasis} data-size={size} {...props} data-scope="badge" data-part="root" />
 }

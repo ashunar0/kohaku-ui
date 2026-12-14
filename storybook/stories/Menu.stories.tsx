@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: () => (
     <Menu.Root positioning={{ placement: "bottom-start" }}>
-      <Menu.Trigger asChild><Button variant="outline">操作</Button></Menu.Trigger>
+      <Menu.Trigger asChild><Button emphasis="outline">操作</Button></Menu.Trigger>
       <Menu.Content>
         <Menu.Item value="view">内容を見る</Menu.Item>
         <Menu.Item value="copy">複製する</Menu.Item>
@@ -29,7 +29,7 @@ export const States: Story = {
   render: () => (
     <div style={{ height: "14rem" }}>
       <Menu.Root defaultOpen defaultHighlightedValue="view" positioning={{ placement: "bottom-start" }}>
-        <Menu.Trigger asChild><Button variant="outline">操作</Button></Menu.Trigger>
+        <Menu.Trigger asChild><Button emphasis="outline">操作</Button></Menu.Trigger>
         <Menu.Content>
           <Menu.Item value="view">ハイライト</Menu.Item>
           <Menu.Item value="copy">通常</Menu.Item>
@@ -51,7 +51,7 @@ export const Danger: Story = {
   render: () => (
     <div style={{ height: "12rem" }}>
       <Menu.Root defaultOpen positioning={{ placement: "bottom-start" }}>
-        <Menu.Trigger asChild><Button variant="outline">操作</Button></Menu.Trigger>
+        <Menu.Trigger asChild><Button emphasis="outline">操作</Button></Menu.Trigger>
         <Menu.Content>
           <Menu.Item value="edit">編集する</Menu.Item>
           <Menu.Item value="copy">複製する</Menu.Item>
@@ -87,7 +87,7 @@ export const InTable: Story = {
             <td data-fit>
               <Menu.Root positioning={{ placement: "bottom-end" }}>
                 <Menu.Trigger asChild>
-                  <IconButton size="sm" variant="ghost" label={`${id} の操作`}>
+                  <IconButton size="sm" emphasis="ghost" label={`${id} の操作`}>
                     <Icon><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></Icon>
                   </IconButton>
                 </Menu.Trigger>

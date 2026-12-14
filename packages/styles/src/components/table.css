@@ -99,13 +99,13 @@
      セルの中の箱（ラベルなしの Switch など、幅が中身だけのブロック）も同じ側に寄せる */
   [data-kh="table"] [data-align="center"] { text-align: center; }
   [data-kh="table"] [data-align="end"]    { text-align: right; }
-  [data-kh="table"] [data-align="center"] > :not([data-kh="hstack"]) { margin-inline: auto; }
-  [data-kh="table"] :is([data-align="end"], [data-numeric]) > :not([data-kh="hstack"]) { margin-inline-start: auto; }
+  [data-kh="table"] [data-align="center"] > :not([data-scope="stack"][data-direction="row"]) { margin-inline: auto; }
+  [data-kh="table"] :is([data-align="end"], [data-numeric]) > :not([data-scope="stack"][data-direction="row"]) { margin-inline-start: auto; }
 
   /* セルの中で文字とアイコンを並べる（見出しの横の「?」など）。HStack をセルの中では行内の箱にして、
      セルの揃え（左・中央・右）にそのまま従わせる。文字を行の中にじかに置くと、アイコンの高さで行が
      広がり、文字が上に寄る（実測 1.3px） */
-  [data-kh="table"] :is(th, td) > [data-kh="hstack"] {
+  [data-kh="table"] :is(th, td) > [data-scope="stack"][data-direction="row"] {
     display: inline-flex;
   }
 

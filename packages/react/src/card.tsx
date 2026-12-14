@@ -15,13 +15,14 @@ export type CardRootProps = Div & {
 function Root({ emphasis, size, elevated, divided, ...props }: CardRootProps) {
   return (
     <div
-      data-scope="card"
-      data-part="root"
       data-emphasis={emphasis}
       data-size={size}
       data-elevated={elevated ? "" : undefined}
       data-divided={divided ? "" : undefined}
       {...props}
+      /* 契約の data-scope / data-part は props より後ろ（Ark に asChild で渡されても残す。docs/contract.md の 1 章） */
+      data-scope="card"
+      data-part="root"
     />
   )
 }
@@ -29,7 +30,7 @@ function Root({ emphasis, size, elevated, divided, ...props }: CardRootProps) {
 const part = (name: string, tag: "div" | "p" = "div") =>
   function Part(props: Div) {
     const Tag = tag as "div"
-    return <Tag data-scope="card" data-part={name} {...props} />
+    return <Tag {...props} data-scope="card" data-part={name} />
   }
 
 export type CardTitleProps = ComponentPropsWithoutRef<"h3"> & {
@@ -46,13 +47,13 @@ function Title({ asChild, children, ...props }: CardTitleProps) {
     if (!isValidElement(child)) return null
     /* 利用側が child に直接書いた属性を勝たせる（Link の asChild と同じ） */
     return cloneElement(child as ReactElement<Record<string, unknown>>, {
-      "data-scope": "card",
-      "data-part": "title",
       ...props,
       ...(child.props as Record<string, unknown>),
+      "data-scope": "card",
+      "data-part": "title",
     })
   }
-  return <h3 data-scope="card" data-part="title" {...props}>{children}</h3>
+  return <h3 {...props} data-scope="card" data-part="title">{children}</h3>
 }
 
 export const Card = {

@@ -1,39 +1,44 @@
 @layer kohaku {
-  /* kohaku はアイコンを同梱しない。マークアップは利用側の責任。
+  /* マークアップは docs/contract.md の Icon（<svg data-scope="icon" data-part="root">）。
+     data-size: sm / md（既定）/ lg / xl。xs は用意していない（md になる）。
+     文の中に置く部品なので、文字サイズは持たない（契約の 3 章）。
+
+     kohaku はアイコンを同梱しない。マークアップは利用側の責任。
      基準は Lucide の幾何: viewBox 0 0 24 24 / stroke-width 2 /
      stroke-linecap round / stroke-linejoin round / fill none / currentColor。
      この規約に従うセット（Lucide, Tabler など）ならそのまま差し込める。
 
      --kh-icon-size は「祖先で指定して継承させる」前提。
      アイコン自身には既定値を持たせず fallback で受ける。 */
-  [data-kh="icon"] {
+  [data-scope="icon"][data-part="root"] {
     display: block;
     flex: none;
-    width:  var(--kh-icon-size, 1rem);
-    height: var(--kh-icon-size, 1rem);
+    /* 大きさの指定がどこにも無いときは周りの文字の大きさ（契約）。Button などは --kh-icon-size を決めている */
+    width:  var(--kh-icon-size, 1em);
+    height: var(--kh-icon-size, 1em);
     color: inherit;
   }
-  [data-kh="icon"][data-size="sm"] { --kh-icon-size: 0.875rem; }
-  [data-kh="icon"][data-size="md"] { --kh-icon-size: 1rem; }
-  [data-kh="icon"][data-size="lg"] { --kh-icon-size: 1.25rem; }
-  [data-kh="icon"][data-size="xl"] { --kh-icon-size: 1.5rem; }
+  [data-scope="icon"][data-part="root"][data-size="sm"] { --kh-icon-size: 0.875rem; }
+  [data-scope="icon"][data-part="root"][data-size="md"] { --kh-icon-size: 1rem; }
+  [data-scope="icon"][data-part="root"][data-size="lg"] { --kh-icon-size: 1.25rem; }
+  [data-scope="icon"][data-part="root"][data-size="xl"] { --kh-icon-size: 1.5rem; }
 
   /* Lucide の絵柄は 24 グリッドのうち約 20 しか使わないので、1em 指定だと
      em を埋める和文グリフより一回り小さく見える。一段大きい実寸を当てる。 */
-  [data-kh="button"]                 { --kh-icon-size: 1rem; }
-  [data-kh="button"][data-size="xs"] { --kh-icon-size: 0.875rem; }
-  [data-kh="button"][data-size="sm"] { --kh-icon-size: 0.875rem; }
-  [data-kh="button"][data-size="lg"] { --kh-icon-size: 1.125rem; }
+  [data-scope="button"][data-part="root"]                 { --kh-icon-size: 1rem; }
+  [data-scope="button"][data-part="root"][data-size="xs"] { --kh-icon-size: 0.875rem; }
+  [data-scope="button"][data-part="root"][data-size="sm"] { --kh-icon-size: 0.875rem; }
+  [data-scope="button"][data-part="root"][data-size="lg"] { --kh-icon-size: 1.125rem; }
 
   /* アイコンだけのボタンは、ボタンの高さの半分（xs 14 / sm 18 / md 20 / lg 22px）。
      文字の隣に置くときの大きさのままだと、枠に対して小さく見えた（約 0.4）。
      数字で他の場所（入力欄の虫眼鏡 16px など）とそろえない。置き場所ごとに見て決める */
-  [data-kh="button"][data-icon]                 { --kh-icon-size: 1.25rem; }
-  [data-kh="button"][data-icon][data-size="xs"] { --kh-icon-size: 0.875rem; }
-  [data-kh="button"][data-icon][data-size="sm"] { --kh-icon-size: 1.125rem; }
-  [data-kh="button"][data-icon][data-size="lg"] { --kh-icon-size: 1.375rem; }
+  [data-scope="button"][data-part="root"][data-icon]                 { --kh-icon-size: 1.25rem; }
+  [data-scope="button"][data-part="root"][data-icon][data-size="xs"] { --kh-icon-size: 0.875rem; }
+  [data-scope="button"][data-part="root"][data-icon][data-size="sm"] { --kh-icon-size: 1.125rem; }
+  [data-scope="button"][data-part="root"][data-icon][data-size="lg"] { --kh-icon-size: 1.375rem; }
 
   /* 和文スタックの ink box は em より縦に大きく、中心が em 中心よりわずかに上に出る。
      実測 0.5px @14px ≒ 0.036em。flex 中央揃えでは margin の半分だけ動く。 */
-  [data-kh="button"] [data-kh="icon"] { margin-bottom: var(--kh-icon-optical-shift, 0.072em); }
+  [data-scope="button"][data-part="root"] > [data-scope="icon"] { margin-bottom: var(--kh-icon-optical-shift, 0.072em); }
 }

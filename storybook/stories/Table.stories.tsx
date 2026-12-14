@@ -10,7 +10,7 @@ const rows = [
 ]
 
 const More = ({ label }: { label: string }) => (
-  <IconButton size="sm" variant="ghost" label={label}>
+  <IconButton size="sm" emphasis="ghost" label={label}>
     <Icon><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></Icon>
   </IconButton>
 )
@@ -179,7 +179,7 @@ export const Totals: Story = {
 const Help = ({ label, text }: { label: string; text: string }) => (
   <Tooltip.Root openDelay={200}>
     <Tooltip.Trigger asChild>
-      <IconButton size="xs" variant="ghost" label={`「${label}」の説明`}>
+      <IconButton size="xs" emphasis="ghost" label={`「${label}」の説明`}>
         <Icon><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></Icon>
       </IconButton>
     </Tooltip.Trigger>
@@ -206,10 +206,10 @@ export const Columns: Story = {
           <th scope="col" style={{ width: "30%" }}>科目名</th>
           <th scope="col" style={{ width: "30%" }}>税区分</th>
           <th scope="col" data-numeric data-fit>
-            <HStack gap={1} wrap={false}>上限額<Help label="上限額" text="上限額を超える申請には、承認時に警告が表示されます。" /></HStack>
+            <HStack gap="2xs">上限額<Help label="上限額" text="上限額を超える申請には、承認時に警告が表示されます。" /></HStack>
           </th>
           <th scope="col" data-align="center" style={{ width: "20%" }}>
-            <HStack gap={1} wrap={false}>有効<Help label="有効" text="無効にした科目は、経費申請で選択できなくなります。" /></HStack>
+            <HStack gap="2xs">有効<Help label="有効" text="無効にした科目は、経費申請で選択できなくなります。" /></HStack>
           </th>
           <th scope="col" data-fit>操作</th>
         </tr>

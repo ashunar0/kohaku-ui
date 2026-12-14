@@ -32,7 +32,7 @@ export const Default: Story = {
           <Field.Input defaultValue="あさひ" />
         </Field.Root>
         <Actions>
-          <Dialog.CloseTrigger asChild><Button variant="outline">キャンセル</Button></Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild><Button emphasis="outline">キャンセル</Button></Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild><Button>保存する</Button></Dialog.CloseTrigger>
         </Actions>
       </Dialog.Content>
@@ -68,7 +68,7 @@ export const LongTitle: Story = {
         <Dialog.Title>2026 年 10 月分の経費申請をまとめて差し戻しますか</Dialog.Title>
         <Dialog.Description>申請者 12 人に通知されます。</Dialog.Description>
         <Actions>
-          <Dialog.CloseTrigger asChild><Button variant="outline">やめる</Button></Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild><Button emphasis="outline">やめる</Button></Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild><Button>差し戻す</Button></Dialog.CloseTrigger>
         </Actions>
       </Dialog.Content>
@@ -80,15 +80,15 @@ export const LongTitle: Story = {
 export const Destructive: Story = {
   render: () => (
     <Dialog.Root>
-      <Dialog.Trigger asChild><Button variant="danger">ワークスペースを削除</Button></Dialog.Trigger>
+      <Dialog.Trigger asChild><Button tone="danger">ワークスペースを削除</Button></Dialog.Trigger>
       <Dialog.Content>
         <Dialog.Title>ワークスペースを削除しますか？</Dialog.Title>
         <Dialog.Description>
           この操作は取り消せません。12 人のメンバーがアクセスできなくなります。
         </Dialog.Description>
         <Actions>
-          <Dialog.CloseTrigger asChild><Button variant="outline">キャンセル</Button></Dialog.CloseTrigger>
-          <Dialog.CloseTrigger asChild><Button variant="danger">削除する</Button></Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild><Button emphasis="outline">キャンセル</Button></Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild><Button tone="danger">削除する</Button></Dialog.CloseTrigger>
         </Actions>
       </Dialog.Content>
     </Dialog.Root>
@@ -99,7 +99,7 @@ export const Destructive: Story = {
 export const WithoutBackdrop: Story = {
   render: () => (
     <Dialog.Root>
-      <Dialog.Trigger asChild><Button variant="outline">backdrop なしで開く</Button></Dialog.Trigger>
+      <Dialog.Trigger asChild><Button emphasis="outline">backdrop なしで開く</Button></Dialog.Trigger>
       <Dialog.Content withoutBackdrop>
         <Dialog.Title>backdrop なし</Dialog.Title>
         <Dialog.Description>地を暗くしない。背後が読めるままになる。</Dialog.Description>

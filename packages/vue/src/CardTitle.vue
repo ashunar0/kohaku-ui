@@ -23,9 +23,9 @@ export default defineComponent({
       if (props.asChild) {
         const child = firstElement(nodes)
         if (!child) return null
-        return cloneVNode(child, { ...own, ...attrs })
+        return cloneVNode(child, { ...attrs, ...own })
       }
-      return h("h3", { ...own, ...attrs }, nodes)
+      return h("h3", { ...attrs, ...own }, nodes)
     }
   },
 })
