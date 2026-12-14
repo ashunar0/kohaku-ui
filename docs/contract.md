@@ -85,6 +85,8 @@ v0 は Badge と Card。v1 で Button / Actions / Stack / Icon を足した。�
 片方のデザインシステムに合わせて書かれていても、部品の見た目が崩れないようにするため。
 
 - 文の中に置く部品（Icon、リンクなど）は、文字サイズを自分で持たない。周りの文字の大きさに合わせるため
+- 並べるための箱（Stack、Actions）は、文字組みを持たない。自分では文字を持たず、中身の大きさは中身か周りが決めるため。
+  たとえば 12px の補足の中に置いた Stack が、16px に変わらないようにする
 
 - reset と base（ページ全体に効く CSS）は契約に含めない。入れるかどうかはページが決める
 - 書体のファイルを読み込むのはページの責任。各デザインシステムは、必要な書体を README に書く
@@ -153,12 +155,12 @@ v0 は Badge と Card。v1 で Button / Actions / Stack / Icon を足した。�
 
 | 属性 | 意味 |
 |---|---|
-| `data-loading` | 処理中。押しても何も起きない。マークアップ層は `aria-busy="true"` も付ける。くるくるはマークアップに置かず、CSS が描く |
-| `data-icon` | アイコンだけのボタン（正方形）。名前は `aria-label` で持つ |
+| `data-loading` | 処理中。押しても何も起きない。マークアップ層は `aria-busy="true"` と `aria-disabled="true"` も付ける（フォーカスを残したまま押せなくする）。くるくるはマークアップに置かず、CSS が描く |
+| `data-icon` | アイコンだけのボタン（正方形）。名前は `aria-label` で持つ。emphasis を指定しなければ `ghost` の見た目にする |
 | `data-indicator` | 右上に点を出す（未読など）。用意しないデザインシステムは無視してよい |
 
 押せない状態は、属性ではなく `disabled`（`button`）か `aria-disabled="true"`（`a` や、処理中でフォーカスを残したいとき）で表す。
-CSS は両方に当てる（`:disabled, [aria-disabled="true"]`）。
+CSS は両方に当てる。ただし処理中は押せない見た目（薄くするなど）にしない（`:disabled, [aria-disabled="true"]:not([data-loading])`）。
 
 ### Actions
 
@@ -264,8 +266,8 @@ v1 で足した部品:
 | Button `variant="ghost"` | `emphasis="ghost"` |
 | Button `variant="danger"` | `tone="danger"`（emphasis は既定の solid） |
 | Button `size` | そのまま |
-| Button `loading` | `data-loading` + `aria-busy`。今の `aria-disabled` はそのまま |
-| IconButton | Button に `data-icon`。`label` は `aria-label` |
+| Button `loading` | `data-loading` + `aria-busy` + `aria-disabled` |
+| IconButton | Button に `data-icon`（emphasis を指定しなければ ghost）。`label` は `aria-label` |
 | IconButton `indicator` | `data-indicator` |
 | `data-kh="actions"` / `align` | `data-scope="actions" data-part="root"` / そのまま |
 | `data-kh="hstack"` | `data-scope="stack" data-direction="row"`。**今の既定の折り返しは `data-wrap` を付ける**（`wrap={false}` のときは付けない） |
@@ -290,8 +292,8 @@ v1 で足した部品:
 | Button / IconButton の `variant` | `emphasis`（`ghost` を含む） |
 | Button / IconButton の `colorPalette` | `tone` |
 | Button の既定 `variant="solid"` `colorPalette="neutral"` | 指定なし |
-| IconButton | Button に `data-icon`（既定の emphasis が ghost なのは、hisui の CSS が `[data-icon]` に対して決める） |
-| Button `loading` / `loadingText` | `data-loading` + `aria-busy`。`loadingText` は契約に入れない（くるくるは CSS が描く） |
+| IconButton | Button に `data-icon`（emphasis を指定しなければ ghost） |
+| Button `loading` / `loadingText` | `data-loading` + `aria-busy` + `aria-disabled`。`loadingText` は契約に入れない（くるくるは CSS が描く） |
 | Stack `direction="row"` | `data-direction="row"` |
 | Stack の既定 `direction="column"` `gap="md"` | 指定なし |
 | Stack `gap` / `align` / `justify` / `wrap` | `data-gap` / `data-align` / `data-justify` / `data-wrap`（`around` / `evenly` は契約に無い） |
