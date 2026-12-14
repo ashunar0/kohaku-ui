@@ -35,6 +35,9 @@ v0 は Badge と Card。v1 で Button / Actions / Stack / Icon を足した。�
   漏れないよう、変数は root ごとに宣言し直す
 - **契約に入っている部品どうしなら、直下の結合子で指してよい。**
   例: `[data-scope="card"][data-part="footer"] > [data-scope="actions"]`。指す相手が契約にあれば、差し替えても両方に当たる
+- **Ark の部品に `asChild` で契約の部品を渡したときは、契約の部品の `data-scope` / `data-part` を残す。**
+  例: `AlertDialog.Trigger asChild` の中の Button は `data-scope="button" data-part="root"` になる。
+  1 つの要素に 2 組は乗らないため。暫定の決まりで、6 章の「Ark UI に被せる部品の扱い」と一緒に見直す
 - **CSS はタグ名で当てない。** 要素は部品ごとに既定を決めるが、マークアップ層が替えてよい
   （見出しのレベルを画面に合わせる、など）
 
@@ -230,6 +233,7 @@ CSS は両方に当てる（`:disabled, [aria-disabled="true"]`）。
 使う軸: `data-size`
 
 - 絵柄は Lucide の幾何（viewBox 24 / stroke-width 2 / round / currentColor）を前提にする
+- 大きさの指定がどこにも無いときは `1em`（周りの文字の大きさ）にする
 - 部品の中に置いたときの大きさは、置かれた部品の CSS が決める（Button の size に合わせる、など）
 - 文の中に置く部品なので、3 章の「文字サイズを自分で持つ」は当てない
 
@@ -300,5 +304,7 @@ v1 で足した部品:
   そのまま使えるように、共通の名前をそろえたい。今は fg / surface / border あたりが両方にある
 - **Ark UI に被せる部品の扱い。** `data-scope` と `data-part` は Ark が出すので決まっているが、
   `data-tone` などの軸を Ark の部品にどう渡すか
+  あわせて、`asChild` で契約の部品を渡したときに Ark の `data-scope` / `data-part` が消える件（1 章の暫定の決まり）。
+  Ark が自分の部品を `data-part` で探す場面があると、動かなくなるおそれがある
 - **この文書の置き場所。** kohaku にも hisui にも属さないので、いずれ別の場所に移す
 - **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる
