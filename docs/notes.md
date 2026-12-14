@@ -2453,3 +2453,18 @@ Storybook の全 164 ストーリーで、直す前と後の computed style と�
   キーボード操作・フォーカスの戻りが直す前と同じに動くことを、React（Storybook）と Vue（playground）で確かめた。Ark は id で要素を探していた
 - Card の footer の Actions は、契約の「部品をまたぐ結合子」（`[data-scope="card"][data-part="footer"] > [data-scope="actions"]`）で当てた
 - Table のセルの中の HStack の扱い（行内の箱にする）は、`[data-scope="stack"][data-direction="row"]` に当てた
+
+### 確認ページで v1 の差し替えを見た（2026-12-14）
+
+hisui の CSS を v1（ashunar0/hisui の 9d9881c）に取り直し、`playground/react/swap.html` で左右を light / dark で比べた。
+Button・Actions・Stack・Icon と、Card の footer の Actions は両側で当たる。前回の崩れ（テーマの切り替え方・契約外の部品・
+hisui の文字組み・body だけの Card）は解消した。テーマはどちらも `data-theme` になったので、確認ページで hisui に付けていた `.dark` は外した。
+
+残ったもの:
+
+- **処理中のボタンが hisui で薄くなる（契約の問題）。** kohaku の書き味レイヤーは処理中に aria-disabled も付ける（5 章の読み替えのとおり）。
+  契約は「CSS は aria-disabled="true" に押せない見た目を当てる」としているので、hisui は処理中を押せない見た目（opacity 0.5）にする。
+  kohaku は処理中を除いている。処理中に aria-disabled を付けるか、押せない見た目から data-loading を除くかを契約で決める必要がある
+- **kohaku の Stack と Actions は文字サイズを持っていない（kohaku で直すもの）。** 契約の 3 章では起点の部品は文字サイズを持つ。
+  kohaku は base.css が body を 14px にしているので今は困らないが、base.css を読まないページでは周りの大きさになる
+- 書体のファイル（hisui の Wix Madefor Text）は確認ページでは読み込んでいないので、hisui 側は system-ui で表示される（契約どおりページの責任）

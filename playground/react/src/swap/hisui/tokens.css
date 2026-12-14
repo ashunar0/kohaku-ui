@@ -9,7 +9,8 @@
    teal は accent に仮で置いている（仮・あとで決める）。
    hisui が使う段だけ持つ。Tailwind 側の名前（bg-surface など）へは tailwind.css で流す。
 
-   dark は `.dark` が付いた要素の下で L2 を差し替える（hisui の docs と同じ切り替え方）
+   dark は data-theme="dark" を付けた要素の中で L2 を差し替える。<html> に付ければページ全体、
+   任意の要素に付ければその範囲だけが dark になる。data-theme="light" でその中を light に戻せる
    ========================================================================== */
 
 :root {
@@ -98,7 +99,11 @@
 
   /* 影は hairline + drop + halo の 3 層。mid は置かれた面（Card など）用 */
   --hs-shadow-mid: 0 1px 0 rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06), 0 0 4px rgba(0, 0, 0, 0.03);
+}
 
+/* L2 は light が既定。dark の中に data-theme="light" を置いたときも、ここで light に戻る */
+:root,
+[data-theme="light"] {
   /* ---- L2 semantic: 地 ------------------------------------------------- */
   --hs-color-bg: var(--hs-white);
   --hs-color-canvas: #f5f5f5;
@@ -156,7 +161,7 @@
   --hs-color-accent-solid-fg: var(--hs-white);
 }
 
-.dark {
+[data-theme="dark"] {
   --hs-color-bg: var(--hs-neutral-950);
   --hs-color-canvas: #050606;
   --hs-color-surface: var(--hs-neutral-900);

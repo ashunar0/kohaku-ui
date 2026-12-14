@@ -8,7 +8,7 @@ import { createRoot } from "react-dom/client"
 
 const ds = new URLSearchParams(location.search).get("ds") === "hisui" ? "hisui" : "kohaku"
 
-/* テーマの切り替え方がデザインシステムごとに違うので、ここで両方に合わせる。
+/* テーマはどちらも data-theme（契約の 3 章）。
    地の色と文字色は、どちらもページ側の責任なので、それぞれの変数で当てる */
 const themes = {
   kohaku: {
@@ -21,12 +21,12 @@ const themes = {
       await import("./hisui/index.css")
       await import("./hisui/components/badge.css")
       await import("./hisui/components/card.css")
+      await import("./hisui/components/button.css")
+      await import("./hisui/components/actions.css")
+      await import("./hisui/components/stack.css")
+      await import("./hisui/components/icon.css")
     },
-    /* 契約は data-theme（3 章）。hisui の CSS を取り直すまでは今の .dark も付ける */
-    set: (dark: boolean) => {
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light")
-      document.documentElement.classList.toggle("dark", dark)
-    },
+    set: (dark: boolean) => document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"),
     page: { background: "var(--hs-color-canvas)", color: "var(--hs-color-fg)" },
   },
 }[ds]

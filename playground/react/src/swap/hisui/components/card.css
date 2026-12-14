@@ -89,6 +89,10 @@
   [data-scope="card"][data-part="body"] {
     padding: var(--hs-card-body-padding-top) var(--hs-card-padding-x) var(--hs-card-padding-bottom);
   }
+  /* header の無いカードは、body の上の余白を下とそろえる（外周の余白になるため） */
+  [data-scope="card"][data-part="body"]:first-child {
+    padding-top: var(--hs-card-padding-bottom);
+  }
 
   [data-scope="card"][data-part="footer"] {
     display: flex;

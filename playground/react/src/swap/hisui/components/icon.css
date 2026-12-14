@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Icon — <svg data-scope="icon" data-part="root">
+
+   data-size  xs / sm / md / lg / xl（xl の大きさは仮・あとで決める）。指定しなければ、置かれた部品が決めた大きさ（--hs-icon-size）、
+              それも無ければ周りの文字の大きさ（1em）
+
+   絵柄は Lucide の幾何（viewBox 24 / stroke-width 2 / round / currentColor）が前提。
+   文の中に置く部品なので、文字サイズは持たない（part.css の起点の文字組みの対象にしない）。
+   部品の中に置いたときの大きさは、その部品の CSS が --hs-icon-size で決める（button.css など）
+   ========================================================================== */
+
+@layer hisui {
+  [data-scope="icon"][data-part="root"] {
+    flex-shrink: 0;
+    width: var(--hs-icon-size, 1em);
+    height: var(--hs-icon-size, 1em);
+  }
+
+  [data-scope="icon"][data-part="root"][data-size="xs"] { --hs-icon-size: 0.75rem; }
+  [data-scope="icon"][data-part="root"][data-size="sm"] { --hs-icon-size: 0.875rem; }
+  [data-scope="icon"][data-part="root"][data-size="md"] { --hs-icon-size: 1rem; }
+  [data-scope="icon"][data-part="root"][data-size="lg"] { --hs-icon-size: 1.25rem; }
+  [data-scope="icon"][data-part="root"][data-size="xl"] { --hs-icon-size: 1.5rem; }
+}

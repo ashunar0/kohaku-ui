@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Stack — 縦に積む・横に並べる箱。<div data-scope="stack" data-part="root">
+
+   既定値は契約が決めている: 縦、折り返さない、gap は md、
+   align は stretch（縦）・center（横）、justify は start
+
+   data-direction  row（横）。指定しなければ縦
+   data-gap        none 0 / 2xs 2px / xs 4px / sm 8px / md 16px / lg 24px / xl 32px / 2xl 48px
+   data-align      start / center / end / stretch / baseline
+   data-justify    start / center / end / between
+   data-wrap       幅が足りないとき折り返す
+
+   間隔は CSS 変数で渡さず、data-gap ごとに gap を直接書く。変数にすると、入れ子の内側の箱が
+   外側の間隔を受け継いでしまう
+   ========================================================================== */
+
+@layer hisui {
+  [data-scope="stack"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 4);
+  }
+  [data-scope="stack"][data-part="root"][data-direction="row"] {
+    flex-direction: row;
+    align-items: center;
+  }
+  [data-scope="stack"][data-part="root"][data-wrap] { flex-wrap: wrap; }
+
+  [data-scope="stack"][data-part="root"][data-gap="none"] { gap: 0; }
+  [data-scope="stack"][data-part="root"][data-gap="2xs"] { gap: calc(var(--hs-spacing) * 0.5); }
+  [data-scope="stack"][data-part="root"][data-gap="xs"] { gap: var(--hs-spacing); }
+  [data-scope="stack"][data-part="root"][data-gap="sm"] { gap: calc(var(--hs-spacing) * 2); }
+  [data-scope="stack"][data-part="root"][data-gap="md"] { gap: calc(var(--hs-spacing) * 4); }
+  [data-scope="stack"][data-part="root"][data-gap="lg"] { gap: calc(var(--hs-spacing) * 6); }
+  [data-scope="stack"][data-part="root"][data-gap="xl"] { gap: calc(var(--hs-spacing) * 8); }
+  [data-scope="stack"][data-part="root"][data-gap="2xl"] { gap: calc(var(--hs-spacing) * 12); }
+
+  /* 交差軸。data-direction="row" の既定（center）より後ろに書いて、指定したものを勝たせる */
+  [data-scope="stack"][data-part="root"][data-align="start"] { align-items: flex-start; }
+  [data-scope="stack"][data-part="root"][data-align="center"] { align-items: center; }
+  [data-scope="stack"][data-part="root"][data-align="end"] { align-items: flex-end; }
+  [data-scope="stack"][data-part="root"][data-align="stretch"] { align-items: stretch; }
+  [data-scope="stack"][data-part="root"][data-align="baseline"] { align-items: baseline; }
+
+  /* 主軸 */
+  [data-scope="stack"][data-part="root"][data-justify="start"] { justify-content: flex-start; }
+  [data-scope="stack"][data-part="root"][data-justify="center"] { justify-content: center; }
+  [data-scope="stack"][data-part="root"][data-justify="end"] { justify-content: flex-end; }
+  [data-scope="stack"][data-part="root"][data-justify="between"] { justify-content: space-between; }
+}

@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Actions — ボタンを並べる行。<div data-scope="actions" data-part="root">
+
+   data-align  end（既定。右寄せ） / start / between
+   ========================================================================== */
+
+@layer hisui {
+  [data-scope="actions"][data-part="root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="actions"][data-part="root"][data-align="start"] { justify-content: flex-start; }
+  [data-scope="actions"][data-part="root"][data-align="between"] { justify-content: space-between; }
+
+  /* Card の footer の直下に置いたら、footer の幅いっぱいに伸ばす。
+     伸ばさないと Actions ごと右に寄り、data-align が効かない */
+  [data-scope="card"][data-part="footer"] > [data-scope="actions"][data-part="root"] {
+    flex: 1;
+  }
+}
