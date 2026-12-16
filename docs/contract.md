@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList / Timeline を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList / Timeline、v6 で Table を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -555,10 +555,7 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `indicator` には `aria-hidden="true"` を付け、読み上げない。**状態は、使う側が `body` の中に文字でも書く**（「完了」など）
 - マークアップ層は、`current` の `item` に `aria-current="step"` を付ける。ほかの状態には付けない
 
-### Table（案）
-
-> **これは案。まだ決まっていない。** kohaku も hisui も、この節にはまだ合わせていない。
-> 決まったら「（案）」とこの注記を消し、5 章に読み替えを書く。
+### Table
 
 行と列に並べたデータ。並べ替えの処理やページ送りは持たず、見た目と表の構造だけを決める。
 
@@ -568,9 +565,7 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
     <thead data-scope="table" data-part="header">
       <tr data-scope="table" data-part="row">
         <th scope="col" data-scope="table" data-part="head">部署</th>
-        <th scope="col" data-scope="table" data-part="head" data-numeric aria-sort="descending">
-          <button type="button" data-scope="table" data-part="sort-trigger">金額</button>
-        </th>
+        <th scope="col" data-scope="table" data-part="head" data-numeric>金額</th>
       </tr>
     </thead>
     <tbody data-scope="table" data-part="body">
@@ -597,9 +592,8 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 | `row` | `tr` |
 | `head` | `th`（列の見出し。`scope="col"` を付ける） |
 | `cell` | `td`。行の見出しにするセルは `th`（`scope="row"` を付ける） |
-| `sort-trigger` | `button`（並べ替えのボタン。`head` の中に置く。省いてよい） |
 
-使う軸: `data-emphasis`（`outline`）/ `data-size`（`sm` / `md` / `lg`）。どちらも `root` に付ける
+使う軸: なし（用意してよいものは、下の「用意しなくてよいもの」）
 
 - **表の要素は `table` から `td` まで替えない。** `div` と `role` で組むと、読み上げで行と列をたどる操作を自分で作ることになるため
 - `thead` / `tbody` / `tfoot` / `tr` / `th` / `td` にも、ほかの部品と同じく属性を付ける。タグ名で当てる例外は設けない（1 章）。
@@ -618,12 +612,8 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 | `data-fit` | `head` / `cell` | 列を中身の幅まで縮め、折り返さない（番号、日付、操作など） |
 | `data-selected` | `body` の `row` | 選択中の行 |
 | `data-empty` | `body` の `row` | 該当なしの行。中の `cell` は 1 つだけで、`colspan` で全部の列をまたぐ。hover の色を付けない |
-| `data-striped` | `root` | 1 行おきに塗る |
-| `data-sticky-header` | `root` | 見出しの行を固定する。高さを決めてスクロールする箱を、`root` の外側に置く |
-| `data-static` | `root` | 行の hover の色を消す |
 
-- **上の 5 つ（`data-numeric` から `data-empty` まで）は、どのデザインシステムも用意する。** 無いと、数字の桁がそろわない、選択中の行が分からないなど、表の意味が伝わりにくくなるため
-- `data-striped` / `data-sticky-header` / `data-static` は、用意しないデザインシステムは無視してよい。無視しても読める
+- **この 5 つは、どのデザインシステムも用意する。** 無いと、数字の桁がそろわない、選択中の行が分からないなど、表の意味が伝わりにくくなるため
 - 列の幅は契約に入れない。使う側が `head` に `style` などで指定する
 
 **読み上げ**
@@ -632,10 +622,31 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `data-selected` は見た目だけを変える。選択中であることは、行の中のチェックボックスが伝える（`aria-selected` は、ただの表の行には使えない）
 - 操作のボタンだけの列など、見出しを画面に出さない列にも、VisuallyHidden で見出しを置く
 
-**並べ替え**
+**用意しなくてよいもの**
+
+次は、使う画面があるデザインシステムだけが用意する。マークアップ層も、CSS が用意していなければ props を持たなくてよい（2 章の決まりの例外）。
+用意するときは、この名前を使う。
+
+| 属性・part | 付ける場所 | 意味 |
+|---|---|---|
+| `data-emphasis="outline"` | `root` | 全体を枠で囲む。いつも枠があるデザインシステムには要らない |
+| `data-size`（`sm` / `md` / `lg`） | `root` | 行の高さと余白 |
+| `data-striped` | `root` | 1 行おきに塗る |
+| `data-sticky-header` | `root` | 見出しの行を固定する。高さを決めてスクロールする箱を、`root` の外側に置く |
+| `data-static` | `root` | 行の hover の色を消す |
+| `sort-trigger` | `head` の中の `button` | 並べ替えのボタン |
+
+`sort-trigger` を使うとき:
+
+```html
+<th scope="col" data-scope="table" data-part="head" aria-sort="descending">
+  <button type="button" data-scope="table" data-part="sort-trigger">金額</button>
+</th>
+```
 
 - 並べ替えの向きは、並べ替えに使っている列の `head` だけに `aria-sort`（`ascending` / `descending`）で付ける。`data-*` では持たない
-- `sort-trigger` の矢印は、CSS が `aria-sort` を見て描く。マークアップには置かない
+- 矢印は、CSS が `aria-sort` を見て描く。マークアップには置かない
+- `data-*` は用意していなくても表が読めるが、`sort-trigger` はブラウザの既定のボタンで表示される。差し替える画面で使うなら、両方に用意する
 
 ## 5. 今の API からの読み替え
 
@@ -721,6 +732,19 @@ v5 で足した部品:
 | Timeline の `indicator` / `body`（`data-part` だけ） | `data-scope="timeline"` を足す |
 | Timeline.Item の `state` / `aria-current` | そのまま |
 
+v6 で足した部品:
+
+| 今 | 契約 |
+|---|---|
+| `data-kh="table"` / 中の `table` | `data-scope="table"` の `root` / `table` |
+| `<Table>` | `<Table.Root>` |
+| 素の `thead` / `tbody` / `tfoot` / `tr` | `Table.Header` / `Table.Body` / `Table.Footer` / `Table.Row`（`header` / `body` / `footer` / `row`） |
+| `<th scope="col">` | `Table.Head`（`head`）。`scope="col"` は部品が付ける |
+| `<th scope="row">` | `Table.RowHeader`（`cell`）。`scope="row"` は部品が付ける |
+| `td` | `Table.Cell`（`cell`） |
+| `data-numeric` / `data-fit` / `data-align` | `Table.Head` などの `numeric` / `fit` / `align`。属性の名前はそのまま |
+| `data-selected` / `data-empty` | `Table.Row` の `selected` / `empty`。属性の名前はそのまま |
+
 ### hisui
 
 | 今 | 契約 |
@@ -783,6 +807,16 @@ v5 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 | TagsInput（`data-scope="tags-input"`） | そのまま。Tag とは別のもの |
 | （DescriptionList は無い） | `data-scope="description-list"` の `root` / `item` / `term` / `details` と、`item` の `data-align` を足す |
 | （Timeline は無い） | `data-scope="timeline"` の `root` / `item` / `indicator` / `body` と、`item` の `data-state` を足す |
+
+v6 で足した部品（「今」は hisui の手元の main、f76fd4b の時点）:
+
+| 今 | 契約 |
+|---|---|
+| Table の part と、`data-emphasis` / `data-size` / `data-striped` / `data-sticky-header` / `data-static` / `sort-trigger` | そのまま |
+| 数字の右揃え（使う側の `className="text-right tabular-nums"`） | `data-numeric` |
+| （なし） | `data-fit` / `data-align` / `data-selected` / `data-empty` を足す |
+| （行の見出しは無い。`cell` を `th` にすると、太字で中央揃えになる） | `cell` の `th` も、ほかのセルと同じ見た目にする |
+| Head に `scope` が付かない | `scope="col"` を付ける |
 
 ## 6. まだ決めていないこと
 

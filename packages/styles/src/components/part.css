@@ -66,7 +66,7 @@
         [data-scope="description-list"]:is([data-part="term"], [data-part="details"]),
         [data-scope="timeline"][data-part="body"],
         [data-scope="table"]:is([data-part="head"], [data-part="cell"]),
-        [data-kh="table"], [data-kh="group"]
+        [data-kh="group"]
       ) > :where(:not([data-kh], [data-scope], [data-part], svg)) {
       forced-color-adjust: auto;
     }

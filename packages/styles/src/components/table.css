@@ -23,12 +23,14 @@
     border: 1px solid var(--kh-color-border);
     border-radius: var(--kh-radius-lg);
     color: var(--kh-color-fg-body);
+    /* 中の table でなく root が持つ。字送り（em）は root の文字サイズで決まり、中へ受け継がれるため */
+    font-size: var(--kh-text-md);
   }
 
   [data-scope="table"][data-part="table"] {
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--kh-text-md);
+    font-size: inherit;
     /* 本文の 1.75 を持ち込むと、2 段のセルで行が伸びる。1〜2 行の UI と同じ段にする */
     line-height: var(--kh-leading-ui);
   }

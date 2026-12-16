@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, HStack, Icon, IconButton, Link, Spinner, Stack, Tag, Timeline, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, HStack, Icon, IconButton, Link, Spinner, Stack, Table, Tag, Timeline, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -29,6 +29,7 @@ const themes = {
       await import("./hisui/actions/actions.css")
       await import("./hisui/stack/stack.css")
       await import("./hisui/icon/icon.css")
+      await import("./hisui/table/table.css")
     },
     set: (dark: boolean) => document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"),
     page: { background: "var(--hs-color-canvas)", color: "var(--hs-color-fg)" },
@@ -508,6 +509,62 @@ function Page() {
               <span>中村 ひかり</span>
             </Timeline.Item>
           </Timeline>
+        </div>
+      </Section>
+
+      <Section title="Table — numeric / fit / align・選択中の行・行の見出し・合計の行">
+        <Table.Root aria-label="科目別の経費">
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>科目</Table.Head>
+              <Table.Head fit>申請日</Table.Head>
+              <Table.Head align="center">状態</Table.Head>
+              <Table.Head numeric>金額</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            <Table.Row>
+              <Table.RowHeader>交通費</Table.RowHeader>
+              <Table.Cell fit>2026/11/10</Table.Cell>
+              <Table.Cell align="center"><Badge tone="warning">承認待ち</Badge></Table.Cell>
+              <Table.Cell numeric>¥12,800</Table.Cell>
+            </Table.Row>
+            <Table.Row selected>
+              <Table.RowHeader>会議費（選択中）</Table.RowHeader>
+              <Table.Cell fit>2026/11/09</Table.Cell>
+              <Table.Cell align="center"><Badge tone="success">承認済み</Badge></Table.Cell>
+              <Table.Cell numeric>¥3,240</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+          <Table.Footer>
+            <Table.Row>
+              <Table.RowHeader>合計</Table.RowHeader>
+              <Table.Cell />
+              <Table.Cell />
+              <Table.Cell numeric>¥16,040</Table.Cell>
+            </Table.Row>
+          </Table.Footer>
+        </Table.Root>
+      </Section>
+
+      <Section title="Table — 該当なしの行 / セルの中の別の表（外側の見た目が混ざらない）">
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Table.Root>
+            <Table.Header>
+              <Table.Row><Table.Head>科目</Table.Head><Table.Head numeric>金額</Table.Head></Table.Row>
+            </Table.Header>
+            <Table.Body>
+              <Table.Row empty><Table.Cell colSpan={2}>該当する申請はありません。</Table.Cell></Table.Row>
+            </Table.Body>
+          </Table.Root>
+          <Table.Root>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>素の表</Table.Cell>
+                <Table.Cell><table><tbody><tr><th>内側</th><td>¥100</td></tr></tbody></table></Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table.Root>
         </div>
       </Section>
     </div>

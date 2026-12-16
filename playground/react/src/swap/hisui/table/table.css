@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Table — root（スクロールする箱） / table / header / body / footer / row / head / cell / sort-trigger
+
+   data-emphasis       outline（全体を枠で囲む）。指定しなければ枠なし
+   data-striped        1 行おきに塗り、行の間の線を消す
+   data-size           md（既定） / sm / lg
+   data-sticky-header  見出しの行を固定する。外側に、高さを決めてスクロールする箱が要る
+   data-static         行の hover の色を消す
+
+   これらは root が変数に入れ、中の part が読む。並べ替えの向きは head の aria-sort で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="table"][data-part="root"] {
+    /* 入れ子の Table に外側の指定を受け継がせないよう、root ごとに宣言する */
+    --hs-table-cell-padding: calc(var(--hs-spacing) * 3) calc(var(--hs-spacing) * 4);
+    --hs-table-head-height: 2.5rem;
+    --hs-table-head-padding-x: calc(var(--hs-spacing) * 4);
+    --hs-table-head-font-size: var(--hs-text-xs);
+    --hs-table-head-leading: var(--hs-text-xs-leading);
+    --hs-table-header-bg: transparent;
+    --hs-table-header-border: 1px solid var(--hs-color-border);
+    --hs-table-row-border: 1px solid var(--hs-color-border-muted);
+    --hs-table-row-bg-even: transparent;
+    --hs-table-row-bg-hover: var(--hs-color-hover);
+    --hs-table-row-bg-even-hover: var(--hs-color-hover);
+
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  /* ---- 枠と塗り ------------------------------------------------------------ */
+  [data-scope="table"][data-part="root"][data-emphasis="outline"] {
+    --hs-table-row-border: 1px solid var(--hs-color-border);
+
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-lg);
+  }
+  [data-scope="table"][data-part="root"][data-striped] {
+    --hs-table-header-bg: var(--hs-color-surface-sunken);
+    --hs-table-header-border: 0;
+    --hs-table-row-border: 0;
+    --hs-table-row-bg-even: color-mix(in oklab, var(--hs-color-surface-sunken) 50%, transparent);
+  }
+  [data-scope="table"][data-part="root"][data-static] {
+    --hs-table-row-bg-hover: transparent;
+    --hs-table-row-bg-even-hover: var(--hs-table-row-bg-even);
+  }
+
+  /* 箱がスクロールすると、見出しはこの箱に固定され、外側のスクロールに付いてこない。
+     スクロールは縦横とも外側の箱に任せる */
+  [data-scope="table"][data-part="root"][data-sticky-header] {
+    --hs-table-header-bg: var(--hs-color-surface);
+    /* 固定した見出しの枠線は、スクロールすると付いてこない。同じ位置に影で線を引く */
+    --hs-table-header-border: 1px solid transparent;
+    --hs-table-header-shadow: 0 1px 0 var(--hs-color-border);
+
+    overflow: visible;
+  }
+
+  [data-scope="table"][data-part="root"][data-sticky-header][data-striped] {
+    --hs-table-header-border: 0;
+    --hs-table-header-shadow: none;
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="table"][data-part="root"][data-size="sm"] {
+    --hs-table-cell-padding: calc(var(--hs-spacing) * 2) calc(var(--hs-spacing) * 3);
+    --hs-table-head-height: 2rem;
+    --hs-table-head-padding-x: calc(var(--hs-spacing) * 3);
+  }
+  [data-scope="table"][data-part="root"][data-size="lg"] {
+    --hs-table-cell-padding: calc(var(--hs-spacing) * 4) calc(var(--hs-spacing) * 5);
+    --hs-table-head-height: 3rem;
+    --hs-table-head-padding-x: calc(var(--hs-spacing) * 5);
+    --hs-table-head-font-size: var(--hs-text-sm);
+    --hs-table-head-leading: var(--hs-text-sm-leading);
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="table"][data-part="table"] {
+    width: 100%;
+    border-collapse: collapse;
+    text-indent: 0;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+  }
+
+  [data-scope="table"][data-part="header"] {
+    border-bottom: var(--hs-table-header-border);
+    background-color: var(--hs-table-header-bg);
+  }
+  [data-scope="table"][data-part="root"][data-sticky-header] > [data-scope="table"][data-part="table"] > [data-scope="table"][data-part="header"] {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--hs-table-header-shadow);
+  }
+  /* Chrome はセルの影を描かず、Safari は <thead> の影を描かないので、両方に付ける */
+  [data-scope="table"][data-part="root"][data-sticky-header] > [data-scope="table"][data-part="table"] > [data-scope="table"][data-part="header"] > [data-scope="table"][data-part="row"]:last-child > * {
+    box-shadow: var(--hs-table-header-shadow);
+  }
+  [data-scope="table"][data-part="footer"] {
+    border-top: 1px solid var(--hs-color-border);
+    background-color: var(--hs-color-surface-sunken);
+    font-weight: var(--hs-font-medium);
+  }
+
+  [data-scope="table"][data-part="row"] {
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="table"][data-part="row"]:nth-child(even) {
+    background-color: var(--hs-table-row-bg-even);
+  }
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:not(:last-child) {
+    border-bottom: var(--hs-table-row-border);
+  }
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:hover {
+    background-color: var(--hs-table-row-bg-hover);
+  }
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:nth-child(even):hover {
+    background-color: var(--hs-table-row-bg-even-hover);
+  }
+  [data-scope="table"]:is([data-part="header"], [data-part="footer"]) > [data-scope="table"][data-part="row"]:hover {
+    background-color: transparent;
+  }
+
+  [data-scope="table"][data-part="head"] {
+    height: var(--hs-table-head-height);
+    padding: 0 var(--hs-table-head-padding-x);
+    font-size: var(--hs-table-head-font-size);
+    line-height: var(--hs-table-head-leading);
+    font-weight: var(--hs-font-medium);
+    text-align: left;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="table"][data-part="cell"] {
+    padding: var(--hs-table-cell-padding);
+    color: var(--hs-color-fg);
+  }
+
+  /* ---- 並べ替えのボタン ---------------------------------------------------- */
+  [data-scope="table"][data-part="sort-trigger"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    margin: 0 calc(var(--hs-spacing) * -2);
+    padding: var(--hs-spacing) calc(var(--hs-spacing) * 2);
+    border: 0;
+    border-radius: var(--hs-radius-md);
+    background-color: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition:
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="table"][data-part="sort-trigger"]:hover {
+    background-color: var(--hs-color-hover);
+  }
+  [data-scope="table"][data-part="head"]:is([aria-sort="ascending"], [aria-sort="descending"]) > [data-scope="table"][data-part="sort-trigger"] {
+    color: var(--hs-color-fg);
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す。
+     スクロールする箱の端で切れないよう、輪は内側に描く */
+  [data-scope="table"][data-part="sort-trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: inset 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  /* 矢印。Lucide の ChevronsUpDown / ChevronUp / ChevronDown と同じ形 */
+  [data-scope="table"][data-part="sort-trigger"]::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="table"][data-part="head"][aria-sort="ascending"] > [data-scope="table"][data-part="sort-trigger"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E");
+  }
+  [data-scope="table"][data-part="head"][aria-sort="descending"] > [data-scope="table"][data-part="sort-trigger"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  /* ハイコントラスト表示では背景色が置き換わって矢印が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="table"][data-part="sort-trigger"]::after {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

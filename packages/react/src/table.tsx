@@ -4,28 +4,7 @@ import type { ComponentPropsWithoutRef } from "react"
 const attrs = (part: string) => ({ "data-scope": "table", "data-part": part })
 const flag = (on: boolean | undefined) => (on ? "" : undefined)
 
-/**
- * 行と列に並べたデータ。並べ替えやページ送りの処理は持たない（TanStack Table などに任せる）。
- *
- *   <Table.Root>
- *     <Table.Header>
- *       <Table.Row><Table.Head>科目</Table.Head><Table.Head numeric>金額</Table.Head></Table.Row>
- *     </Table.Header>
- *     <Table.Body>
- *       <Table.Row><Table.Cell>交通費</Table.Cell><Table.Cell numeric>¥12,800</Table.Cell></Table.Row>
- *     </Table.Body>
- *   </Table.Root>
- *
- * Root は、横にはみ出したときにスクロールする div で <table> を包む。props は中の <table> に渡す。
- * 包む div を自分で持ちたいとき（仮想スクロールなど）は、Root を使わず
- * data-scope="table" と data-part（root / table）を自分で書く。
- */
 export type TableRootProps = ComponentPropsWithoutRef<"table">
-
-/** 以前の書き方（中に素の thead / tr / td を書く）。書き換えが済んだら消す */
-function Plain(props: TableRootProps) {
-  return <div data-kh="table"><table {...props} /></div>
-}
 
 function Root(props: TableRootProps) {
   return (
@@ -86,4 +65,20 @@ function Cell({ numeric, fit, align, ...props }: TableCellProps) {
   return <td {...cell({ numeric, fit, align })} {...props} {...attrs("cell")} />
 }
 
-export const Table = Object.assign(Plain, { Root, Header, Body, Footer, Row, Head, RowHeader, Cell })
+/**
+ * 行と列に並べたデータ。並べ替えやページ送りの処理は持たない（TanStack Table などに任せる）。
+ *
+ *   <Table.Root>
+ *     <Table.Header>
+ *       <Table.Row><Table.Head>科目</Table.Head><Table.Head numeric>金額</Table.Head></Table.Row>
+ *     </Table.Header>
+ *     <Table.Body>
+ *       <Table.Row><Table.Cell>交通費</Table.Cell><Table.Cell numeric>¥12,800</Table.Cell></Table.Row>
+ *     </Table.Body>
+ *   </Table.Root>
+ *
+ * Root は、横にはみ出したときにスクロールする div で <table> を包む。props は中の <table> に渡す。
+ * 包む div を自分で持ちたいとき（仮想スクロールなど）は、Root を使わず
+ * data-scope="table" と data-part（root / table）を自分で書く。
+ */
+export const Table = { Root, Header, Body, Footer, Row, Head, RowHeader, Cell }
