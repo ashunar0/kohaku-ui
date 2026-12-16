@@ -1,9 +1,11 @@
 # hisui の CSS（書き写し）
 
-ashunar0/hisui の `src/styles/` から、契約の部品に要るものだけを写したもの（tailwind.css は写していない）。
+ashunar0/hisui の `src/components/ui/` から、契約の部品に要るものだけを、同じフォルダの形のまま写したもの。
 `swap.html`（kohaku と hisui の差し替えの確認）で使う。ここでは直さない。
 
-- 写した元: ashunar0/hisui の 4ac31df（処理中を薄くしない・アイコンだけのボタンの既定・並べる箱の文字組みを直したところ）
-- 写したファイル: `index.css` / `tokens.css` / `components/` の part・badge・card・button・actions・stack・icon
+- 写した元: ashunar0/hisui の afff209（ブランチ worktree-hisui-finish。Alert を契約 v2 に合わせたところ。写した時点では push されていない）
+- 写したファイル: `styles/` の index・tokens・part と、alert・badge・card・button・spinner・actions・stack・icon の CSS
+  - `styles/tailwind.css` は写していない（Tailwind を使わないため）
+  - spinner は契約の部品ではないが、Button の処理中のくるくるの形と動きが `spinner.css` にあるので要る（hisui の Button も読み込んでいる）
 
 hisui 側が変わったら、同じファイルを写し直す。

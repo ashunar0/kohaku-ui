@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Alert — root / icon / title / description / actions
+
+   data-tone  neutral（既定） / accent（色は仮） / success / danger / warning / info
+
+   塗り方は surface（薄い地に同じ色の枠線）だけ。data-emphasis の値は見ない
+
+   tone が決める色と絵柄は root の変数に入れ、icon がそれを読む。
+   icon は、中身が無いとき（:empty）だけ絵柄を描く。role は見ない
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="alert"][data-part="root"] {
+    --hs-alert-bg: var(--hs-color-surface);
+    --hs-alert-fg: var(--hs-color-fg);
+    --hs-alert-border: var(--hs-color-border);
+    --hs-alert-icon: var(--hs-color-fg-muted);
+
+    display: grid;
+    /* icon が無いときは 1 列目の幅が 0 になる。列の間の余白は、icon の margin で空ける */
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    row-gap: var(--hs-spacing);
+    padding: calc(var(--hs-spacing) * 4);
+    border: 1px solid var(--hs-alert-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-alert-bg);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-alert-fg);
+  }
+
+  /* ---- tone ------------------------------------------------------------ */
+  /* accent の色は仮・あとで決める（tokens.css 参照） */
+  [data-scope="alert"][data-part="root"][data-tone="accent"] {
+    --hs-alert-bg: var(--hs-color-accent-subtle);
+    --hs-alert-fg: var(--hs-color-accent-fg);
+    --hs-alert-border: var(--hs-color-accent-border);
+    --hs-alert-icon: var(--hs-color-accent-fg);
+    --hs-alert-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"][data-tone="success"] {
+    --hs-alert-bg: var(--hs-color-success-subtle);
+    --hs-alert-fg: var(--hs-color-success-fg);
+    --hs-alert-border: var(--hs-color-success-border);
+    --hs-alert-icon: var(--hs-color-success-fg);
+    --hs-alert-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"][data-tone="danger"] {
+    --hs-alert-bg: var(--hs-color-danger-subtle);
+    --hs-alert-fg: var(--hs-color-danger-fg);
+    --hs-alert-border: var(--hs-color-danger-border);
+    --hs-alert-icon: var(--hs-color-danger-fg);
+    --hs-alert-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"][data-tone="warning"] {
+    --hs-alert-bg: var(--hs-color-warning-subtle);
+    --hs-alert-fg: var(--hs-color-warning-fg);
+    --hs-alert-border: var(--hs-color-warning-border);
+    --hs-alert-icon: var(--hs-color-warning-fg);
+    --hs-alert-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="alert"][data-part="root"][data-tone="info"] {
+    --hs-alert-bg: var(--hs-color-info-subtle);
+    --hs-alert-fg: var(--hs-color-info-fg);
+    --hs-alert-border: var(--hs-color-info-border);
+    --hs-alert-icon: var(--hs-color-info-fg);
+    --hs-alert-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="alert"][data-part="icon"] {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-inline-end: calc(var(--hs-spacing) * 3);
+    color: var(--hs-alert-icon);
+  }
+  /* 絵柄は Lucide の Sparkles / CircleCheck / CircleAlert / TriangleAlert / Info と同じ形。neutral には無いので、表示しない */
+  [data-scope="alert"][data-part="icon"]:empty {
+    display: none;
+    background-color: var(--hs-alert-icon);
+    mask: var(--hs-alert-icon-shape) center / contain no-repeat;
+  }
+  [data-scope="alert"][data-part="root"]:is([data-tone="accent"], [data-tone="success"], [data-tone="danger"], [data-tone="warning"], [data-tone="info"]) > [data-scope="alert"][data-part="icon"]:empty {
+    display: block;
+  }
+  /* Icon で包んでいない svg や Spinner も同じ大きさにする。[data-scope] は、部品が自分で持つ大きさに勝たせるため */
+  [data-scope="alert"][data-part="icon"] > *,
+  [data-scope="alert"][data-part="icon"] > [data-scope] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  [data-scope="alert"][data-part="title"] {
+    grid-column-start: 2;
+    /* p や h2 に替えても、ブラウザの既定の余白と文字の大きさが出ないようにする */
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.25rem;
+    font-weight: var(--hs-font-medium);
+    letter-spacing: -0.025em;
+  }
+
+  [data-scope="alert"][data-part="description"] {
+    grid-column-start: 2;
+    margin: 0;
+    line-height: 1.25rem;
+    opacity: 0.9;
+  }
+
+  [data-scope="alert"][data-part="actions"] {
+    grid-column-start: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    margin-top: calc(var(--hs-spacing) * 2);
+  }
+
+  /* ハイコントラスト表示では背景色が置き換わるので、絵柄の色を自分で指定する */
+  @media (forced-colors: active) {
+    [data-scope="alert"][data-part="icon"]:empty {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

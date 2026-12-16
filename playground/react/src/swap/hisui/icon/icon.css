@@ -9,7 +9,10 @@
    部品の中に置いたときの大きさは、その部品の CSS が --hs-icon-size で決める（button.css など）
    ========================================================================== */
 
-@layer hisui {
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
   [data-scope="icon"][data-part="root"] {
     flex-shrink: 0;
     width: var(--hs-icon-size, 1em);

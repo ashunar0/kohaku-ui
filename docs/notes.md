@@ -2510,3 +2510,33 @@ hisui の文字組み・body だけの Card）は解消した。テーマはど�
 
 前から残っているもの: 既定の Alert のアイコンは、light の warning（1.72:1）と dark の success（2.00:1）・info（2.55:1）・danger（2.61:1）で 3:1 に届かない。
 意味は文章が持つ前提で、今回は変えていない。
+
+### 確認ページで v2 の差し替えを見た（2026-12-16）
+
+hisui の CSS を afff209（Alert を契約 v2 に合わせたところ）に取り直し、`playground/react/swap.html` の左右を
+Chromium・Firefox・WebKit の light / dark で測って比べた（契約の条件をスクリプトで確かめた。目では見ていない）。
+v1 の部品と Alert は両側で当たり、契約の違反は下の箇条書きだけだった。
+
+- **確認ページの kohaku 側は、reset と base を読まないようにした。** 今まで `@kohaku/styles` を丸ごと読んでいて、
+  reset に頼った崩れが見えなかった。hisui 側と条件をそろえる
+- **kohaku で直したもの: Alert の箇条書き。** reset を読まないページで、点と 40px の字下げが出ていた。alert.css が自分で消す
+- **hisui に残るもの: 同じ箇条書き。** hisui には指定が無いので、点と 40px の字下げ、上下 14px の余白が出る。
+  契約がまだ決めていない（6 章）ので、hisui の違反ではなく契約の問題
+- hisui の Button の処理中のくるくるは、形と動きが `spinner.css` に移った。`button.css` だけを読むと表示されないので、写しにも入れた
+- WebKit で確認ページの枠が 150px のままだった。高さの知らせを、送り元でなく左右の名前で見分けるようにした
+
+デザインシステムの違いとして正しい差:
+
+| | kohaku | hisui |
+|---|---|---|
+| Alert の既定の塗り方 | 中立の面。アイコンだけに色 | 地と枠線にも色（surface と同じ） |
+| Alert の actions | 文の右 | 文の下 |
+| Alert のアイコン | 16px。danger は ×、success は ✓ の形が少し違う | 20px。danger は ! |
+| Button の既定 | accent（青） | neutral（黒） |
+| Badge の emphasis | 既定のほかに solid（accent だけ）/ outline | 既定のほかに solid / outline / surface / plain |
+| Button の emphasis | 既定のほかに outline / ghost | 既定のほかに subtle / outline / surface / ghost / plain |
+| Stack の gap（none から 2xl） | 0 / 4 / 8 / 12 / 16 / 24 / 32 / 48px | 0 / 2 / 4 / 8 / 16 / 24 / 32 / 48px |
+| Card の文字 | 14px | 16px |
+
+見送り: ハイコントラスト表示（`forced-colors`）で、kohaku が mask で描く絵柄（Alert のアイコンなど）は背景と同じ色になって見えない。
+hisui は `@media (forced-colors: active)` で色を指定している。kohaku は mask を使う部品すべてに関わるので、Alert だけでは直さなかった。

@@ -13,7 +13,10 @@
    tone × emphasis の組み合わせは書き並べない
    ========================================================================== */
 
-@layer hisui {
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
   [data-scope="button"][data-part="root"] {
     /* ---- tone が決める色。neutral が既定 ---- */
     --hs-button-solid-bg: var(--hs-color-fg);
@@ -59,6 +62,10 @@
   }
   [data-scope="button"][data-part="root"]:hover {
     background-color: var(--hs-button-bg-hover);
+  }
+  [data-scope="button"][data-part="root"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
   }
 
   /* ---- tone ------------------------------------------------------------ */
@@ -234,27 +241,22 @@
     opacity: 0.5;
   }
 
-  /* 処理中のくるくる。Lucide の Loader2 と同じ形を mask で描き、地の上の薄い文字色で塗る */
+  /* 処理中のくるくる。形と動きは spinner.css が当てる。ここは、地の上の薄い文字色で塗るだけ */
   [data-scope="button"][data-part="root"][data-loading] {
     pointer-events: none;
   }
   [data-scope="button"][data-part="root"][data-loading]::before {
     content: "";
-    flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
     background-color: var(--hs-color-fg-muted);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-6.219-8.56'/%3E%3C/svg%3E") center / contain no-repeat;
-    animation: hs-button-spin 1s linear infinite;
   }
-  /* アイコンだけのボタンは、アイコンをくるくるに置き換える */
-  [data-scope="button"][data-part="root"][data-icon][data-loading] > [data-scope="icon"] {
-    display: none;
-  }
-
-  @keyframes hs-button-spin {
-    to {
-      transform: rotate(360deg);
+  /* ハイコントラスト表示では背景色が消えて見えなくなるので、文字の色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="button"][data-part="root"][data-loading]::before {
+      background-color: CanvasText;
     }
+  }
+  /* アイコンだけのボタンは、中身をくるくるに置き換える。Icon で包んでいない svg も隠すので、相手を選ばない */
+  [data-scope="button"][data-part="root"][data-icon][data-loading] > * {
+    display: none;
   }
 }

@@ -12,19 +12,22 @@ const ds = new URLSearchParams(location.search).get("ds") === "hisui" ? "hisui" 
    地の色と文字色は、どちらもページ側の責任なので、それぞれの変数で当てる */
 const themes = {
   kohaku: {
-    load: () => import("@kohaku/styles"),
+    // hisui 側と条件をそろえるため、reset と base は読まない。読むと、reset に頼った崩れが見えなくなる
+    load: () => import("@kohaku/styles/components"),
     set: (dark: boolean) => document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"),
     page: { background: "var(--kh-color-canvas)", color: "var(--kh-color-fg-body)" },
   },
   hisui: {
     load: async () => {
-      await import("./hisui/index.css")
-      await import("./hisui/components/badge.css")
-      await import("./hisui/components/card.css")
-      await import("./hisui/components/button.css")
-      await import("./hisui/components/actions.css")
-      await import("./hisui/components/stack.css")
-      await import("./hisui/components/icon.css")
+      await import("./hisui/styles/index.css")
+      await import("./hisui/alert/alert.css")
+      await import("./hisui/badge/badge.css")
+      await import("./hisui/card/card.css")
+      await import("./hisui/spinner/spinner.css")
+      await import("./hisui/button/button.css")
+      await import("./hisui/actions/actions.css")
+      await import("./hisui/stack/stack.css")
+      await import("./hisui/icon/icon.css")
     },
     set: (dark: boolean) => document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"),
     page: { background: "var(--hs-color-canvas)", color: "var(--hs-color-fg)" },
@@ -287,6 +290,21 @@ function Page() {
           <Alert.Root tone="danger"><Alert.Title>icon なし（幅が空かない）</Alert.Title></Alert.Root>
           <Alert.Root tone="info"><Alert.Icon /><Alert.Title>title だけ</Alert.Title></Alert.Root>
           <Alert.Root tone="info"><Alert.Icon /><Alert.Description>description だけ</Alert.Description></Alert.Root>
+          <Alert.Root tone="info"><Alert.Description>description だけ・icon なし</Alert.Description></Alert.Root>
+          <Alert.Root tone="danger">
+            <Alert.Icon />
+            <Alert.Title>2 件の入力に問題があります</Alert.Title>
+            <Alert.Description>
+              <ul><li>姓を入力してください</li><li>利用規約への同意が必要です</li></ul>
+            </Alert.Description>
+          </Alert.Root>
+          {(["p", "h2"] as const).map((Tag) => (
+            <Alert.Root key={Tag} tone="info">
+              <Alert.Icon />
+              <Tag data-scope="alert" data-part="title">title を {Tag} に替える</Tag>
+              <p data-scope="alert" data-part="description">description を p に替える</p>
+            </Alert.Root>
+          ))}
           <Alert.Root tone="success">
             <Alert.Icon><SaveIcon /></Alert.Icon>
             <Alert.Title>svg を入れた icon</Alert.Title>
@@ -408,6 +426,6 @@ window.addEventListener("message", (e) => {
 await themes.load()
 Object.assign(document.body.style, { margin: "0", ...themes.page })
 createRoot(document.getElementById("root")!).render(<StrictMode><Page /></StrictMode>)
-new ResizeObserver(() => parent.postMessage({ type: "height", height: document.documentElement.scrollHeight }, location.origin))
+new ResizeObserver(() => parent.postMessage({ type: "height", ds, height: document.documentElement.scrollHeight }, location.origin))
   .observe(document.documentElement)
 parent.postMessage({ type: "ready" }, location.origin)

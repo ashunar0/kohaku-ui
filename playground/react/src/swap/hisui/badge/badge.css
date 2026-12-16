@@ -9,7 +9,10 @@
    tone × emphasis の組み合わせは書き並べない
    ========================================================================== */
 
-@layer hisui {
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
   [data-scope="badge"][data-part="root"] {
     /* tone が決める色。neutral が既定 */
     --hs-badge-solid-bg: var(--hs-color-fg);

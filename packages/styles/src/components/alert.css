@@ -134,6 +134,9 @@
      タグ名で当てるのは契約の 1 章に合わないが、箇条書きの部品を契約に入れるまで残す（契約の 6 章） */
   [data-scope="alert"][data-part="description"] > ul {
     margin: var(--kh-space-1) 0 0;
+    /* reset.css を読まないページでも、点と字下げが出ないようにする。none でなく "" にするのは reset.css と同じ理由 */
+    padding: 0;
+    list-style-type: "";
   }
   [data-scope="alert"][data-part="description"] > ul > li + li {
     margin-top: var(--kh-space-1);

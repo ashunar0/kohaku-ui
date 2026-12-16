@@ -18,7 +18,8 @@ window.addEventListener("message", (e) => {
   if (e.origin !== location.origin) return
   if (e.data?.type === "ready") apply()
   if (e.data?.type === "height") {
-    const f = iframes.find((f) => f.contentWindow === e.source)
+    // 送り元（e.source）では見分けない。Safari は ResizeObserver の中から送ると、iframe と一致しない
+    const f = iframes.find((f) => f.id === e.data.ds)
     if (f) f.style.height = `${e.data.height}px`
   }
 })
