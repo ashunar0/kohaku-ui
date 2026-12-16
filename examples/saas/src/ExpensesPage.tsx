@@ -194,30 +194,30 @@ export function ExpensesPage() {
       ) : null}
 
       {/* ── 一覧 ──────────────────────────────────────────── */}
-      <Table>
-          <thead>
-            <tr>
-              <th scope="col">
+      <Table.Root>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>
                 <Checkbox
                   checked={allPicked ? true : somePicked ? "indeterminate" : false}
                   onCheckedChange={(d) => setPicked(d.checked ? shown.map((e) => e.id) : [])}
                   aria-label="表示中のすべてを選択"
                 />
-              </th>
-              <th scope="col" data-fit>申請番号</th>
-              <th scope="col" data-fit>申請日</th>
-              <th scope="col">申請者</th>
-              <th scope="col">部署</th>
-              <th scope="col">科目</th>
-              <th scope="col" data-numeric>金額</th>
-              <th scope="col" data-fit>状態</th>
-              <th scope="col" data-fit><VisuallyHidden>操作</VisuallyHidden></th>
-            </tr>
-          </thead>
-          <tbody>
+              </Table.Head>
+              <Table.Head fit>申請番号</Table.Head>
+              <Table.Head fit>申請日</Table.Head>
+              <Table.Head>申請者</Table.Head>
+              <Table.Head>部署</Table.Head>
+              <Table.Head>科目</Table.Head>
+              <Table.Head numeric>金額</Table.Head>
+              <Table.Head fit>状態</Table.Head>
+              <Table.Head fit><VisuallyHidden>操作</VisuallyHidden></Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
             {shown.map((e) => (
-              <tr key={e.id} data-selected={picked.includes(e.id) ? "" : undefined}>
-                <td>
+              <Table.Row key={e.id} selected={picked.includes(e.id)}>
+                <Table.Cell>
                   <Checkbox
                     checked={picked.includes(e.id)}
                     onCheckedChange={(d) =>
@@ -225,17 +225,17 @@ export function ExpensesPage() {
                     }
                     aria-label={`${e.id} を選択`}
                   />
-                </td>
-                <td data-fit>
+                </Table.Cell>
+                <Table.Cell fit>
                   <Link href={`#/expenses/${e.id}`} className="row-id">{e.id}</Link>
-                </td>
-                <td data-fit>{formatDate(e.date)}</td>
-                <td>{e.applicant}</td>
-                <td>{e.dept}</td>
-                <td>{e.category}</td>
-                <td data-numeric>{yen(e.amount)}</td>
-                <td data-fit><Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge></td>
-                <td data-fit>
+                </Table.Cell>
+                <Table.Cell fit>{formatDate(e.date)}</Table.Cell>
+                <Table.Cell>{e.applicant}</Table.Cell>
+                <Table.Cell>{e.dept}</Table.Cell>
+                <Table.Cell>{e.category}</Table.Cell>
+                <Table.Cell numeric>{yen(e.amount)}</Table.Cell>
+                <Table.Cell fit><Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge></Table.Cell>
+                <Table.Cell fit>
                   <Menu.Root
                     positioning={{ placement: "bottom-end" }}
                     onSelect={(d) => {
@@ -273,16 +273,16 @@ export function ExpensesPage() {
                       ) : null}
                     </Menu.Content>
                   </Menu.Root>
-                </td>
-              </tr>
+                </Table.Cell>
+              </Table.Row>
             ))}
             {shown.length === 0 ? (
-              <tr data-empty="">
-                <td colSpan={9}>該当する申請はありません。</td>
-              </tr>
+              <Table.Row empty>
+                <Table.Cell colSpan={9}>該当する申請はありません。</Table.Cell>
+              </Table.Row>
             ) : null}
-          </tbody>
-      </Table>
+          </Table.Body>
+      </Table.Root>
 
       <HStack wrap gap="md" justify="between" className="page-foot">
         <p className="count">

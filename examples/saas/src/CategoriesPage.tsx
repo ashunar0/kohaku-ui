@@ -56,27 +56,27 @@ export function CategoriesPage() {
   // 列の幅: 上限額は金額ぴったり（右寄せの列に空きがあると、空きが金額の左に出て税区分が広く見え、
   // 金額が有効に詰まる）。余りは科目名・税区分・有効で分け、有効はスイッチを真ん中に
   const table = (rows: Category[]) => (
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">科目名</th>
-              <th scope="col">税区分</th>
+        <Table.Root>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>科目名</Table.Head>
+              <Table.Head>税区分</Table.Head>
               {/* 「有効」と「上限額」が何に効くかは、無いと結果が予想できないので書く。PC の業務画面なので、当てて読む形 */}
-              <th scope="col" data-numeric data-fit><HStack gap="2xs">上限額（1 件あたり）<Help label="上限額">上限額を超える申請には、承認時に警告が表示されます。</Help></HStack></th>
-              <th scope="col" data-align="center" style={{ width: "20%" }}><HStack gap="2xs">有効<Help label="有効">無効にした科目は、経費申請で選択できなくなります。</Help></HStack></th>
-              <th scope="col" data-fit><VisuallyHidden>操作</VisuallyHidden></th>
-            </tr>
-          </thead>
-          <tbody>
+              <Table.Head numeric fit><HStack gap="2xs">上限額（1 件あたり）<Help label="上限額">上限額を超える申請には、承認時に警告が表示されます。</Help></HStack></Table.Head>
+              <Table.Head align="center" style={{ width: "20%" }}><HStack gap="2xs">有効<Help label="有効">無効にした科目は、経費申請で選択できなくなります。</Help></HStack></Table.Head>
+              <Table.Head fit><VisuallyHidden>操作</VisuallyHidden></Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
             {rows.map((c) => (
-              <tr key={c.id}>
-                <th scope="row">{c.name}</th>
-                <td>{c.tax}</td>
-                <td data-numeric data-fit>{c.limit == null ? "—" : yen(c.limit)}</td>
-                <td data-align="center">
+              <Table.Row key={c.id}>
+                <Table.RowHeader>{c.name}</Table.RowHeader>
+                <Table.Cell>{c.tax}</Table.Cell>
+                <Table.Cell numeric fit>{c.limit == null ? "—" : yen(c.limit)}</Table.Cell>
+                <Table.Cell align="center">
                   <Switch checked={c.active} onCheckedChange={(d) => toggle(c, d.checked)} aria-label={`${c.name} を有効にする`} />
-                </td>
-                <td data-fit>
+                </Table.Cell>
+                <Table.Cell fit>
                   <Menu.Root positioning={{ placement: "bottom-end" }}>
                     <Menu.Trigger asChild>
                       <IconButton size="sm" emphasis="ghost" label={`${c.name} の操作`}>
@@ -89,11 +89,11 @@ export function CategoriesPage() {
                       <Menu.Item value="delete" variant="danger">削除</Menu.Item>
                     </Menu.Content>
                   </Menu.Root>
-                </td>
-              </tr>
+                </Table.Cell>
+              </Table.Row>
             ))}
-          </tbody>
-        </Table>
+          </Table.Body>
+        </Table.Root>
   )
 
   return (

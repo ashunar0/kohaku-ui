@@ -21,7 +21,7 @@
 /* Table — kohaku に入った（@kohaku/react の Table）。ここで書いていたのは
    行の高さ・罫線・数値の右揃え・表頭の扱い */
 
-/* 空の表 — kohaku に入った（Table の行に data-empty）。ここで書いていたのは
+/* 空の表 — kohaku に入った（Table.Row の empty）。ここで書いていたのは
    高さ・中央寄せ・薄い文字。hover の地が付くのは消せていなかった */
 
 /* VStack / HStack — kohaku に入った。ページ・見出しの行・絞り込み・一括操作・表の下・ヘッダーで
@@ -198,7 +198,7 @@
 }
 
 
-/* 申請番号の桁をそろえる。Table の tabular-nums は金額の列（data-numeric）だけ */
+/* 申請番号の桁をそろえる。Table の tabular-nums は金額の列（numeric）だけ */
 .row-id {
   font-variant-numeric: tabular-nums;
 }

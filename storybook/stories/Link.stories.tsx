@@ -38,20 +38,20 @@ export const InText: Story = {
 /** 表の行を開くボタンは asChild。子の要素に見た目だけ渡す（ルーターの Link も同じ） */
 export const AsChild: Story = {
   render: () => (
-    <Table>
-      <thead><tr><th scope="col" data-fit>申請番号</th><th scope="col">名前</th><th scope="col" data-numeric>金額</th></tr></thead>
-      <tbody>
-        <tr>
-          <td data-fit><Link asChild><button type="button">EX-1042</button></Link></td>
-          <td>佐藤 美咲</td>
-          <td data-numeric>¥12,800</td>
-        </tr>
-        <tr>
-          <td data-fit><Link asChild><button type="button">EX-1041</button></Link></td>
-          <td>田中 健太</td>
-          <td data-numeric>¥3,240</td>
-        </tr>
-      </tbody>
-    </Table>
+    <Table.Root>
+      <Table.Header><Table.Row><Table.Head fit>申請番号</Table.Head><Table.Head>名前</Table.Head><Table.Head numeric>金額</Table.Head></Table.Row></Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell fit><Link asChild><button type="button">EX-1042</button></Link></Table.Cell>
+          <Table.Cell>佐藤 美咲</Table.Cell>
+          <Table.Cell numeric>¥12,800</Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.Cell fit><Link asChild><button type="button">EX-1041</button></Link></Table.Cell>
+          <Table.Cell>田中 健太</Table.Cell>
+          <Table.Cell numeric>¥3,240</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
   ),
 }

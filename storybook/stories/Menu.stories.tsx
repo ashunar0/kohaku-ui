@@ -66,25 +66,25 @@ export const Danger: Story = {
 /** 表の行の操作。ボタンを並べず「…」1 つにまとめ、右端にそろえて開く */
 export const InTable: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col" data-fit>申請番号</th>
-          <th scope="col">科目</th>
-          <th scope="col" data-fit>状態</th>
-          <th scope="col" data-fit><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>操作</span></th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head fit>申請番号</Table.Head>
+          <Table.Head>科目</Table.Head>
+          <Table.Head fit>状態</Table.Head>
+          <Table.Head fit><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>操作</span></Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {[
           ["EX-1042", "交通費", "承認待ち", "warning", true],
           ["EX-1041", "会議費", "承認済み", "success", false],
         ].map(([id, cat, status, v, pending]) => (
-          <tr key={id as string}>
-            <td data-fit>{id as string}</td>
-            <td>{cat as string}</td>
-            <td data-fit><Badge tone={v as "warning"}>{status as string}</Badge></td>
-            <td data-fit>
+          <Table.Row key={id as string}>
+            <Table.Cell fit>{id as string}</Table.Cell>
+            <Table.Cell>{cat as string}</Table.Cell>
+            <Table.Cell fit><Badge tone={v as "warning"}>{status as string}</Badge></Table.Cell>
+            <Table.Cell fit>
               <Menu.Root positioning={{ placement: "bottom-end" }}>
                 <Menu.Trigger asChild>
                   <IconButton size="sm" emphasis="ghost" label={`${id} の操作`}>
@@ -102,10 +102,10 @@ export const InTable: Story = {
                   ) : null}
                 </Menu.Content>
               </Menu.Root>
-            </td>
-          </tr>
+            </Table.Cell>
+          </Table.Row>
         ))}
-      </tbody>
-    </Table>
+      </Table.Body>
+    </Table.Root>
   ),
 }

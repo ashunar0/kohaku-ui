@@ -17,33 +17,33 @@ const More = ({ label }: { label: string }) => (
 
 const meta = {
   title: "Data/Table",
-  component: Table,
-} satisfies Meta<typeof Table>
+  component: Table.Root,
+} satisfies Meta<typeof Table.Root>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** 中身は素の thead / tr / td。数値の列は data-numeric、縮める列は data-fit */
+/** 数値の列は numeric、縮める列は fit。見出しと中身の両方に付ける */
 export const Default: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col" data-fit>申請番号</th>
-          <th scope="col">科目</th>
-          <th scope="col" data-numeric>金額</th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head fit>申請番号</Table.Head>
+          <Table.Head>科目</Table.Head>
+          <Table.Head numeric>金額</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {rows.map((r) => (
-          <tr key={r.id}>
-            <td data-fit>{r.id}</td>
-            <td>{r.cat}</td>
-            <td data-numeric>{r.amount}</td>
-          </tr>
+          <Table.Row key={r.id}>
+            <Table.Cell fit>{r.id}</Table.Cell>
+            <Table.Cell>{r.cat}</Table.Cell>
+            <Table.Cell numeric>{r.amount}</Table.Cell>
+          </Table.Row>
         ))}
-      </tbody>
-    </Table>
+      </Table.Body>
+    </Table.Root>
   ),
 }
 
@@ -57,122 +57,122 @@ export const InList: Story = {
     const [picked, setPicked] = useState<string[]>(["EX-1041"])
     const all = picked.length === rows.length
     return (
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col">
+      <Table.Root>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>
               <Checkbox
                 aria-label="すべて選択"
                 checked={all ? true : picked.length > 0 ? "indeterminate" : false}
                 onCheckedChange={(d) => setPicked(d.checked ? rows.map((r) => r.id) : [])}
               />
-            </th>
-            <th scope="col" data-fit>申請番号</th>
-            <th scope="col" data-fit>申請日</th>
-            <th scope="col">申請者</th>
-            <th scope="col">科目</th>
-            <th scope="col" data-numeric>金額</th>
-            <th scope="col" data-fit>状態</th>
-            <th scope="col" data-fit><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>操作</span></th>
-          </tr>
-        </thead>
-        <tbody>
+            </Table.Head>
+            <Table.Head fit>申請番号</Table.Head>
+            <Table.Head fit>申請日</Table.Head>
+            <Table.Head>申請者</Table.Head>
+            <Table.Head>科目</Table.Head>
+            <Table.Head numeric>金額</Table.Head>
+            <Table.Head fit>状態</Table.Head>
+            <Table.Head fit><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>操作</span></Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {rows.map((r) => (
-            <tr key={r.id} data-selected={picked.includes(r.id) ? "" : undefined}>
-              <td>
+            <Table.Row key={r.id} selected={picked.includes(r.id)}>
+              <Table.Cell>
                 <Checkbox
                   aria-label={`${r.id} を選択`}
                   checked={picked.includes(r.id)}
                   onCheckedChange={(d) => setPicked((p) => (d.checked ? [...p, r.id] : p.filter((x) => x !== r.id)))}
                 />
-              </td>
-              <td data-fit>{r.id}</td>
-              <td data-fit>{r.date}</td>
-              <td>
+              </Table.Cell>
+              <Table.Cell fit>{r.id}</Table.Cell>
+              <Table.Cell fit>{r.date}</Table.Cell>
+              <Table.Cell>
                 <span style={{ display: "flex", flexDirection: "column" }}>
                   <strong>{r.name}</strong>
                   <small style={{ fontSize: "var(--kh-text-sm)", color: "var(--kh-color-fg-muted)" }}>{r.dept}</small>
                 </span>
-              </td>
-              <td>{r.cat}</td>
-              <td data-numeric>{r.amount}</td>
-              <td data-fit><Badge tone={r.v}>{r.status}</Badge></td>
-              <td data-fit><More label={`${r.id} の操作`} /></td>
-            </tr>
+              </Table.Cell>
+              <Table.Cell>{r.cat}</Table.Cell>
+              <Table.Cell numeric>{r.amount}</Table.Cell>
+              <Table.Cell fit><Badge tone={r.v}>{r.status}</Badge></Table.Cell>
+              <Table.Cell fit><More label={`${r.id} の操作`} /></Table.Cell>
+            </Table.Row>
           ))}
-        </tbody>
-      </Table>
+        </Table.Body>
+      </Table.Root>
     )
   },
 }
 
-/** 行の状態。上から 通常 / 選択中（data-selected）。ホバーは通常の行に乗せて確かめる */
+/** 行の状態。上から 通常 / 選択中（selected）。ホバーは通常の行に乗せて確かめる */
 export const States: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col"><Checkbox aria-label="すべて選択" checked="indeterminate" /></th>
-          <th scope="col">状態</th>
-          <th scope="col" data-numeric>金額</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><Checkbox aria-label="通常の行を選択" /></td>
-          <td>通常</td>
-          <td data-numeric>¥12,800</td>
-        </tr>
-        <tr data-selected="">
-          <td><Checkbox aria-label="選択中の行を選択" defaultChecked /></td>
-          <td>選択中（data-selected）</td>
-          <td data-numeric>¥3,240</td>
-        </tr>
-      </tbody>
-    </Table>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head><Checkbox aria-label="すべて選択" checked="indeterminate" /></Table.Head>
+          <Table.Head>状態</Table.Head>
+          <Table.Head numeric>金額</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell><Checkbox aria-label="通常の行を選択" /></Table.Cell>
+          <Table.Cell>通常</Table.Cell>
+          <Table.Cell numeric>¥12,800</Table.Cell>
+        </Table.Row>
+        <Table.Row selected>
+          <Table.Cell><Checkbox aria-label="選択中の行を選択" defaultChecked /></Table.Cell>
+          <Table.Cell>選択中（data-selected）</Table.Cell>
+          <Table.Cell numeric>¥3,240</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
   ),
 }
 
-/** 該当なしの表。行に data-empty を付け、1 つのセルで全列をまたぐ。ホバーの地は付かない */
+/** 該当なしの表。行に empty を付け、1 つのセルで全列をまたぐ。ホバーの地は付かない */
 export const Empty: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col" data-fit>申請番号</th>
-          <th scope="col">科目</th>
-          <th scope="col" data-numeric>金額</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr data-empty="">
-          <td colSpan={3}>条件に合う申請はありません。</td>
-        </tr>
-      </tbody>
-    </Table>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head fit>申請番号</Table.Head>
+          <Table.Head>科目</Table.Head>
+          <Table.Head numeric>金額</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row empty>
+          <Table.Cell colSpan={3}>条件に合う申請はありません。</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
   ),
 }
 
-/** 集計表。行の頭は <th scope="row">（太字にしない）、合計の行は <tfoot>（表頭と同じ地で表を閉じる） */
+/** 集計表。行の頭は RowHeader（読み上げでは見出し。太字にしない）、合計の行は Footer（表頭と同じ地で表を閉じる） */
 export const Totals: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col">部署</th>
-          <th scope="col" data-numeric>件数</th>
-          <th scope="col" data-numeric>金額</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">マーケティング</th><td data-numeric>9</td><td data-numeric>¥1,284,000</td></tr>
-        <tr><th scope="row">営業部</th><td data-numeric>18</td><td data-numeric>¥412,300</td></tr>
-        <tr><th scope="row">開発部</th><td data-numeric>24</td><td data-numeric>¥298,640</td></tr>
-      </tbody>
-      <tfoot>
-        <tr><th scope="row">合計</th><td data-numeric>51</td><td data-numeric>¥1,994,940</td></tr>
-      </tfoot>
-    </Table>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>部署</Table.Head>
+          <Table.Head numeric>件数</Table.Head>
+          <Table.Head numeric>金額</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row><Table.RowHeader>マーケティング</Table.RowHeader><Table.Cell numeric>9</Table.Cell><Table.Cell numeric>¥1,284,000</Table.Cell></Table.Row>
+        <Table.Row><Table.RowHeader>営業部</Table.RowHeader><Table.Cell numeric>18</Table.Cell><Table.Cell numeric>¥412,300</Table.Cell></Table.Row>
+        <Table.Row><Table.RowHeader>開発部</Table.RowHeader><Table.Cell numeric>24</Table.Cell><Table.Cell numeric>¥298,640</Table.Cell></Table.Row>
+      </Table.Body>
+      <Table.Footer>
+        <Table.Row><Table.RowHeader>合計</Table.RowHeader><Table.Cell numeric>51</Table.Cell><Table.Cell numeric>¥1,994,940</Table.Cell></Table.Row>
+      </Table.Footer>
+    </Table.Root>
   ),
 }
 
@@ -190,42 +190,42 @@ const Help = ({ label, text }: { label: string; text: string }) => (
 /**
  * 列の幅と揃え。既定はブラウザが中身の長さに応じて余りを配る。表ごとに次で決める。
  *
- * - `data-fit` 中身ぴったり（余りをもらわない）
+ * - `fit` 中身ぴったり（余りをもらわない）
  * - `style={{ width: "30%" }}` 余りの取り分（割合でも rem でも）
- * - `data-align="center" | "end"` 揃え（数字は `data-numeric`）。セルの中の箱（ラベルなしの Switch）も寄る
+ * - `align="center" | "end"` 揃え（数字は `numeric`）。セルの中の箱（ラベルなしの Switch）も寄る
  * - セルの中で文字とアイコンを並べるときは `HStack`（セルの揃えに従う）
  *
- * **空きは揃えの反対側に出る。** 左寄せの列と右寄せの列が隣り合うときは、右寄せの列を `data-fit` にする
+ * **空きは揃えの反対側に出る。** 左寄せの列と右寄せの列が隣り合うときは、右寄せの列を `fit` にする
  * （空きが数字の左に出ると、左隣の列が広く・数字が右隣に詰まって見える）
  */
 export const Columns: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col" style={{ width: "30%" }}>科目名</th>
-          <th scope="col" style={{ width: "30%" }}>税区分</th>
-          <th scope="col" data-numeric data-fit>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head style={{ width: "30%" }}>科目名</Table.Head>
+          <Table.Head style={{ width: "30%" }}>税区分</Table.Head>
+          <Table.Head numeric fit>
             <HStack gap="2xs">上限額<Help label="上限額" text="上限額を超える申請には、承認時に警告が表示されます。" /></HStack>
-          </th>
-          <th scope="col" data-align="center" style={{ width: "20%" }}>
+          </Table.Head>
+          <Table.Head align="center" style={{ width: "20%" }}>
             <HStack gap="2xs">有効<Help label="有効" text="無効にした科目は、経費申請で選択できなくなります。" /></HStack>
-          </th>
-          <th scope="col" data-fit>操作</th>
-        </tr>
-      </thead>
-      <tbody>
+          </Table.Head>
+          <Table.Head fit>操作</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {[["交通費", "課税仕入 10%", "—"], ["宿泊費", "課税仕入 10%", "¥15,000"], ["新聞図書費", "課税仕入 8%（軽減）", "—"]].map(([n, t, l]) => (
-          <tr key={n}>
-            <th scope="row">{n}</th>
-            <td>{t}</td>
-            <td data-numeric data-fit>{l}</td>
-            <td data-align="center"><Switch defaultChecked aria-label={`${n} を有効にする`} /></td>
-            <td data-fit><More label={`${n} の操作`} /></td>
-          </tr>
+          <Table.Row key={n}>
+            <Table.RowHeader>{n}</Table.RowHeader>
+            <Table.Cell>{t}</Table.Cell>
+            <Table.Cell numeric fit>{l}</Table.Cell>
+            <Table.Cell align="center"><Switch defaultChecked aria-label={`${n} を有効にする`} /></Table.Cell>
+            <Table.Cell fit><More label={`${n} の操作`} /></Table.Cell>
+          </Table.Row>
         ))}
-      </tbody>
-    </Table>
+      </Table.Body>
+    </Table.Root>
   ),
 }
 
@@ -233,24 +233,24 @@ export const Columns: Story = {
 export const Compact: Story = {
   render: () => (
     <div style={{ ["--kh-table-row-height" as string]: "2.5rem", ["--kh-table-head-height" as string]: "2.25rem" }}>
-      <Table>
-        <thead>
-          <tr>
-            <th scope="col" data-fit>申請番号</th>
-            <th scope="col">科目</th>
-            <th scope="col" data-numeric>金額</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table.Root>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head fit>申請番号</Table.Head>
+            <Table.Head>科目</Table.Head>
+            <Table.Head numeric>金額</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {rows.map((r) => (
-            <tr key={r.id}>
-              <td data-fit>{r.id}</td>
-              <td>{r.cat}</td>
-              <td data-numeric>{r.amount}</td>
-            </tr>
+            <Table.Row key={r.id}>
+              <Table.Cell fit>{r.id}</Table.Cell>
+              <Table.Cell>{r.cat}</Table.Cell>
+              <Table.Cell numeric>{r.amount}</Table.Cell>
+            </Table.Row>
           ))}
-        </tbody>
-      </Table>
+        </Table.Body>
+      </Table.Root>
     </div>
   ),
 }

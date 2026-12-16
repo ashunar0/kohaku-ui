@@ -205,33 +205,33 @@ const h2 = {
     </div>
 
     <h2 :style="h2">Table — 素の table を包むだけ。行は 48px にそろう</h2>
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col"><Checkbox aria-label="すべて選択" /></th>
-          <th scope="col" data-fit>番号</th>
-          <th scope="col">名前</th>
-          <th scope="col" data-numeric>金額</th>
-          <th scope="col" data-fit>状態</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><Checkbox aria-label="EX-1042 を選択" /></td>
-          <td data-fit>EX-1042</td>
-          <td>佐藤 美咲</td>
-          <td data-numeric>¥12,800</td>
-          <td data-fit><Badge tone="warning">承認待ち</Badge></td>
-        </tr>
-        <tr data-selected="">
-          <td><Checkbox default-checked aria-label="EX-1041 を選択" /></td>
-          <td data-fit>EX-1041</td>
-          <td>田中 健太</td>
-          <td data-numeric>¥3,240</td>
-          <td data-fit><Badge tone="success">承認済み</Badge></td>
-        </tr>
-      </tbody>
-    </Table>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head><Checkbox aria-label="すべて選択" /></Table.Head>
+          <Table.Head fit>番号</Table.Head>
+          <Table.Head>名前</Table.Head>
+          <Table.Head numeric>金額</Table.Head>
+          <Table.Head fit>状態</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell><Checkbox aria-label="EX-1042 を選択" /></Table.Cell>
+          <Table.Cell fit>EX-1042</Table.Cell>
+          <Table.Cell>佐藤 美咲</Table.Cell>
+          <Table.Cell numeric>¥12,800</Table.Cell>
+          <Table.Cell fit><Badge tone="warning">承認待ち</Badge></Table.Cell>
+        </Table.Row>
+        <Table.Row selected>
+          <Table.Cell><Checkbox default-checked aria-label="EX-1041 を選択" /></Table.Cell>
+          <Table.Cell fit>EX-1041</Table.Cell>
+          <Table.Cell>田中 健太</Table.Cell>
+          <Table.Cell numeric>¥3,240</Table.Cell>
+          <Table.Cell fit><Badge tone="success">承認済み</Badge></Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
 
     <h2 :style="h2">Menu — Teleport / Positioner は隠れている</h2>
     <Menu.Root :positioning="{ placement: 'bottom-start' }">

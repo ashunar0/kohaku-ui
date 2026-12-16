@@ -95,23 +95,23 @@ function ReportTable({ head, rows }: { head: string; rows: Row[] }) {
   const count = rows.reduce((s, r) => s + r.count, 0)
   const prev = rows.reduce((s, r) => s + r.prev, 0)
   return (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col">{head}</th>
-          <th scope="col" data-numeric>件数</th>
-          <th scope="col" data-numeric>金額</th>
-          <th scope="col" data-numeric>構成比</th>
-          <th scope="col" data-numeric>前月比</th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>{head}</Table.Head>
+          <Table.Head numeric>件数</Table.Head>
+          <Table.Head numeric>金額</Table.Head>
+          <Table.Head numeric>構成比</Table.Head>
+          <Table.Head numeric>前月比</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
         {sorted.map((r) => (
-          <tr key={r.name}>
-            <th scope="row">{r.name}</th>
-            <td data-numeric>{r.count}</td>
-            <td data-numeric>{yen(r.amount)}</td>
-            <td>
+          <Table.Row key={r.name}>
+            <Table.RowHeader>{r.name}</Table.RowHeader>
+            <Table.Cell numeric>{r.count}</Table.Cell>
+            <Table.Cell numeric>{yen(r.amount)}</Table.Cell>
+            <Table.Cell>
               <Progress
                 value={(r.amount / total) * 100}
                 showValue
@@ -119,21 +119,21 @@ function ReportTable({ head, rows }: { head: string; rows: Row[] }) {
                 className="share"
                 formatOptions={{ style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }}
               />
-            </td>
-            <td data-numeric>{diff(r.amount, r.prev)}</td>
-          </tr>
+            </Table.Cell>
+            <Table.Cell numeric>{diff(r.amount, r.prev)}</Table.Cell>
+          </Table.Row>
         ))}
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row">合計</th>
-          <td data-numeric>{count}</td>
-          <td data-numeric>{yen(total)}</td>
-          <td data-numeric>{pct(1)}</td>
-          <td data-numeric>{diff(total, prev)}</td>
-        </tr>
-      </tfoot>
-    </Table>
+      </Table.Body>
+      <Table.Footer>
+        <Table.Row>
+          <Table.RowHeader>合計</Table.RowHeader>
+          <Table.Cell numeric>{count}</Table.Cell>
+          <Table.Cell numeric>{yen(total)}</Table.Cell>
+          <Table.Cell numeric>{pct(1)}</Table.Cell>
+          <Table.Cell numeric>{diff(total, prev)}</Table.Cell>
+        </Table.Row>
+      </Table.Footer>
+    </Table.Root>
   )
 }
 

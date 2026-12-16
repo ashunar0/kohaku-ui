@@ -46,22 +46,22 @@ export function NotificationsPage({ items, setItems }: { items: Notice[]; setIte
         </Tabs.List>
         {["all", "unread"].map((v) => (
           <Tabs.Content key={v} value={v}>
-            <Table>
-              <thead>
-                <tr>
-                  <th scope="col" data-fit><VisuallyHidden>未読</VisuallyHidden></th>
-                  <th scope="col" data-fit>日時</th>
-                  <th scope="col" data-fit>種別</th>
-                  <th scope="col">内容</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table.Root>
+              <Table.Header>
+                <Table.Row>
+                  <Table.Head fit><VisuallyHidden>未読</VisuallyHidden></Table.Head>
+                  <Table.Head fit>日時</Table.Head>
+                  <Table.Head fit>種別</Table.Head>
+                  <Table.Head>内容</Table.Head>
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
                 {shown.map((n) => (
-                  <tr key={n.id}>
-                    <td data-fit><span className="notice-dot" data-unread={n.unread ? "" : undefined}>{n.unread ? <VisuallyHidden>未読</VisuallyHidden> : null}</span></td>
-                    <td data-fit className="notice-at"><time dateTime={n.at}>{formatDate(n.at.slice(0, 10))} {n.at.slice(11)}</time></td>
-                    <td data-fit><Badge tone={kindTone[n.kind]}>{kindLabel[n.kind]}</Badge></td>
-                    <td>
+                  <Table.Row key={n.id}>
+                    <Table.Cell fit><span className="notice-dot" data-unread={n.unread ? "" : undefined}>{n.unread ? <VisuallyHidden>未読</VisuallyHidden> : null}</span></Table.Cell>
+                    <Table.Cell fit className="notice-at"><time dateTime={n.at}>{formatDate(n.at.slice(0, 10))} {n.at.slice(11)}</time></Table.Cell>
+                    <Table.Cell fit><Badge tone={kindTone[n.kind]}>{kindLabel[n.kind]}</Badge></Table.Cell>
+                    <Table.Cell>
                       {n.text}
                       {n.ref ? (
                         <>
@@ -70,16 +70,16 @@ export function NotificationsPage({ items, setItems }: { items: Notice[]; setIte
                           {"）"}
                         </>
                       ) : null}
-                    </td>
-                  </tr>
+                    </Table.Cell>
+                  </Table.Row>
                 ))}
                 {shown.length === 0 ? (
-                  <tr data-empty="">
-                    <td colSpan={4}>未読の通知はありません。</td>
-                  </tr>
+                  <Table.Row empty>
+                    <Table.Cell colSpan={4}>未読の通知はありません。</Table.Cell>
+                  </Table.Row>
                 ) : null}
-              </tbody>
-            </Table>
+              </Table.Body>
+            </Table.Root>
           </Tabs.Content>
         ))}
       </Tabs.Root>

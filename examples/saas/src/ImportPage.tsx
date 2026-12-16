@@ -146,38 +146,38 @@ export function ImportPage() {
                 </Alert.Root>
               ) : null}
 
-              <Table>
-                <thead>
-                  <tr>
-                    <th scope="col">
+              <Table.Root>
+                <Table.Header>
+                  <Table.Row>
+                    <Table.Head>
                       <Checkbox
                         checked={allPicked ? true : picked.length ? "indeterminate" : false}
                         onCheckedChange={(d) => setPicked(d.checked ? selectable.map((r) => r.id) : [])}
                         aria-label="取り込める明細をすべて選択"
                       />
-                    </th>
-                    <th scope="col" data-fit>利用日</th>
-                    <th scope="col">利用先</th>
-                    <th scope="col" data-numeric>金額</th>
-                    <th scope="col">科目</th>
-                    <th scope="col" data-fit>状態</th>
-                  </tr>
-                </thead>
-                <tbody>
+                    </Table.Head>
+                    <Table.Head fit>利用日</Table.Head>
+                    <Table.Head>利用先</Table.Head>
+                    <Table.Head numeric>金額</Table.Head>
+                    <Table.Head>科目</Table.Head>
+                    <Table.Head fit>状態</Table.Head>
+                  </Table.Row>
+                </Table.Header>
+                <Table.Body>
                   {rows.map((r) => (
-                    <tr key={r.id} data-selected={picked.includes(r.id) ? "" : undefined}>
-                      <td>
+                    <Table.Row key={r.id} selected={picked.includes(r.id)}>
+                      <Table.Cell>
                         <Checkbox
                           disabled={r.state !== "new"}
                           checked={picked.includes(r.id)}
                           onCheckedChange={(d) => setPicked((p) => (d.checked ? [...p, r.id] : p.filter((x) => x !== r.id)))}
                           aria-label={`${r.payee} を選択`}
                         />
-                      </td>
-                      <td data-fit>{formatDate(r.date)}</td>
-                      <td>{r.payee}</td>
-                      <td data-numeric>{r.state === "error" ? "—" : yen(r.amount)}</td>
-                      <td>
+                      </Table.Cell>
+                      <Table.Cell fit>{formatDate(r.date)}</Table.Cell>
+                      <Table.Cell>{r.payee}</Table.Cell>
+                      <Table.Cell numeric>{r.state === "error" ? "—" : yen(r.amount)}</Table.Cell>
+                      <Table.Cell>
                         {r.state === "new" ? (
                           <Select.Root
                             collection={categories}
@@ -200,15 +200,15 @@ export function ImportPage() {
                         ) : (
                           <span className="cell-text">{r.category || "—"}</span>
                         )}
-                      </td>
-                      <td data-fit>
+                      </Table.Cell>
+                      <Table.Cell fit>
                         {r.state === "imported" ? <Badge>取込済み</Badge> : null}
                         {r.state === "error" ? <Badge tone="danger">{r.reason}</Badge> : null}
-                      </td>
-                    </tr>
+                      </Table.Cell>
+                    </Table.Row>
                   ))}
-                </tbody>
-              </Table>
+                </Table.Body>
+              </Table.Root>
 
               <p className="count">
                 {rows.length} 件中 {picked.length} 件を選択{importedCount ? `（取込済み ${importedCount} 件）` : ""}

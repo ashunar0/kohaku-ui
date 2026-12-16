@@ -62,7 +62,7 @@ export const WithIcon: Story = {
 }
 
 /**
- * 数字だけが入る欄（金額・数量）は numeric。表の data-numeric と同じく右寄せ・等幅数字にし、
+ * 数字だけが入る欄（金額・数量）は numeric。表の numeric と同じく右寄せ・等幅数字にし、
  * 縦位置を数字に合わせる（和文用の補正のままだと 1px 下に出る）。inputMode は numeric になる。
  * Field.Input には `data-numeric` を直接付ける
  */

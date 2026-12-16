@@ -102,33 +102,33 @@ export function MembersPage() {
           </Select.Root>
         </HStack>
 
-        <Table>
-          <thead>
-            <tr>
-              <th scope="col">氏名</th>
-              <th scope="col">メールアドレス</th>
-              <th scope="col">部署</th>
-              <th scope="col" data-fit>権限</th>
-              <th scope="col" data-fit>状態</th>
-              <th scope="col" data-fit>最終ログイン</th>
-              <th scope="col" data-fit><VisuallyHidden>操作</VisuallyHidden></th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table.Root>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>氏名</Table.Head>
+              <Table.Head>メールアドレス</Table.Head>
+              <Table.Head>部署</Table.Head>
+              <Table.Head fit>権限</Table.Head>
+              <Table.Head fit>状態</Table.Head>
+              <Table.Head fit>最終ログイン</Table.Head>
+              <Table.Head fit><VisuallyHidden>操作</VisuallyHidden></Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
             {rows.map((m) => (
-              <tr key={m.id}>
-                <td>
+              <Table.Row key={m.id}>
+                <Table.Cell>
                   <HStack gap="sm">
                     <Avatar name={m.name} />
                     <span>{m.name}</span>
                   </HStack>
-                </td>
-                <td>{m.email}</td>
-                <td>{m.dept}</td>
-                <td data-fit>{roleLabel[m.role]}</td>
-                <td data-fit><Badge tone={stateTone[m.state]}>{stateLabel[m.state]}</Badge></td>
-                <td data-fit>{formatLogin(m.lastLogin)}</td>
-                <td data-fit>
+                </Table.Cell>
+                <Table.Cell>{m.email}</Table.Cell>
+                <Table.Cell>{m.dept}</Table.Cell>
+                <Table.Cell fit>{roleLabel[m.role]}</Table.Cell>
+                <Table.Cell fit><Badge tone={stateTone[m.state]}>{stateLabel[m.state]}</Badge></Table.Cell>
+                <Table.Cell fit>{formatLogin(m.lastLogin)}</Table.Cell>
+                <Table.Cell fit>
                   <Menu.Root
                     positioning={{ placement: "bottom-end" }}
                     onSelect={(d) => {
@@ -154,16 +154,16 @@ export function MembersPage() {
                       ) : null}
                     </Menu.Content>
                   </Menu.Root>
-                </td>
-              </tr>
+                </Table.Cell>
+              </Table.Row>
             ))}
             {rows.length === 0 ? (
-              <tr data-empty="">
-                <td colSpan={7}>該当するメンバーはいません。</td>
-              </tr>
+              <Table.Row empty>
+                <Table.Cell colSpan={7}>該当するメンバーはいません。</Table.Cell>
+              </Table.Row>
             ) : null}
-          </tbody>
-        </Table>
+          </Table.Body>
+        </Table.Root>
 
         <p className="count">{rows.length} 名</p>
       </VStack>

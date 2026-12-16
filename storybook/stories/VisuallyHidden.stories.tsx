@@ -20,23 +20,23 @@ export const Default: Story = {}
 /** アイコンだけが並ぶ列の見出し。見出しを読み上げにだけ出す */
 export const ColumnHeader: Story = {
   render: () => (
-    <Table>
-      <thead>
-        <tr>
-          <th scope="col">名前</th>
-          <th scope="col" data-fit><VisuallyHidden>操作</VisuallyHidden></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>佐藤 美咲</td>
-          <td data-fit>
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>名前</Table.Head>
+          <Table.Head fit><VisuallyHidden>操作</VisuallyHidden></Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>佐藤 美咲</Table.Cell>
+          <Table.Cell fit>
             <IconButton size="sm" emphasis="ghost" label="佐藤 美咲の操作">
               <Icon><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></Icon>
             </IconButton>
-          </td>
-        </tr>
-      </tbody>
-    </Table>
+          </Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
   ),
 }
