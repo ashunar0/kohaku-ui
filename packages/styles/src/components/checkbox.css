@@ -124,7 +124,7 @@
 
   [data-scope="checkbox"][data-part="control"][data-invalid] {
     border-color: var(--kh-color-invalid);
-    --kh-color-ring: var(--kh-color-invalid);
+    --kh-color-ring: var(--kh-color-ring-invalid);
   }
 
   [data-scope="checkbox"][data-part="root"][data-disabled] {

@@ -41,4 +41,10 @@
     --kh-badge-bg: transparent;
     box-shadow: inset 0 0 0 1px var(--kh-color-border-strong);
   }
+
+  /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
+  @media (forced-colors: active) {
+    /* 淡い地が消えるので、線で札の形を残す */
+    [data-scope="badge"][data-part="root"] { box-shadow: inset 0 0 0 1px currentColor; }
+  }
 }

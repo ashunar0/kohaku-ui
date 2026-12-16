@@ -114,4 +114,13 @@
     width: 1px;
     padding-right: 0;
   }
+
+  /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
+  @media (forced-colors: active) {
+    /* 選んだ行の淡い青が消えるので、枠で囲む。塗ると、中のバッジやボタンの色まで全部替えることになる */
+    [data-kh="table"] tbody tr[data-selected] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
 }

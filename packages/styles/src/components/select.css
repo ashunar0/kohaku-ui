@@ -44,7 +44,7 @@
   /* Field で包むと Field の invalid が届く（Ark の Select は Field と連携する） */
   [data-scope="select"][data-part="trigger"][data-invalid] {
     border-color: var(--kh-color-invalid);
-    --kh-color-ring: var(--kh-color-invalid);
+    --kh-color-ring: var(--kh-color-ring-invalid);
   }
   /* 読み取り専用は Input と同じく枠だけ点線（input.css） */
   [data-scope="select"][data-part="trigger"][data-readonly]:not([data-disabled]) {
@@ -94,12 +94,14 @@
     cursor: pointer;
   }
   [data-scope="select"][data-part="item"][data-highlighted] {
-    background: var(--kh-color-surface-muted);
-    color: var(--kh-color-fg);
+    background: var(--kh-color-highlight);
+    color: var(--kh-color-highlight-fg);
   }
-  [data-scope="select"][data-part="item"][data-state="checked"] { color: var(--kh-color-fg); font-weight: 500; }
+  [data-scope="select"][data-part="item"][data-state="checked"] { font-weight: 500; }
+  [data-scope="select"][data-part="item"][data-state="checked"]:where(:not([data-highlighted])) { color: var(--kh-color-fg); }
   [data-scope="select"][data-part="item"][data-disabled] { color: var(--kh-color-fg-faint); cursor: not-allowed; }
   [data-scope="select"][data-part="item-indicator"] { color: var(--kh-color-accent); }
+  [data-scope="select"][data-part="item"][data-highlighted] > [data-part="item-indicator"] { color: var(--kh-color-highlight-accent-fg); }
   /* Ark が hidden を付ける part なので :not([hidden]) で囲う。
      外すと未選択の行にもチェックが出る（dialog の content と同じ罠） */
   [data-scope="select"][data-part="item-indicator"]:not([hidden]):empty {

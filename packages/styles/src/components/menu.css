@@ -26,8 +26,8 @@
     user-select: none;
   }
   [data-scope="menu"][data-part="item"][data-highlighted] {
-    background: var(--kh-color-surface-muted);
-    color: var(--kh-color-fg);
+    background: var(--kh-color-highlight);
+    color: var(--kh-color-highlight-fg);
   }
   /* 危険な操作（削除など）。文字だけ赤くし、当てたときの地はほかの項目と同じ灰色
      （あさひ。色なし / 文字だけ赤 / 当てると赤い地 を並べて選んだ）。押したあとは確認ダイアログが出る前提。
@@ -38,7 +38,7 @@
   /* 当てたときの灰色の地の上では invalid が AA を割る（light 4.22 / dark 3.6）。1 段濃い赤にする。
      Link が当てると濃くなるのと同じ向き */
   [data-scope="menu"][data-part="item"][data-variant="danger"][data-highlighted]:not([data-disabled]) {
-    color: var(--kh-menu-item-danger-fg-hover, var(--kh-color-danger-deep));
+    color: var(--kh-menu-item-danger-fg-hover, var(--kh-color-highlight-danger-fg));
   }
   [data-scope="menu"][data-part="item"][data-disabled] {
     color: var(--kh-color-fg-faint);

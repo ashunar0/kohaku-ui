@@ -41,7 +41,7 @@
   /* invalid は Ark が input にだけ付ける（root にも control にも付かない） */
   [data-scope="date-picker"][data-part="control"]:has([data-part="input"][data-invalid]) {
     border-color: var(--kh-color-invalid);
-    --kh-color-ring: var(--kh-color-invalid);
+    --kh-color-ring: var(--kh-color-ring-invalid);
   }
   /* 読み取り専用は Input と同じく枠だけ点線（input.css） */
   [data-scope="date-picker"][data-part="root"][data-readonly]:not([data-disabled]) [data-part="control"] {
@@ -256,5 +256,18 @@
   [data-scope="date-picker"][data-part="table-cell-trigger"][data-selected] {
     background: var(--kh-color-accent);
     color: var(--kh-color-accent-fg);
+  }
+
+  /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
+  @media (forced-colors: active) {
+    /* 範囲の帯の淡い青が消えるので、上下の線で示す */
+    [data-scope="date-picker"][data-part="table-cell"]:has(> [data-in-range]) {
+      background: none;
+      box-shadow: inset 0 2px Highlight, inset 0 -2px Highlight;
+    }
+    /* 選んだ日は Highlight で塗るので、輪は文字の色にする */
+    [data-scope="date-picker"][data-part="table-cell-trigger"][data-selected] {
+      --kh-color-ring: HighlightText;
+    }
   }
 }

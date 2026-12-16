@@ -186,6 +186,14 @@
   /* ---- border: 2 段。どちらも「確実に見える」濃さしか持たない ------------- */
   --kh-color-border:        var(--kh-gray-4);  /* S4 枠線・区切り線 */
   --kh-color-border-strong: var(--kh-gray-5);  /* S5 強調・input */
+  --kh-color-border-tag:    var(--kh-gray-8);  /* S8 Tag の線。S4・S5 だと薄すぎて札に見えない */
+
+  /* ---- highlight: Menu・Select で、いま指している項目 ----------------------
+     ふだんは hover の地と同じ。ハイコントラスト表示でだけ選択色になる（hover と分けるために持つ） */
+  --kh-color-highlight:           var(--kh-color-surface-muted);
+  --kh-color-highlight-fg:        var(--kh-color-fg);
+  --kh-color-highlight-danger-fg: var(--kh-color-danger-deep);
+  --kh-color-highlight-accent-fg: var(--kh-color-accent);
 
   /* ---- accent: ボタンとリンクの青（Vibes の P7）---------------------------
      P5 はブランド色で「現在地・成功」を表す。操作できるものは少し暗い P7 */
@@ -254,6 +262,7 @@
   /* focus は「状態」であって「意味」ではないので、青を status の info からではなく
      L1 primitive から直接引く。--kh-color-info を変えても focus は追従しない。 */
   --kh-color-ring:   var(--kh-blue-5);
+  --kh-color-ring-invalid: var(--kh-color-invalid);  /* エラーの入力欄のリング */
   --kh-ring-width:   1px;   /* 離して描くリング（Button 等）。Input の 1px と揃える */
   --kh-ring-offset:  2px;
   --kh-ring-inset:   0;     /* 枠に重ねるリング（Input 等）。0 = border の 1px だけ */
@@ -324,4 +333,96 @@
      純白ではなく S1。kohaku の dark は純白を使わず、一番明るいのが S1（fg）。
      ここだけ純白にすると dark で唯一そこだけが突出して明るい点になる。 */
   --kh-color-thumb: var(--kh-gray-1);
+}
+
+/* ---- ハイコントラスト表示（forced-colors）: L2 をシステムの色に差し替える ----
+   Windows のコントラスト テーマなど。利用者が選んだ色だけで描く。
+   kohaku の部品は色をすべてトークンで指定しているので、ここを替えれば全部に行き渡る。
+   部品はブラウザの自動の置き換えを切ってある（part.css）。切らないと、塗った地の上の文字が消える。
+
+   - 操作できるもの・選んだもの = Highlight、その上の文字 = HighlightText
+   - danger などの塗り = CanvasText、その上の文字 = Canvas（色では分けられないので、形と文字で伝える）
+   - 押せないもの = GrayText（part.css）
+   !important は、利用側が :root で上書きしたブランド色に負けないため。利用者の設定を優先する。
+   L2 の色を足したら、ここにも足す（pnpm lint:tokens が見る） */
+@media (forced-colors: active) {
+  :root, [data-theme] {
+    --kh-color-canvas:        Canvas !important;
+    --kh-color-surface:       Canvas !important;
+    --kh-color-surface-muted: Canvas !important;
+    --kh-color-inverse:       CanvasText !important;
+    --kh-color-inverse-fg:    Canvas !important;
+    --kh-color-bg:            Canvas !important;
+
+    --kh-color-fg:                 CanvasText !important;
+    --kh-color-fg-body:            CanvasText !important;
+    --kh-color-fg-muted:           CanvasText !important;
+    --kh-color-fg-muted-on-subtle: CanvasText !important;
+    --kh-color-fg-faint:           GrayText !important;
+
+    --kh-color-border:        CanvasText !important;
+    --kh-color-border-strong: CanvasText !important;
+    --kh-color-border-tag:    CanvasText !important;
+
+    --kh-color-highlight:           Highlight !important;
+    --kh-color-highlight-fg:        HighlightText !important;
+    --kh-color-highlight-danger-fg: HighlightText !important;
+    --kh-color-highlight-accent-fg: HighlightText !important;
+
+    --kh-color-accent:              Highlight !important;
+    --kh-color-accent-hover:        Highlight !important;
+    --kh-color-accent-fg:           HighlightText !important;
+    --kh-color-accent-subtle:       Canvas !important;
+    --kh-color-accent-subtle-hover: Canvas !important;
+    --kh-color-accent-soft:         Canvas !important;
+    --kh-color-accent-line:         CanvasText !important;
+    --kh-color-accent-deep:         CanvasText !important;
+
+    --kh-color-link:       LinkText !important;
+    --kh-color-link-hover: LinkText !important;
+
+    --kh-color-neutral-soft: Canvas !important;
+
+    --kh-color-danger:      CanvasText !important;
+    --kh-color-danger-fg:   Canvas !important;
+    --kh-color-danger-soft: Canvas !important;
+    --kh-color-danger-line: CanvasText !important;
+    --kh-color-danger-deep: CanvasText !important;
+
+    --kh-color-warning:      CanvasText !important;
+    --kh-color-warning-fg:   Canvas !important;
+    --kh-color-warning-soft: Canvas !important;
+    --kh-color-warning-line: CanvasText !important;
+    --kh-color-warning-deep: CanvasText !important;
+
+    --kh-color-success:      CanvasText !important;
+    --kh-color-success-fg:   Canvas !important;
+    --kh-color-success-soft: Canvas !important;
+    --kh-color-success-line: CanvasText !important;
+    --kh-color-success-deep: CanvasText !important;
+
+    --kh-color-info:      CanvasText !important;
+    --kh-color-info-fg:   Canvas !important;
+    --kh-color-info-soft: Canvas !important;
+    --kh-color-info-line: CanvasText !important;
+    --kh-color-info-deep: CanvasText !important;
+
+    --kh-color-invalid:      CanvasText !important;
+    --kh-color-ring:         Highlight !important;
+    --kh-color-ring-invalid: Highlight !important;
+    --kh-color-thumb:        Canvas !important;
+    --kh-color-overlay:      rgb(0 0 0 / 0.6) !important;
+
+    /* 1px だと枠線と見分けにくい。枠に重ねる輪は、エラーの枠（2px。field.css）よりも太くする */
+    --kh-ring-width: 2px !important;
+    --kh-ring-inset: 2px !important;
+
+    --kh-shadow-sm:    none !important;
+    --kh-shadow-md:    none !important;
+    --kh-shadow-lg:    none !important;
+    --kh-shadow-thumb: none !important;
+
+    /* 背景の絵は色を変えられないので、黒い地でも白い地でも 3:1 を超える灰色にする */
+    --kh-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  }
 }

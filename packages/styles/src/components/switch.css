@@ -106,7 +106,7 @@
   }
 
   [data-scope="switch"][data-part="control"][data-invalid] {
-    --kh-color-ring: var(--kh-color-invalid);
+    --kh-color-ring: var(--kh-color-ring-invalid);
     /* トラックは塗りなので danger のまま。自分で地を作るので反転が要らない */
     background: var(--kh-color-danger);
   }
@@ -119,5 +119,14 @@
   /* 動きを減らす設定では位置だけ変える。色の変化は残す（状態が読めなくなるため） */
   @media (prefers-reduced-motion: reduce) {
     [data-scope="switch"][data-part="thumb"] { transition: background-color var(--kh-duration-md) var(--kh-ease); }
+  }
+
+  /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
+  @media (forced-colors: active) {
+    /* エラーの赤がオフと同じ色になるので、外側の線で示す */
+    [data-scope="switch"][data-part="control"][data-invalid]:not([data-focus-visible]) {
+      outline: 1px solid var(--kh-color-invalid);
+      outline-offset: 2px;
+    }
   }
 }

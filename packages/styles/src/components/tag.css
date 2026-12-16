@@ -13,7 +13,7 @@
 
 @layer kohaku {
   [data-kh="tag"] {
-    --kh-tag-border: var(--kh-gray-8);
+    --kh-tag-border: var(--kh-color-border-tag);
 
     display: inline-flex;
     align-items: center;

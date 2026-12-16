@@ -28,4 +28,10 @@
     height: 100%;
     object-fit: cover;
   }
+
+  /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
+  @media (forced-colors: active) {
+    /* 淡い地が消えるので、線で丸の形を残す */
+    [data-scope="avatar"][data-part="root"] { box-shadow: inset 0 0 0 1px currentColor; }
+  }
 }

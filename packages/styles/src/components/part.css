@@ -43,4 +43,56 @@
     line-break: strict;
     overflow-wrap: anywhere;
   }
+
+  /* ---- ハイコントラスト表示（forced-colors） -------------------------------
+     色は tokens.css がシステムの色に差し替える。部品では、ブラウザの自動の置き換えを切る。切らないと
+     - 塗った地の上の文字の後ろに地の色が敷かれ、選択中の項目やボタンの文字が消える（Chromium）
+     - mask で描く絵柄（background: currentColor）と、影で描く輪が消える
+     - 透明な枠線が見えるようになる */
+  @media (forced-colors: active) {
+    :where([data-kh], [data-scope]) {
+      forced-color-adjust: none;
+    }
+    /* 利用側の中身を入れる部品では、直下の利用側の要素から先を自動の置き換えに戻す。
+       利用側が書いた色は、kohaku がシステムの色に替えられないため。
+       塗った地の上に文字を置く部品（Button・Menu の項目など）は入れない。文字が消える */
+    :where(
+        [data-scope="card"], [data-scope="stack"], [data-scope="field"], [data-scope="fieldset"],
+        [data-scope="alert"]:is([data-part="title"], [data-part="description"]),
+        [data-scope="dialog"][data-part="content"], [data-scope="popover"][data-part="content"],
+        [data-scope="tabs"][data-part="content"], [data-scope="steps"][data-part="content"],
+        [data-scope="collapsible"][data-part="content"],
+        [data-kh="table"], [data-kh="timeline-item"], [data-kh="description-list"], [data-kh="group"]
+      ) > :where(:not([data-kh], [data-scope], [data-part], svg)) {
+      forced-color-adjust: auto;
+    }
+
+    /* 押せないもの。薄くする（opacity）代わりに GrayText で描く */
+    :where([data-kh], [data-scope]):is(:disabled, [data-disabled], [aria-disabled="true"]:not([data-loading])) {
+      opacity: 1 !important;
+      --kh-color-fg:            GrayText;
+      --kh-color-fg-body:       GrayText;
+      --kh-color-fg-muted:      GrayText;
+      --kh-color-border:        GrayText;
+      --kh-color-border-strong: GrayText;
+      --kh-color-accent:        GrayText;
+      --kh-color-accent-hover:  GrayText;
+      --kh-color-accent-fg:     Canvas;
+      --kh-color-accent-deep:   GrayText;
+      --kh-color-inverse:       GrayText;
+      --kh-color-danger:        GrayText;
+      --kh-color-danger-deep:   GrayText;
+      --kh-color-warning:       GrayText;
+      --kh-color-warning-deep:  GrayText;
+      --kh-color-success:       GrayText;
+      --kh-color-success-deep:  GrayText;
+      --kh-color-info:          GrayText;
+      --kh-color-info-deep:     GrayText;
+      --kh-color-invalid:       GrayText;
+      --kh-color-link:          GrayText;
+      --kh-color-link-hover:    GrayText;
+      --kh-color-highlight:     Canvas;
+      --kh-color-highlight-fg:  GrayText;
+    }
+  }
 }

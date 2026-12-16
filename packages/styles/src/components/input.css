@@ -103,7 +103,7 @@
   [data-kh="input"][aria-invalid="true"],
   [data-kh="textarea"][aria-invalid="true"] {
     border-color: var(--kh-color-invalid);
-    --kh-color-ring: var(--kh-color-invalid);
+    --kh-color-ring: var(--kh-color-ring-invalid);
   }
 
   /* 数字だけが入る欄（金額・数量）。表の data-numeric と同じく右に寄せて桁をそろえる。

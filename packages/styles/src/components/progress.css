@@ -76,4 +76,17 @@
       animation: none;
     }
   }
+
+  /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
+  @media (forced-colors: active) {
+    /* 溝の淡い地が消えるので、線で全体の長さを示す */
+    [data-scope="progress"][data-part="track"] { outline: 1px solid CanvasText; }
+  }
+  @media (forced-colors: active) and (prefers-reduced-motion: reduce) {
+    /* 薄い色だと見えにくく、濃くすると完了と同じになるので、縞にする */
+    [data-scope="progress"][data-part="range"][data-state="indeterminate"] {
+      opacity: 1;
+      background: repeating-linear-gradient(90deg, Highlight 0 8px, Canvas 8px 16px);
+    }
+  }
 }
