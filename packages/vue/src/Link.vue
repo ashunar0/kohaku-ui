@@ -18,18 +18,20 @@ export default defineComponent({
   // attrs は自分で渡す。自動のフォールスルーと重なると @click が 2 回走る
   inheritAttrs: false,
   props: {
-    /** slot の要素に data-kh を付けるだけにする。kohaku は <a> を出さない */
+    /** slot の要素に属性を渡すだけにする。kohaku は <a> を出さない */
     asChild: { type: Boolean, default: false },
   },
   setup(props, { slots, attrs }) {
     return () => {
       const nodes: VNode[] = slots.default?.() ?? []
+      // attrs より後ろに置いて残す（docs/contract.md の 1 章）
+      const own = { "data-scope": "link", "data-part": "root" }
       if (props.asChild) {
         const child = firstElement(nodes)
         if (!child) return null
-        return cloneVNode(child, { "data-kh": "link", ...attrs })
+        return cloneVNode(child, { ...attrs, ...own })
       }
-      return h("a", { "data-kh": "link", ...attrs }, nodes)
+      return h("a", { ...attrs, ...own }, nodes)
     }
   },
 })

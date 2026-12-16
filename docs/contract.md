@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -84,7 +84,8 @@ v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、
 ページの `body` の指定（reset や base）に頼らない。差し替えたときに、ページ側の CSS が
 片方のデザインシステムに合わせて書かれていても、部品の見た目が崩れないようにするため。
 
-- 文の中に置く部品（Icon、リンクなど）は、文字サイズを自分で持たない。周りの文字の大きさに合わせるため
+- 文の中に置く部品（Icon、Link など）は、文字サイズを自分で持たない。周りの文字の大きさに合わせるため。
+  Link は文字を持つので、書体と行間も持たない。持つと、文の途中で字が変わり、その行だけ高くなる
 - 並べるための箱（Stack、Actions）は、文字組みを持たない。自分では文字を持たず、中身の大きさは中身か周りが決めるため。
   たとえば 12px の補足の中に置いた Stack が、16px に変わらないようにする
 
@@ -285,8 +286,8 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 ```html
 <div data-scope="alert" data-part="description">
   <ul data-scope="alert" data-part="list">
-    <li><a href="#name">姓を入力してください</a></li>
-    <li><a href="#terms">利用規約への同意が必要です</a></li>
+    <li><a data-scope="link" data-part="root" href="#name">姓を入力してください</a></li>
+    <li><a data-scope="link" data-part="root" href="#terms">利用規約への同意が必要です</a></li>
   </ul>
 </div>
 ```
@@ -374,6 +375,35 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 </span>
 ```
 
+### Link
+
+文の中や表に置くリンク。
+
+```html
+<p>交通費は<a data-scope="link" data-part="root" href="/rules">経費精算の規程</a>に沿って申請してください。</p>
+<td><button type="button" data-scope="link" data-part="root">EX-1042</button></td>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `a`（画面を移らない操作なら `button` に替えてよい） |
+
+使う軸: なし
+
+- 文の中に置く部品なので、3 章の「書体・文字サイズ・行間を自分で持つ」は当てない。太さも含めて周りに合わせる
+- **色のほかにも、リンクだと分かる手がかりを付ける**（下線など）。文の中で色だけの違いにすると、色を見分けにくい人に伝わらないため。
+  下線をいつも引くかどうかなど、細かい見た目はデザインシステムが決める
+- `button` に替えても同じ見た目にする。ブラウザの既定の余白・枠・背景は CSS が消す
+- 置かれた部品が色を替えてよい（色の付いた地に置く Alert など）
+- ボタンの見た目にしたいときは、Link ではなく Button を `a` にする
+- パンくずの中のリンクは別の部品が持つ。Link は使わない
+
+**ルーターのリンクを使うとき**
+
+- マークアップ層は、`a` を自分で出す代わりに、渡された要素へ属性だけを付ける方法（`asChild`）を用意する
+- 渡された部品（Next.js や React Router の `Link` など）が、受け取った `data-*` を `a` にそのまま渡すことが前提。渡さない部品では見た目が当たらない
+- 同じ属性が両方にあるときは、渡された要素に書いてあるほうを使う。`data-scope` と `data-part` だけは、いつも Link のものにする（1 章）
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -434,6 +464,13 @@ v3 で足したもの:
 | Toaster が読み込み中の Toast に置いていた Spinner | 無くす（Toast の CSS が同じ絵を描く） |
 | Switch の Label に重ねた `data-kh="visually-hidden"` | VisuallyHidden で Label を包む |
 
+v4 で足した部品:
+
+| 今 | 契約 |
+|---|---|
+| `data-kh="link"` | `data-scope="link" data-part="root"` |
+| `asChild` | そのまま |
+
 ### hisui
 
 | 今 | 契約 |
@@ -478,6 +515,12 @@ v3 で足したもの（「今」は hisui の手元の main、f76fd4b の時点
 | Spinner の `role="status"` | そのまま |
 | Spinner の `aria-label="Loading"` | 中に VisuallyHidden で「読み込み中」を置く |
 | Spinner の大きさ（`className="size-6"` など） | `data-size` |
+
+v4 で足した部品（「今」は hisui の手元の main、f76fd4b の時点）:
+
+| 今 | 契約 |
+|---|---|
+| （Link は無い） | `data-scope="link" data-part="root"` を足す |
 
 ## 6. まだ決めていないこと
 

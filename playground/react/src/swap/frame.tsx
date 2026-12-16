@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Spinner, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Link, Spinner, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -427,6 +427,11 @@ function Page() {
             </Card.Footer>
           </Card.Root>
         </div>
+      </Section>
+
+      <Section title="Link — 文の中（大きさ・書体・太さは周りに合わせる）/ button に替える">
+        <p style={{ margin: 0, fontSize: 12, lineHeight: 1.4, fontFamily: "serif" }}>交通費は<Link href="#">経費精算の規程</Link>に沿って申請してください。</p>
+        <p style={{ margin: "8px 0 0", fontSize: 18, fontWeight: 700, fontFamily: "system-ui" }}>申請 <Link asChild><button type="button">EX-1042</button></Link> を承認しました。</p>
       </Section>
     </div>
   )

@@ -32,9 +32,10 @@
 
      並べるための箱（Stack・Actions）は文字組みを持たず、起点にも数えない（docs/contract.md の 3 章）。
      自分では文字を持たないため。12px の補足の中に置いた Stack が kohaku の行間に変わらないようにし、
-     Stack の中の Badge などは、Stack の外と同じく起点として文字組みを始める */
-  :where(:is([data-kh], [data-scope]):not([data-scope="stack"], [data-scope="actions"])):where(
-      :not(:is([data-kh], [data-scope]):not([data-scope="stack"], [data-scope="actions"]) *)
+     Stack の中の Badge などは、Stack の外と同じく起点として文字組みを始める。
+     Link も同じ扱い。文の中に置くので、書体と行間を変えると、そこだけ字が変わり行も広がる */
+  :where(:is([data-kh], [data-scope]):not([data-scope="stack"], [data-scope="actions"], [data-scope="link"])):where(
+      :not(:is([data-kh], [data-scope]):not([data-scope="stack"], [data-scope="actions"], [data-scope="link"]) *)
     ) {
     font-family: var(--kh-font-sans);
     font-feature-settings: var(--kh-font-feature);

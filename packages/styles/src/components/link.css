@@ -4,11 +4,18 @@
    リンクの青（P7）と本文（GY7）の差は 2.07:1 で、WCAG 1.4.1 の 3:1 に届かない。
    色だけでは文中のリンクを見分けられないので、下線は外さない。
    <a> にも <button> にも付けられる（表の行を開くボタンなど）。
+   文の中に置くので、文字の大きさは持たない（周りに合わせる。docs/contract.md）。
    パンくずのリンクは nav の中なので Breadcrumbs が別に持つ（下線は hover だけ）。
    ========================================================================== */
 
 @layer kohaku {
-  [data-kh="link"] {
+  [data-scope="link"][data-part="root"] {
+    /* <button> に付けたときに、既定の見た目を消して文字と同じに並ぶようにする。<a> では何も変わらない */
+    padding: 0;
+    background: none;
+    border: 0;
+    text-align: inherit;
+
     color: var(--kh-color-link);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -16,17 +23,10 @@
     border-radius: var(--kh-radius-sm);
     cursor: pointer;
   }
-  /* <button> の既定の見た目を消して、文字と同じに並ぶようにする */
-  button[data-kh="link"] {
-    padding: 0;
-    background: none;
-    border: 0;
-    text-align: inherit;
-  }
-  [data-kh="link"]:hover {
+  [data-scope="link"][data-part="root"]:hover {
     color: var(--kh-color-link-hover);
   }
-  [data-kh="link"]:focus-visible {
+  [data-scope="link"][data-part="root"]:focus-visible {
     outline: var(--kh-ring-width) solid var(--kh-color-ring);
     outline-offset: var(--kh-ring-offset);
   }
