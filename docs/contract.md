@@ -648,6 +648,148 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - 矢印は、CSS が `aria-sort` を見て描く。マークアップには置かない
 - `data-*` は用意していなくても表が読めるが、`sort-trigger` はブラウザの既定のボタンで表示される。差し替える画面で使うなら、両方に用意する
 
+### 入力欄まわり（案）
+
+> **この節は案。まだ決まっていない。** 対象は Input / Textarea / Field / Fieldset / Group / Affix。
+> 決まったら部品ごとの節に分け、「（案）」とこの注記を消して、5 章に読み替えを書く。
+
+**共通の決まり**
+
+- **Field の中の入力欄は `data-scope="field"`、単独の入力欄は `data-scope="input"` / `"textarea"`。** 名前は分けるが、見た目は同じにする。
+  CSS は両方を `:is()` で並べて、1 か所で当てる
+- **入力欄の状態は、標準の属性で見る。** Ark UI などが `data-invalid` や `data-disabled` を足してもよいが、CSS は頼らない。
+  付けないマークアップ層があるため
+
+| 状態 | 入力欄（`input` / `textarea` / `select`） | Field の `root` |
+|---|---|---|
+| エラー | `aria-invalid="true"` | `data-invalid` |
+| 無効 | `disabled` | `data-disabled` |
+| 読み取り専用 | `readonly` | `data-readonly` |
+| 必須 | `required` | なし |
+| フォーカス | `:focus-visible` など | なし |
+
+- ラベルや補足文の見た目を状態で変えるときは、`root` の属性を見る
+- 読み取り専用の見た目を変えるかどうかは、デザインシステムが決める
+
+#### Input / Textarea
+
+Field を使わず、単独で置く入力欄（検索など）。名前は `aria-label` などで付ける。
+
+```html
+<input data-scope="input" data-part="root" aria-label="金額" data-numeric inputmode="numeric">
+<textarea data-scope="textarea" data-part="root" aria-label="備考"></textarea>
+
+<span data-scope="input" data-part="control" data-size="sm">
+  <span data-scope="input" data-part="icon" aria-hidden="true"><svg>…</svg></span>
+  <input data-scope="input" data-part="root" data-size="sm" type="search" aria-label="検索">
+</span>
+```
+
+| `data-scope` | part | 要素 |
+|---|---|---|
+| `input` | `root` | `input` |
+| `input` | `control` | `span`（アイコンを入れるときだけ、`root` を囲む） |
+| `input` | `icon` | `span`（枠の内側の左に置く飾り） |
+| `textarea` | `root` | `textarea` |
+
+使う軸: `data-size`（`control` にも同じ値を付ける）
+
+- **`root` は、いつも入力欄そのもの。** アイコンがあるときは `root` が一番外側ではなくなるが、アイコンの有無で入力欄の part が変わらないほうを選ぶ
+- `data-numeric` は、金額や数量だけを入れる欄。右に寄せ、数字の幅をそろえる（Table と同じ名前）
+
+#### Field
+
+ラベル、入力欄、補足文、エラー文の組。入力欄 1 つにつき 1 つ置く。
+
+```html
+<div data-scope="field" data-part="root" data-invalid>
+  <label data-scope="field" data-part="label" for="amount">金額<span data-scope="field" data-part="required-indicator" aria-hidden="true">*</span></label>
+  <input data-scope="field" data-part="input" id="amount" required aria-invalid="true" aria-describedby="amount-error amount-help">
+  <span data-scope="field" data-part="helper-text" id="amount-help">税込みの金額</span>
+  <span data-scope="field" data-part="error-text" id="amount-error" aria-live="polite">金額を入力してください</span>
+</div>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `div` |
+| `label` | `label` |
+| `required-indicator` | `span`（`aria-hidden="true"`。必須のときだけ置く） |
+| `input` / `textarea` | `input` / `textarea` |
+| `select-control` | `div`（`select` を囲む。矢印は CSS がここに描く） |
+| `select` | `select` |
+| `helper-text` | `span` |
+| `error-text` | `span`（エラーのときだけ置く） |
+
+使う軸: `data-size`（`input` / `textarea` / `select` に付ける）。`data-numeric` は `input` に付ける
+
+- **part の名前は Ark UI の Field と同じ。** `select-control` だけは Ark に無いので、マークアップ層が足す
+- `label` の `for` と入力欄の `id` を結び付ける。id の形はマークアップ層が決める
+- 入力欄の `aria-describedby` は、補足文と、表示中のエラー文の両方を指す。`aria-errormessage` は対応していない読み上げソフトがあるので、それだけに頼らない
+- `required-indicator` の中身は `*`。見た目の文言はデザインシステムが替えてよい（kohaku は「必須」と描く）
+- `label` に `data-optional` を付けると「任意」の印を出す。必須の欄には付けない
+- PasswordInput など、ほかの入力の部品を Field の中に置くときも、`id`、状態、`aria-describedby` を同じように渡す
+
+#### Fieldset
+
+複数の Field を 1 つの問いとして束ねる（氏名の姓と名など）。
+
+| part | 要素 |
+|---|---|
+| `root` | `fieldset`（無効は `disabled`、エラーは `data-invalid`） |
+| `legend` | `legend`（束ねた問い全体が必須なら `data-required`、任意なら `data-optional`。印は CSS が描く） |
+| `helper-text` / `error-text` | `span`（`root` の `aria-describedby` で指す） |
+
+- CSS は、無効を `[disabled]` で見る（`:disabled` は、無効な Fieldset の中の Fieldset にも当たる）
+
+#### Group / Affix
+
+入力欄とボタン、入力欄と単位を、横に並べる箱。
+
+```html
+<div data-scope="group" data-part="root" data-attached>
+  <input data-scope="input" data-part="root" aria-label="申請を検索">
+  <button type="button" data-scope="button" data-part="root" data-emphasis="outline">検索</button>
+</div>
+
+<div data-scope="group" data-part="root">
+  <input data-scope="field" data-part="input" data-numeric>
+  <span data-scope="affix" data-part="root" aria-hidden="true">円</span>
+</div>
+```
+
+| `data-scope` | part | 要素 |
+|---|---|---|
+| `group` | `root` | `div` |
+| `affix` | `root` | `span`（`aria-hidden="true"`） |
+
+使う軸: `data-size`（`group` に付けると、中の入力欄とボタンの高さがそろう）
+
+| 属性 | 付ける part | 意味 |
+|---|---|---|
+| `data-attached` | `group` の `root` | 隙間なく連結し、内側の角丸を消す |
+
+- Group は並べるための箱なので、Stack と同じく文字組みを持たない（3 章）
+- Affix は入力欄の枠の外に置く。読み上げないので、単位の意味はラベルか `aria-label` に書く
+- Affix を Group の part にしないのは、Group の外でも使えるようにするため
+
+#### ほかの入力の部品
+
+Select / DatePicker / PasswordInput / FileUpload / Checkbox / RadioGroup / Switch の `data-scope` と `data-part` は、Ark UI の名前を使う。
+DatePicker の範囲指定で、2 つの入力欄の間に置く「〜」は Ark に無いので、次の part を足す。
+
+```html
+<span data-scope="date-picker" data-part="range-separator" aria-hidden="true">〜</span>
+```
+
+#### 用意しなくてよいもの
+
+| 属性 | 付ける場所 | 意味 |
+|---|---|---|
+| `data-emphasis`（`outline` / `subtle`） | 入力欄 | 塗り方 |
+| `data-flushed` | 入力欄 | 下線だけの形 |
+| `data-label-position="side"` | Field、Fieldset の `root` か、その祖先 | ラベルを入力欄の左に置く |
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -823,8 +965,10 @@ v6 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 - **Tailwind に流すトークンの名前。** 差し替えたあとも利用側の Tailwind の指定（`bg-surface` など）が
   そのまま使えるように、共通の名前をそろえたい。今は fg / surface / border あたりが両方にある
 - **Ark UI に被せる部品の扱い。** `data-scope` と `data-part` は Ark が出すので決まっているが、
-  `data-tone` などの軸を Ark の部品にどう渡すか
+  `data-tone` などの軸を Ark の部品にどう渡すか。
+  入力欄まわりの案は 4 章の「入力欄まわり（案）」に書いた（Ark の名前をそのまま使い、状態は標準の属性で見る）
   あわせて、`asChild` で契約の部品を渡したときに Ark の `data-scope` / `data-part` が消える件（1 章の暫定の決まり）。
   Ark が自分の部品を `data-part` で探す場面があると、動かなくなるおそれがある
 - **この文書の置き場所。** kohaku にも hisui にも属さないので、いずれ別の場所に移す
-- **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる
+- **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる。
+  4 章の「入力欄まわり（案）」に案を書いた
