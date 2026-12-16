@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Stack, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -320,6 +320,12 @@ function Page() {
             </Alert.Actions>
           </Alert.Root>
         </div>
+      </Section>
+
+      <Section title="VisuallyHidden — ［ ］の中に何も見えず、間も空かない">
+        <p style={{ margin: 0, fontSize: 14 }}>
+          ［<VisuallyHidden>読み上げにだけ出る文</VisuallyHidden>］
+        </p>
       </Section>
 
       <Section title="Card — emphasis × elevated / divided">

@@ -7,6 +7,7 @@
  */
 import { Switch } from "@ark-ui/vue"
 import { computed, useAttrs, useId, useSlots } from "vue"
+import VisuallyHidden from "./VisuallyHidden.vue"
 
 // aria-label をラベルの無いときだけ画面に出さないラベルにするので、attrs は自分で振り分ける
 defineOptions({ inheritAttrs: false })
@@ -36,7 +37,10 @@ const inputAttrs = computed(() => ({
   <Switch.Root v-bind="rootAttrs">
     <Switch.Control><Switch.Thumb /></Switch.Control>
     <Switch.Label v-if="$slots.default"><slot /></Switch.Label>
-    <Switch.Label v-else-if="named" data-kh="visually-hidden" aria-hidden="true">{{ attrs["aria-label"] }}</Switch.Label>
+    <!-- Ark の Label は自分の data-scope を持つので、属性を重ねずに外から包む（docs/contract.md の VisuallyHidden） -->
+    <VisuallyHidden v-else-if="named">
+      <Switch.Label aria-hidden="true">{{ attrs["aria-label"] }}</Switch.Label>
+    </VisuallyHidden>
     <span v-if="descId" :id="descId" data-scope="switch" data-part="description">
       <slot name="description">{{ description }}</slot>
     </span>

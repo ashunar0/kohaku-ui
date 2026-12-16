@@ -1,5 +1,6 @@
 import { Switch as Ark } from "@ark-ui/react"
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { VisuallyHidden } from "./visually-hidden"
 
 export type SwitchProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
   children?: ReactNode
@@ -30,7 +31,10 @@ export function Switch({ children, description, "aria-label": ariaLabel, ...prop
       {children != null ? (
         <Ark.Label>{children}</Ark.Label>
       ) : ariaLabel != null ? (
-        <Ark.Label data-kh="visually-hidden" aria-hidden="true">{ariaLabel}</Ark.Label>
+        // Ark の Label は自分の data-scope を持つので、属性を重ねずに外から包む（docs/contract.md の VisuallyHidden）
+        <VisuallyHidden>
+          <Ark.Label aria-hidden="true">{ariaLabel}</Ark.Label>
+        </VisuallyHidden>
       ) : null}
       {description != null ? (
         <span data-scope="switch" data-part="description" id={descId}>{description}</span>

@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -314,6 +314,32 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 
 - CSS は `role` を見ない
 
+### VisuallyHidden
+
+画面には出さず、読み上げにだけ出す文。
+
+```html
+<th><span data-scope="visually-hidden" data-part="root">操作</span></th>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `span` |
+
+使う軸: なし
+
+- **隠し方は契約が決める**（デザインシステムに任せない）。隠れなかったり、読み上げられなくなったりすると、画面の意味が変わるため。
+  読み上げに残すため、`display: none` と `visibility: hidden` は使わない。`position: absolute` にして、並びの幅や間隔に影響させない
+- フォーカスできるもの（リンクやボタン）は中に置かない。フォーカスの位置が見えなくなるため
+- **ほかの部品の part を隠すときは、その part に属性を重ねず、外から包む。** 1 つの要素に `data-scope` は 2 組乗らないため。
+  例: 文字を出さない Switch の、Ark の Label
+
+```html
+<span data-scope="visually-hidden" data-part="root">
+  <span data-scope="switch" data-part="label" aria-hidden="true">通知を受け取る</span>
+</span>
+```
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -368,6 +394,8 @@ v3 で足したもの:
 | 今 | 契約 |
 |---|---|
 | Alert の `description` の直下の `ul` | `data-scope="alert" data-part="list"` |
+| `data-kh="visually-hidden"` | `data-scope="visually-hidden" data-part="root"` |
+| Switch の Label に重ねた `data-kh="visually-hidden"` | VisuallyHidden で Label を包む |
 
 ### hisui
 
@@ -409,6 +437,7 @@ v3 で足したもの（「今」は hisui の手元の main、f76fd4b の時点
 | 今 | 契約 |
 |---|---|
 | （なし。`ul` を置くと、点・字下げ・上下の余白が出る） | `data-scope="alert" data-part="list"` |
+| （VisuallyHidden は無い） | `data-scope="visually-hidden" data-part="root"` を足す |
 
 ## 6. まだ決めていないこと
 

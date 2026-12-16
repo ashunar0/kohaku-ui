@@ -2548,3 +2548,11 @@ hisui は `@media (forced-colors: active)` で色を指定している。kohaku 
 - **間隔は li の margin でなく list の gap で作る。** li は使う側が書く中身なので、属性を付けさせない
 - 見た目は変えていない（Storybook と、examples の新規申請・会員登録のエラーの一覧で、矩形と色の差が 0）。
   `ul` を直接置いていた箇所は書き換えが要る。そのままだと項目の間隔が無くなり、reset を読まないページでは点と字下げも出る
+
+### VisuallyHidden を契約に入れた（2026-12-16、契約 v3）
+
+- **隠し方は契約が決める。** デザインシステムに任せると、差し替えたときに隠した文が画面に出る
+- **Switch の画面に出さない Label は、VisuallyHidden で外から包む。** Ark の Label は `data-scope="switch"` を持っていて、2 組目を重ねられない。
+  Label だけの属性（`data-hidden` など）を足す案は、隠す CSS が 2 か所に増えるのでやめた。
+  包むと Label が root の直下から外れるので、「ラベルを出さない Switch」を見分ける `:has()` の条件も短くなった。
+  入力の名前は Label の id で結ばれているので、包んでも変わらない
