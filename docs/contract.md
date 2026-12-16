@@ -11,6 +11,7 @@ CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
 v0 は Badge と Card。v1 で Button / Actions / Stack / Icon を足した。どれも振る舞いを持たない部品。
+v2 の案として Alert を書いた（まだ実装していない）。
 
 ## 1. 部品の見分け方
 
@@ -239,6 +240,65 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - 部品の中に置いたときの大きさは、置かれた部品の CSS が決める（Button の size に合わせる、など）
 - 文の中に置く部品なので、3 章の「文字サイズを自分で持つ」は当てない
 
+### Alert（v2 の案）
+
+画面の中に表示し続ける通知。
+
+```html
+<div data-scope="alert" data-part="root" data-tone="danger">
+  <span data-scope="alert" data-part="icon"></span>
+  <div data-scope="alert" data-part="title">支払いが確認できませんでした</div>
+  <div data-scope="alert" data-part="description">3 日以内に更新されない場合、サービスが停止します。</div>
+  <div data-scope="alert" data-part="actions">
+    <button type="button" data-scope="button" data-part="root" data-size="sm">支払い方法を変更</button>
+  </div>
+</div>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `div` |
+| `icon` | `span` |
+| `title` | `div`（見出しにするなら `h2` などに替えてよい） |
+| `description` | `div`（箇条書きも置けるように、`p` にしない） |
+| `actions` | `div` |
+
+使う軸: `data-tone` / `data-emphasis`
+
+- `root` 以外は省いてよい。置くときは上の順番で書く
+- 既定（`data-tone` なし）は `neutral` と同じ見た目にする
+- 既定の塗り方はデザインシステムが決める（kohaku は中立の地でアイコンだけに色を付け、hisui は地と枠線にも色を付ける）。
+  `surface` は、tone の色を薄く塗った地に、同じ色の枠線を付ける（hisui の Badge の `surface` と同じ意味）
+- `title` と `description` の余白は CSS が消す。`p` や `h2` に替えたときに、ブラウザの既定の余白が出ないようにするため
+
+**アイコン**
+
+- `icon` の中身を空にすると、CSS が tone に合った絵柄を描く。svg を入れると、それを表示する。
+  空とは、空白や改行も入れない状態のこと（`:empty` で見分けるため）
+- `neutral`（tone の指定なしを含む）には絵柄を用意しなくてよい。用意しないときは、空の `icon` を表示しない
+- `icon` を省いたとき、または表示しないときは、アイコンの幅を空けない
+- tone を付けるなら `icon` も置く。アイコンだけに色を付けるデザインシステムでは、`icon` が無いと tone を見分けられないため
+- 絵柄は飾りとして扱い、読み上げない。svg を入れるときは `aria-hidden="true"` を付ける。重要なことは文章に書く
+
+**actions**
+
+- `actions` を置く位置はデザインシステムが決める（kohaku は文の右、hisui は文の下）
+- 4 章の Actions とは別のもの。位置も揃え方も Alert の CSS が決めるので、中に Actions を重ねず、ボタンを直接置く
+
+**role**
+
+- マークアップ層は `role` を付けない。tone からも決めない。**使う側が、場面に合わせて付ける。**
+  読み上げが要るかどうかは、色の意味ではなく、あとから表示されるかどうかで決まるため
+
+| 場面 | 付けるもの |
+|---|---|
+| 最初から画面にある | なし |
+| 操作のあとに表示され、すぐに伝える必要がある | `role="alert"` |
+| 操作のあとに表示され、急がない | `role="status"`。読み上げられないことがあるので、`role` を付けた空の要素を先に置き、その中に Alert を表示する |
+| 表示と同時にフォーカスを移す（入力エラーの一覧など） | なし（フォーカスで読み上げられる。付けると二重に読まれることがある） |
+
+- CSS は `role` を見ない
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -275,6 +335,19 @@ v1 で足した部品:
 | VStack / HStack `gap={n}` | `data-gap` の名前。どの番号をどの名前にするかは kohaku が決める |
 | `data-kh="icon"` | `data-scope="icon" data-part="root"` |
 
+v2 の案（Alert）:
+
+| 今 | 契約 |
+|---|---|
+| `data-kh="alert"` / 子の `data-part` だけ | `data-scope="alert" data-part="root"` / すべての要素に `data-scope="alert"` |
+| Alert `variant="danger"` など（`data-variant`） | `tone="danger"`（`data-tone`） |
+| Alert `variant="neutral"` / 指定なし | 指定なし |
+| （なし） | `tone="accent"`。kohaku の CSS に色と絵柄を足す |
+| Alert `tone="soft"`（`data-tone="soft"`） | `emphasis="surface"`（`data-emphasis`） |
+| 空の `icon`（CSS が絵柄を描く） | そのまま。`neutral` のときは表示しない |
+| `title` の `p` | `div` |
+| `role` なし | そのまま |
+
 ### hisui
 
 | 今 | 契約 |
@@ -300,6 +373,16 @@ v1 で足した部品:
 | Stack `direction="row-reverse"` / `"column-reverse"` | 契約に無い（使っていなければ外す） |
 | Button の中の svg（`className="size-4"`） | `data-scope="icon" data-part="root"` |
 
+v2 の案（Alert。hisui の手元の main、ba1318e の時点）:
+
+| 今 | 契約 |
+|---|---|
+| `data-scope` / `data-part` / `tone` | そのまま |
+| （なし） | `emphasis` を受けて `data-emphasis` に出す |
+| `role`（`danger` と `warning` は `alert`、ほかは `status`） | 付けない。使う側が付ける |
+| 空の `icon`（何も描かれず、幅だけ空く） | tone に合った絵柄を CSS が描く |
+| `icon` を省く（幅が空いたまま） | 幅を空けない |
+
 ## 6. まだ決めていないこと
 
 - **Tailwind に流すトークンの名前。** 差し替えたあとも利用側の Tailwind の指定（`bg-surface` など）が
@@ -310,4 +393,6 @@ v1 で足した部品:
   Ark が自分の部品を `data-part` で探す場面があると、動かなくなるおそれがある
 - **この文書の置き場所。** kohaku にも hisui にも属さないので、いずれ別の場所に移す
 - **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる
-- **kohaku の Alert の `data-tone="soft"`。** 契約の `data-tone`（色の意味）とは別の意味で使っている。Alert を契約に入れるときに名前を替える
+- **Alert の `description` に置く箇条書き。** kohaku は `ul` と `li` をタグ名で指定して余白と並びを決めていて、1 章の
+  「CSS はタグ名で当てない」に合わない。hisui には指定が無い。箇条書きの部品（hisui の List）を契約に入れるときに決める。
+  それまで kohaku の指定は残す
