@@ -42,8 +42,13 @@ function AlertIcon(props: ComponentPropsWithoutRef<"span">) {
 }
 
 const Title = part("title")
-/** 中に箇条書き（ul）も置ける */
+/** 箇条書きは Alert.List を中に置く */
 const Description = part("description")
+
+/** Description の中に置く箇条書き。中は <li> をそのまま書く。点は付けない */
+function List(props: ComponentPropsWithoutRef<"ul">) {
+  return <ul {...props} data-scope="alert" data-part="list" />
+}
 
 /**
  * icon / title / children を渡す簡易形。
@@ -65,4 +70,5 @@ Alert.Root = Root
 Alert.Icon = AlertIcon
 Alert.Title = Title
 Alert.Description = Description
+Alert.List = List
 Alert.Actions = part("actions")

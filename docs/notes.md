@@ -2540,3 +2540,11 @@ v1 の部品と Alert は両側で当たり、契約の違反は下の箇条書�
 
 見送り: ハイコントラスト表示（`forced-colors`）で、kohaku が mask で描く絵柄（Alert のアイコンなど）は背景と同じ色になって見えない。
 hisui は `@media (forced-colors: active)` で色を指定している。kohaku は mask を使う部品すべてに関わるので、Alert だけでは直さなかった。
+
+### Alert に list を足した（2026-12-16、契約 v3）
+
+- **箇条書きを part にした。** `description > ul` とタグ名で当てていたのを `data-part="list"` に替えた。契約の 1 章（CSS はタグ名で当てない）に合い、
+  hisui でも同じ見た目にできる。React / Vue は `Alert.List`
+- **間隔は li の margin でなく list の gap で作る。** li は使う側が書く中身なので、属性を付けさせない
+- 見た目は変えていない（Storybook と、examples の新規申請・会員登録のエラーの一覧で、矩形と色の差が 0）。
+  `ul` を直接置いていた箇所は書き換えが要る。そのままだと項目の間隔が無くなり、reset を読まないページでは点と字下げも出る

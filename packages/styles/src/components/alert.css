@@ -129,17 +129,16 @@
     margin: 0;
     color: var(--kh-alert-description);
   }
-  /* 中に箇条書きを置ける（description は div）。エラーの一覧のように 1 件ずつがリンクになるので、
+  /* description の中に置く箇条書き。エラーの一覧のように 1 件ずつがリンクになるので、
      点は付けずに見出しと同じ左端へ並べる。区切りはリンクの青と行の間で足りる（GOV.UK と同じ）。
-     タグ名で当てるのは契約の 1 章に合わないが、箇条書きの部品を契約に入れるまで残す（契約の 6 章） */
-  [data-scope="alert"][data-part="description"] > ul {
+     間隔は gap で作る。li に属性を付けなくて済む */
+  [data-scope="alert"][data-part="list"] {
+    display: grid;
+    gap: var(--kh-space-1);
     margin: var(--kh-space-1) 0 0;
-    /* reset.css を読まないページでも、点と字下げが出ないようにする。none でなく "" にするのは reset.css と同じ理由 */
     padding: 0;
+    /* none だと Safari がリストとして読み上げなくなる。"" なら残る（reset.css と同じ） */
     list-style-type: "";
-  }
-  [data-scope="alert"][data-part="description"] > ul > li + li {
-    margin-top: var(--kh-space-1);
   }
 
   /* actions は文と同じ行の右端に置く。文の下に置くと、読み終えた視線が

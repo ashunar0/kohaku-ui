@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -259,7 +259,8 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 | `root` | `div` |
 | `icon` | `span` |
 | `title` | `div`（見出しにするなら `h2` などに替えてよい） |
-| `description` | `div`（箇条書きも置けるように、`p` にしない） |
+| `description` | `div`（`list` も置けるように、`p` にしない） |
+| `list` | `ul`（順番に意味があるなら `ol` に替えてよい） |
 | `actions` | `div` |
 
 使う軸: `data-tone` / `data-emphasis`
@@ -278,6 +279,21 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `icon` を省いたとき、または表示しないときは、アイコンの幅を空けない
 - tone を付けるなら `icon` も置く。アイコンだけに色を付けるデザインシステムでは、`icon` が無いと tone を見分けられないため
 - 絵柄は飾りとして扱い、読み上げない。svg を入れるときは `aria-hidden="true"` を付ける。重要なことは文章に書く
+
+**list**
+
+```html
+<div data-scope="alert" data-part="description">
+  <ul data-scope="alert" data-part="list">
+    <li><a href="#name">姓を入力してください</a></li>
+    <li><a href="#terms">利用規約への同意が必要です</a></li>
+  </ul>
+</div>
+```
+
+- `description` の中に置く箇条書き。入力エラーの一覧などに使う
+- 点（番号）と字下げ、ブラウザの既定の余白は CSS が消す。項目の間隔は `list` の `gap` で作る。
+  中の `li` は使う側が書く中身なので、属性を付けない
 
 **actions**
 
@@ -347,6 +363,12 @@ v2 で足した部品:
 | `title` の `p` | `div` |
 | `role` なし | そのまま |
 
+v3 で足したもの:
+
+| 今 | 契約 |
+|---|---|
+| Alert の `description` の直下の `ul` | `data-scope="alert" data-part="list"` |
+
 ### hisui
 
 | 今 | 契約 |
@@ -382,6 +404,12 @@ v2 で足した部品（「今」は hisui の手元の main、ba1318e の時点
 | 空の `icon`（何も描かれず、幅だけ空く） | tone に合った絵柄を CSS が描く |
 | `icon` を省く（幅が空いたまま） | 幅を空けない |
 
+v3 で足したもの（「今」は hisui の手元の main、f76fd4b の時点）:
+
+| 今 | 契約 |
+|---|---|
+| （なし。`ul` を置くと、点・字下げ・上下の余白が出る） | `data-scope="alert" data-part="list"` |
+
 ## 6. まだ決めていないこと
 
 - **Tailwind に流すトークンの名前。** 差し替えたあとも利用側の Tailwind の指定（`bg-surface` など）が
@@ -392,6 +420,3 @@ v2 で足した部品（「今」は hisui の手元の main、ba1318e の時点
   Ark が自分の部品を `data-part` で探す場面があると、動かなくなるおそれがある
 - **この文書の置き場所。** kohaku にも hisui にも属さないので、いずれ別の場所に移す
 - **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる
-- **Alert の `description` に置く箇条書き。** kohaku は `ul` と `li` をタグ名で指定して余白と並びを決めていて、1 章の
-  「CSS はタグ名で当てない」に合わない。hisui には指定が無い。箇条書きの部品（hisui の List）を契約に入れるときに決める。
-  それまで kohaku の指定は残す

@@ -121,7 +121,7 @@ export function SignupPage() {
                 <Alert.Icon />
                 <Alert.Title>{listed.length} 件の入力に問題があります</Alert.Title>
                 <Alert.Description>
-                  <ul>
+                  <Alert.List>
                     {listed.map(([id]) => (
                       <li key={id}>
                         <Link href={`#${id}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(id)?.focus() }}>
@@ -129,7 +129,7 @@ export function SignupPage() {
                         </Link>
                       </li>
                     ))}
-                  </ul>
+                  </Alert.List>
                 </Alert.Description>
               </Alert.Root>
             ) : null}

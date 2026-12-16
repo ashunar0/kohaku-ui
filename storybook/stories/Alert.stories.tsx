@@ -81,7 +81,7 @@ export const WithActions: Story = {
 }
 
 /**
- * Description の中に箇条書きを置ける。フォームのエラーの一覧はこの形で、1 件ずつ入力欄へのリンクにする。
+ * Description の中に Alert.List で箇条書きを置ける。フォームのエラーの一覧はこの形で、1 件ずつ入力欄へのリンクにする。
  * 点は付けない（区切りはリンクの青と行の間で足りる）
  *
  * 送ったときにこの一覧へフォーカスを移すなら tabIndex={-1} を付ける。キーボードで来たときだけ、
@@ -94,22 +94,22 @@ export const List: Story = {
         <Alert.Icon />
         <Alert.Title>3 件の入力に問題があります</Alert.Title>
         <Alert.Description>
-          <ul>
+          <Alert.List>
             <li><Link href="#">姓を入力してください</Link></li>
             <li><Link href="#">メールアドレスの形式が正しくありません</Link></li>
             <li><Link href="#">利用規約への同意が必要です</Link></li>
-          </ul>
+          </Alert.List>
         </Alert.Description>
       </Alert.Root>
       <Alert.Root tone="danger" emphasis="surface">
         <Alert.Icon />
         <Alert.Title>3 件の入力に問題があります</Alert.Title>
         <Alert.Description>
-          <ul>
+          <Alert.List>
             <li><Link href="#">姓を入力してください</Link></li>
             <li><Link href="#">メールアドレスの形式が正しくありません</Link></li>
             <li><Link href="#">利用規約への同意が必要です</Link></li>
-          </ul>
+          </Alert.List>
         </Alert.Description>
       </Alert.Root>
     </div>

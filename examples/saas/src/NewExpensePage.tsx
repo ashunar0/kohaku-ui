@@ -85,7 +85,7 @@ export function NewExpensePage() {
               <Alert.Icon />
               <Alert.Title>{listed.length} 件の入力に問題があります</Alert.Title>
               <Alert.Description>
-                <ul>
+                <Alert.List>
                   {listed.map((id) => (
                     <li key={id}>
                       <Link href={`#${id}`} onClick={(ev) => { ev.preventDefault(); focusField(id) }}>
@@ -93,7 +93,7 @@ export function NewExpensePage() {
                       </Link>
                     </li>
                   ))}
-                </ul>
+                </Alert.List>
               </Alert.Description>
             </Alert.Root>
           )}

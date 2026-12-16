@@ -295,7 +295,7 @@ function Page() {
             <Alert.Icon />
             <Alert.Title>2 件の入力に問題があります</Alert.Title>
             <Alert.Description>
-              <ul><li>姓を入力してください</li><li>利用規約への同意が必要です</li></ul>
+              <Alert.List><li>姓を入力してください</li><li>利用規約への同意が必要です</li></Alert.List>
             </Alert.Description>
           </Alert.Root>
           {(["p", "h2"] as const).map((Tag) => (
