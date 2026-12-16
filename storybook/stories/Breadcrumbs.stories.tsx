@@ -41,11 +41,13 @@ export const Wrap: Story = {
   ),
 }
 
-/** ルーターの Link を使うときは href を渡さず中に書く。出てくる <a> に同じ見た目が当たる */
+/** ルーターの Link を使うときは、href を渡さず、Breadcrumbs.Link の asChild に渡す */
 export const WithRouterLink: Story = {
   render: () => (
     <Breadcrumbs>
-      <Breadcrumbs.Item><a href="#" onClick={(e) => e.preventDefault()}>ホーム</a></Breadcrumbs.Item>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link asChild><a href="#" onClick={(e) => e.preventDefault()}>ホーム</a></Breadcrumbs.Link>
+      </Breadcrumbs.Item>
       <Breadcrumbs.Item current>経費申請</Breadcrumbs.Item>
     </Breadcrumbs>
   ),

@@ -2608,3 +2608,17 @@ Windows のコントラスト テーマなど（`forced-colors: active`）。対
 - **asChild では、`data-scope` / `data-part` だけを最後に書く。** ほかの属性は今までどおり、渡された要素に書いてあるほうが勝つ
 - **「色のほかにも手がかりを付ける」を契約に書いた。** hisui が Link を作るときに、色だけの違いにしないため
 - 見た目は変えていない（kohaku の部品の中と、base.css を読むページ）
+
+### Breadcrumbs を契約に入れた（2026-12-16、契約 v4）
+
+- **data-scope は単数形の `breadcrumb`、公開する名前は `Breadcrumbs` のまま。** hisui が単数形で公開する直前で、あとから変えると使う側に響く。
+  kohaku の data-scope は部品の中にしか出てこない。使う側が書く名前は変えなくても差し替えに影響しない
+- **区切りは今までどおり CSS が描き、`separator` を置いたときだけそれを使う。** 必ず要素で置く形にすると、`Breadcrumbs.Item` を並べるだけの書き方では
+  部品が間に差し込むことになり、Fragment や条件で出し分けた項目を数え間違える。CSS だけにすると、hisui は公開した `Breadcrumb.Separator` を捨てることになる。
+  `item + item` で描けば両方が成り立ち、hisui は CSS を足すだけで済む
+- kohaku の React / Vue に Separator は足していない（使う場面が無い）。CSS は当たる
+- **現在のページの `aria-current` を、`li` から中の `span` に移した。** hisui と同じ形。項目の枠ではなく、文字そのものに付く
+- **`Breadcrumbs.Link` を足した。** 中の `<a>` をタグ名で当てるのをやめたので、ルーターの Link に属性を渡す入口が要る。
+  `Breadcrumbs.Item` に `<a>` を直接書いていた箇所は包み直す（Storybook の 1 か所だけだった）
+- 「…」の part（hisui の Ellipsis）は入れない。kohaku は省略せずに改行する。省略が要る画面では Button（アイコンだけ）を置けば足りる
+- 見た目は変えていない

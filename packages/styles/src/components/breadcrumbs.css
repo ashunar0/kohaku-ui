@@ -5,11 +5,12 @@
    しない）。デジタル庁も同じ形。下線は hover のときだけ（Vibes は常に引く）。
    長くなったら改行する（デジタル庁の方針）。
 
-   中の <a> は何でもよい（ルーターの Link が出す <a> にも同じ見た目が当たる）。
+   区切りは、隣り合う item の間に CSS が描く。separator を置いたときは、それが区切りになる
+   （item どうしが隣り合わなくなるので、二重には出ない）。data-scope は単数形（docs/contract.md）。
    ========================================================================== */
 
 @layer kohaku {
-  [data-kh="breadcrumbs"] > ol {
+  [data-scope="breadcrumb"][data-part="list"] {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -21,14 +22,15 @@
     color: var(--kh-color-fg-muted);
   }
 
-  [data-kh="breadcrumbs"] li {
+  [data-scope="breadcrumb"]:is([data-part="item"], [data-part="separator"]) {
     display: inline-flex;
     align-items: center;
     min-width: 0;
   }
 
   /* 区切りは CSS が描く。読み上げに「>」が混ざらない */
-  [data-kh="breadcrumbs"] li + li::before {
+  [data-scope="breadcrumb"][data-part="item"] + [data-scope="breadcrumb"][data-part="item"]::before,
+  [data-scope="breadcrumb"][data-part="separator"]:empty::before {
     content: "";
     flex: none;
     width: 1em;
@@ -42,22 +44,27 @@
     mask: var(--kh-glyph-chevron-right) center / contain no-repeat;
   }
 
-  [data-kh="breadcrumbs"] a {
+  /* 区切りを「/」などの文字にしたとき。余白は CSS が描く区切りとそろえる */
+  [data-scope="breadcrumb"][data-part="separator"]:not(:empty) {
+    margin-inline: var(--kh-space-1);
+  }
+
+  [data-scope="breadcrumb"][data-part="link"] {
     color: var(--kh-color-link);
     text-decoration: none;
     text-underline-offset: 0.2em;
     border-radius: var(--kh-radius-sm);
   }
-  [data-kh="breadcrumbs"] a:hover {
+  [data-scope="breadcrumb"][data-part="link"]:hover {
     color: var(--kh-color-link-hover);
     text-decoration: underline;
   }
-  [data-kh="breadcrumbs"] a:focus-visible {
+  [data-scope="breadcrumb"][data-part="link"]:focus-visible {
     outline: var(--kh-ring-width) solid var(--kh-color-ring);
     outline-offset: var(--kh-ring-offset);
   }
 
-  [data-kh="breadcrumbs"] [aria-current="page"] {
+  [data-scope="breadcrumb"][data-part="current-link"] {
     color: var(--kh-color-fg);
   }
 }

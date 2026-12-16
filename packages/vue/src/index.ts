@@ -19,6 +19,7 @@ import {
 
 import BreadcrumbsVue from "./Breadcrumbs.vue"
 import BreadcrumbsItem from "./BreadcrumbsItem.vue"
+import BreadcrumbsLink from "./BreadcrumbsLink.vue"
 import CheckboxVue from "./Checkbox.vue"
 import DatePickerVue from "./DatePicker.vue"
 import DatePickerCalendar from "./DatePickerCalendar.vue"
@@ -65,7 +66,7 @@ export { Card } from "./card"
 export { default as Table } from "./Table.vue"
 export { default as Link } from "./Link.vue"
 export { default as Spinner } from "./Spinner.vue"
-export const Breadcrumbs = Object.assign(BreadcrumbsVue, { Item: BreadcrumbsItem })
+export const Breadcrumbs = Object.assign(BreadcrumbsVue, { Item: BreadcrumbsItem, Link: BreadcrumbsLink })
 export { Alert } from "./alert"
 
 // Ark に組み立て規約を被せたもの。隠した部品は同じ名前空間から素のまま出す（選択肢を奪わない）

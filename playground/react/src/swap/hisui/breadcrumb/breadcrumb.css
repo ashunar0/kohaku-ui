@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Breadcrumb — root（<nav>） / list / item / link / current-link / separator / ellipsis
+
+   separator と ellipsis は、中身が無いとき（:empty）だけ ::before に mask で印を描く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="breadcrumb"][data-part="root"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+  }
+
+  [data-scope="breadcrumb"][data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-scope="breadcrumb"][data-part="item"] {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+
+  [data-scope="breadcrumb"][data-part="link"] {
+    border-radius: var(--hs-radius-sm);
+    color: var(--hs-color-fg-muted);
+    text-decoration: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="breadcrumb"][data-part="link"]:hover {
+    color: var(--hs-color-fg);
+  }
+  [data-scope="breadcrumb"][data-part="current-link"] {
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="breadcrumb"][data-part="separator"] {
+    color: var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="breadcrumb"][data-part="ellipsis"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hs-radius-sm);
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="breadcrumb"][data-part="ellipsis"]:hover {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="breadcrumb"]:is([data-part="link"], [data-part="ellipsis"]):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  /* ---- 印（Lucide の ChevronRight / Ellipsis と同じ形） --------------------- */
+  [data-scope="breadcrumb"]:is([data-part="separator"], [data-part="ellipsis"]):empty::before {
+    content: "";
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="breadcrumb"][data-part="ellipsis"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Ccircle cx='19' cy='12' r='1'/%3E%3Ccircle cx='5' cy='12' r='1'/%3E%3C/svg%3E");
+  }
+  /* ハイコントラスト表示では背景色が置き換わって印が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="breadcrumb"]:is([data-part="separator"], [data-part="ellipsis"]):empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

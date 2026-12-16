@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Link, Spinner, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Breadcrumbs, Button, Card, HStack, Icon, IconButton, Link, Spinner, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -22,6 +22,7 @@ const themes = {
       await import("./hisui/styles/index.css")
       await import("./hisui/alert/alert.css")
       await import("./hisui/badge/badge.css")
+      await import("./hisui/breadcrumb/breadcrumb.css")
       await import("./hisui/card/card.css")
       await import("./hisui/spinner/spinner.css")
       await import("./hisui/button/button.css")
@@ -432,6 +433,31 @@ function Page() {
       <Section title="Link — 文の中（大きさ・書体・太さは周りに合わせる）/ button に替える">
         <p style={{ margin: 0, fontSize: 12, lineHeight: 1.4, fontFamily: "serif" }}>交通費は<Link href="#">経費精算の規程</Link>に沿って申請してください。</p>
         <p style={{ margin: "8px 0 0", fontSize: 18, fontWeight: 700, fontFamily: "system-ui" }}>申請 <Link asChild><button type="button">EX-1042</button></Link> を承認しました。</p>
+      </Section>
+
+      <Section title="Breadcrumbs — 区切りは CSS / separator を置く（空・文字）/ 折り返し">
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Breadcrumbs>
+            <Breadcrumbs.Item href="#">ホーム</Breadcrumbs.Item>
+            <Breadcrumbs.Item><Breadcrumbs.Link asChild><a href="#">経費申請</a></Breadcrumbs.Link></Breadcrumbs.Item>
+            <Breadcrumbs.Item current>EX-1042</Breadcrumbs.Item>
+          </Breadcrumbs>
+          {[undefined, "/"].map((mark) => (
+            <Breadcrumbs key={mark ?? "none"}>
+              <Breadcrumbs.Item href="#">ホーム</Breadcrumbs.Item>
+              <li data-scope="breadcrumb" data-part="separator" role="presentation" aria-hidden="true">{mark}</li>
+              <Breadcrumbs.Item href="#">経費申請</Breadcrumbs.Item>
+              <li data-scope="breadcrumb" data-part="separator" role="presentation" aria-hidden="true">{mark}</li>
+              <Breadcrumbs.Item current>EX-1042</Breadcrumbs.Item>
+            </Breadcrumbs>
+          ))}
+          <Breadcrumbs style={{ maxWidth: "20rem" }}>
+            <Breadcrumbs.Item href="#">ホーム</Breadcrumbs.Item>
+            <Breadcrumbs.Item href="#">組織の設定</Breadcrumbs.Item>
+            <Breadcrumbs.Item href="#">部署とメンバー</Breadcrumbs.Item>
+            <Breadcrumbs.Item current>マーケティング部の承認ルート</Breadcrumbs.Item>
+          </Breadcrumbs>
+        </div>
       </Section>
     </div>
   )

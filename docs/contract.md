@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -396,13 +396,56 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `button` に替えても同じ見た目にする。ブラウザの既定の余白・枠・背景は CSS が消す
 - 置かれた部品が色を替えてよい（色の付いた地に置く Alert など）
 - ボタンの見た目にしたいときは、Link ではなく Button を `a` にする
-- パンくずの中のリンクは別の部品が持つ。Link は使わない
+- パンくずの中では使わない。Breadcrumb の `link` を使う
 
 **ルーターのリンクを使うとき**
 
 - マークアップ層は、`a` を自分で出す代わりに、渡された要素へ属性だけを付ける方法（`asChild`）を用意する
 - 渡された部品（Next.js や React Router の `Link` など）が、受け取った `data-*` を `a` にそのまま渡すことが前提。渡さない部品では見た目が当たらない
 - 同じ属性が両方にあるときは、渡された要素に書いてあるほうを使う。`data-scope` と `data-part` だけは、いつも Link のものにする（1 章）
+
+### Breadcrumb
+
+パンくず。
+
+```html
+<nav data-scope="breadcrumb" data-part="root" aria-label="現在の位置">
+  <ol data-scope="breadcrumb" data-part="list">
+    <li data-scope="breadcrumb" data-part="item"><a data-scope="breadcrumb" data-part="link" href="/">ホーム</a></li>
+    <li data-scope="breadcrumb" data-part="item"><a data-scope="breadcrumb" data-part="link" href="/expenses">経費申請</a></li>
+    <li data-scope="breadcrumb" data-part="item"><span data-scope="breadcrumb" data-part="current-link" aria-current="page">EX-1042</span></li>
+  </ol>
+</nav>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `nav`（名前を `aria-label` で付ける。文言はマークアップ層が決める） |
+| `list` | `ol` |
+| `item` | `li` |
+| `link` | `a` |
+| `current-link` | `span`（現在のページ。`aria-current="page"` を付け、リンクにしない） |
+| `separator` | `li`（省いてよい） |
+
+使う軸: なし
+
+- `data-scope` は単数形の `breadcrumb`。React などで公開する部品の名前は、マークアップ層が決めてよい（kohaku は `Breadcrumbs`）
+- ルーターのリンクを使うときは、Link と同じく `link` の属性だけを渡す
+
+**区切り**
+
+- **隣り合う `item` の間に、CSS が区切りを描く**（`item + item::before`）。マークアップには置かない。読み上げには出ず、最後の項目の後ろに付くこともない
+- 区切りの絵柄を替えたいときだけ、`item` の間に `separator` を置く。中身が空なら CSS の絵柄、文字や svg を入れるとそれを表示する。
+  `item` が隣り合わなくなるので、二重には出ない
+- `separator` には `role="presentation"` と `aria-hidden="true"` を付ける（`ol` の直下に置けるのは `li` だけで、項目として数えさせないため）
+
+```html
+<li data-scope="breadcrumb" data-part="separator" role="presentation" aria-hidden="true">/</li>
+```
+
+**途中を省略するとき**
+
+- 「…」の専用の part は契約に入れない。`item` の中に Button（`data-icon`）を置く
 
 ## 5. 今の API からの読み替え
 
@@ -469,7 +512,11 @@ v4 で足した部品:
 | 今 | 契約 |
 |---|---|
 | `data-kh="link"` | `data-scope="link" data-part="root"` |
-| `asChild` | そのまま |
+| Link `asChild` | そのまま |
+| `data-kh="breadcrumbs"` / 中の `ol`・`li`・`a` | `data-scope="breadcrumb"` の `root` / `list`・`item`・`link` |
+| 現在のページの `li` に付けた `aria-current` | `li` の中の `current-link` に付ける |
+| `Breadcrumbs.Item` に直接書いたルーターの Link | `Breadcrumbs.Link asChild` で包む |
+| 区切り（CSS が描く） | そのまま |
 
 ### hisui
 
@@ -521,6 +568,9 @@ v4 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 | 今 | 契約 |
 |---|---|
 | （Link は無い） | `data-scope="link" data-part="root"` を足す |
+| Breadcrumb の `root` / `list` / `item` / `link` / `current-link` | そのまま |
+| 区切りは `separator` を置いたときだけ出る | 隣り合う `item` の間にも CSS が描く。`separator` はそのまま使える |
+| Breadcrumb の `ellipsis` | 契約に無い。hisui だけの part として残してよい |
 
 ## 6. まだ決めていないこと
 
