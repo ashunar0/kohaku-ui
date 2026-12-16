@@ -139,7 +139,7 @@ export function ImportPage() {
           ) : (
             <VStack gap="sm">
               {errorCount > 0 ? (
-                <Alert.Root variant="danger">
+                <Alert.Root tone="danger" role="alert">
                   <Alert.Icon />
                   <Alert.Title>{errorCount} 件は取り込めません</Alert.Title>
                   <Alert.Description>CSV ファイルを修正して、再度取り込んでください。</Alert.Description>

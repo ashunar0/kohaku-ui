@@ -1,14 +1,26 @@
 @layer kohaku {
-  /* 既定は中立な面。色を持つのはアイコンだけ。
-     地を塗るのは本当に止めたいときだけ（data-tone="soft"）。 */
-  [data-kh="alert"] {
+  /* マークアップは docs/contract.md の Alert。すべての要素に data-scope="alert" が付く。
+     tone: neutral（既定）/ accent / success / danger / warning / info
+     emphasis: 指定なし（中立の面。色を持つのはアイコンだけ）/ surface（地を塗る。本当に止めたいときだけ）
+
+     tone が色と絵柄を root の変数に入れ、子がそれを読む。tone × emphasis の組み合わせは書き並べない。
+     role は CSS も書き味レイヤーも決めない。使う側が場面に合わせて付ける（契約の表） */
+  [data-scope="alert"][data-part="root"] {
     --kh-alert-bg: var(--kh-color-surface);
     --kh-alert-border: var(--kh-color-border);
     --kh-alert-icon: var(--kh-color-fg-muted);
+    --kh-alert-title: var(--kh-color-fg);
+    --kh-alert-description: var(--kh-color-fg-muted);
 
+    /* surface のときに使う色。neutral が既定 */
+    --kh-alert-surface-bg: var(--kh-color-neutral-soft);
+    --kh-alert-surface-border: var(--kh-color-border-strong);
+    --kh-alert-surface-fg: var(--kh-color-fg-body);
+
+    /* 列は icon / 文 / actions。列の間隔は gap でなく icon と actions の margin で作る。
+       どちらかを省いたときに、幅も間隔も残らないようにするため */
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: var(--kh-space-3);
+    grid-template-columns: auto 1fr auto;
     row-gap: var(--kh-space-1);
     padding: var(--kh-space-4);
     background: var(--kh-alert-bg);
@@ -20,109 +32,121 @@
 
   /* フォームのエラーの一覧のように、スクリプトでフォーカスを移す先（tabIndex=-1）になる。
      自分の枠があるので、離して描くと線が二重になる。入力欄と同じく枠の位置に重ねて青にする */
-  [data-kh="alert"]:focus-visible {
+  [data-scope="alert"][data-part="root"]:focus-visible {
     outline: var(--kh-ring-width) solid var(--kh-color-ring);
     outline-offset: calc(var(--kh-ring-width) * -1);
   }
 
-  [data-kh="alert"] [data-part="icon"] {
+  /* ---- tone: アイコンの色と絵柄、surface の色 ---------------------------- */
+  /* accent は絵柄も色も仮（docs/notes.md） */
+  [data-scope="alert"][data-part="root"][data-tone="accent"] {
+    --kh-alert-icon:  var(--kh-color-accent);
+    --kh-alert-glyph: var(--kh-glyph-sparkles);
+    --kh-alert-surface-bg:     var(--kh-color-accent-soft);
+    --kh-alert-surface-border: var(--kh-color-accent-line);
+    --kh-alert-surface-fg:     var(--kh-color-accent-deep);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="success"] {
+    --kh-alert-icon:  var(--kh-color-success);
+    --kh-alert-glyph: var(--kh-glyph-circle-check);
+    --kh-alert-surface-bg:     var(--kh-color-success-soft);
+    --kh-alert-surface-border: var(--kh-color-success-line);
+    --kh-alert-surface-fg:     var(--kh-color-success-deep);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="danger"] {
+    --kh-alert-icon:  var(--kh-color-danger);
+    --kh-alert-glyph: var(--kh-glyph-circle-x);
+    --kh-alert-surface-bg:     var(--kh-color-danger-soft);
+    --kh-alert-surface-border: var(--kh-color-danger-line);
+    --kh-alert-surface-fg:     var(--kh-color-danger-deep);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="warning"] {
+    --kh-alert-icon:  var(--kh-color-warning);
+    --kh-alert-glyph: var(--kh-glyph-triangle-alert);
+    --kh-alert-surface-bg:     var(--kh-color-warning-soft);
+    --kh-alert-surface-border: var(--kh-color-warning-line);
+    --kh-alert-surface-fg:     var(--kh-color-warning-deep);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="info"] {
+    --kh-alert-icon:  var(--kh-color-info);
+    --kh-alert-glyph: var(--kh-glyph-info);
+    --kh-alert-surface-bg:     var(--kh-color-info-soft);
+    --kh-alert-surface-border: var(--kh-color-info-line);
+    --kh-alert-surface-fg:     var(--kh-color-info-deep);
+  }
+
+  /* ---- emphasis: 地を塗る版。情報量は同じで、主張だけ強い。多用しない ------ */
+  [data-scope="alert"][data-part="root"][data-emphasis="surface"] {
+    --kh-alert-bg: var(--kh-alert-surface-bg);
+    --kh-alert-border: var(--kh-alert-surface-border);
+    --kh-alert-icon: currentColor;
+    --kh-alert-title: currentColor;
+    /* 薄めない。deep は soft の地の上で 4.5:1 を超えるように選んであり、opacity 0.75 を掛けると
+       warning / success で 3.3:1 まで落ちていた。見出しとは太さで分ける */
+    --kh-alert-description: currentColor;
+    /* 塗った地の上ではリンクの青が沈む（danger の地で 3.8:1）。Link は常に下線があるので、
+       色は Alert の文字に合わせても見分けられる */
+    --kh-color-link: currentColor;
+    --kh-color-link-hover: currentColor;
+    color: var(--kh-alert-surface-fg);
+  }
+
+  /* ---- part ------------------------------------------------------------- */
+  [data-scope="alert"][data-part="icon"] {
     --kh-icon-size: 1rem;
 
+    grid-column: 1;
     grid-row: 1 / span 2;
     display: flex;
     align-self: start;
     color: var(--kh-alert-icon);
     /* 1 行目の行ボックス中央に載せる: (行の高さ - アイコン) / 2 */
     margin-top: calc((var(--kh-leading-ui) * 1em - var(--kh-icon-size)) / 2);
+    margin-inline-end: var(--kh-space-3);
   }
 
-  /* 空なら variant ごとの既定グリフを描く。neutral は絵柄を持たない */
-  [data-kh="alert"] [data-part="icon"]:empty {
+  /* 空なら tone ごとの既定グリフを描く */
+  [data-scope="alert"][data-part="icon"]:empty {
     width:  var(--kh-icon-size);
     height: var(--kh-icon-size);
     background: currentColor;
     -webkit-mask: var(--kh-alert-glyph) center / contain no-repeat;
             mask: var(--kh-alert-glyph) center / contain no-repeat;
   }
+  /* neutral は絵柄を持たない。隠さないと mask が無いまま四角く塗られる */
+  [data-scope="alert"][data-part="root"]:is(:not([data-tone]), [data-tone="neutral"]) > [data-scope="alert"][data-part="icon"]:empty {
+    display: none;
+  }
 
-  [data-kh="alert"] [data-part="title"] {
+  [data-scope="alert"][data-part="title"] {
+    grid-column: 2;
     margin: 0;
     font-weight: 600;
-    color: var(--kh-color-fg);
+    color: var(--kh-alert-title);
   }
-  [data-kh="alert"] [data-part="description"] {
+  [data-scope="alert"][data-part="description"] {
+    grid-column: 2;
     margin: 0;
-    color: var(--kh-color-fg-muted);
+    color: var(--kh-alert-description);
   }
   /* 中に箇条書きを置ける（description は div）。エラーの一覧のように 1 件ずつがリンクになるので、
-     点は付けずに見出しと同じ左端へ並べる。区切りはリンクの青と行の間で足りる（GOV.UK と同じ） */
-  [data-kh="alert"] [data-part="description"] > ul {
+     点は付けずに見出しと同じ左端へ並べる。区切りはリンクの青と行の間で足りる（GOV.UK と同じ）。
+     タグ名で当てるのは契約の 1 章に合わないが、箇条書きの部品を契約に入れるまで残す（契約の 6 章） */
+  [data-scope="alert"][data-part="description"] > ul {
     margin: var(--kh-space-1) 0 0;
   }
-  [data-kh="alert"] [data-part="description"] > ul > li + li {
+  [data-scope="alert"][data-part="description"] > ul > li + li {
     margin-top: var(--kh-space-1);
   }
-  [data-kh="alert"]:not(:has([data-part="icon"])) { grid-template-columns: 1fr; }
+
   /* actions は文と同じ行の右端に置く。文の下に置くと、読み終えた視線が
      左に戻ってからボタンを探すことになる */
-  [data-kh="alert"]:has([data-part="actions"]) { grid-template-columns: auto 1fr auto; }
-  [data-kh="alert"]:not(:has([data-part="icon"])):has([data-part="actions"]) { grid-template-columns: 1fr auto; }
-  [data-kh="alert"] [data-part="actions"] {
-    /* 最後の列。数字で決め打ちすると icon の有無で暗黙の列ができ、
-       description がそこへ流れる */
-    grid-column: -2;
+  [data-scope="alert"][data-part="actions"] {
+    grid-column: 3;
     grid-row: 1 / span 2;
     align-self: center;
     display: flex;
     gap: var(--kh-space-2);
-  }
-
-  /* variant はアイコンの色と絵柄を変える */
-  [data-kh="alert"][data-variant="danger"] {
-    --kh-alert-icon:  var(--kh-color-danger);
-    --kh-alert-glyph: var(--kh-glyph-circle-x);
-  }
-  [data-kh="alert"][data-variant="warning"] {
-    --kh-alert-icon:  var(--kh-color-warning);
-    --kh-alert-glyph: var(--kh-glyph-triangle-alert);
-  }
-  [data-kh="alert"][data-variant="success"] {
-    --kh-alert-icon:  var(--kh-color-success);
-    --kh-alert-glyph: var(--kh-glyph-circle-check);
-  }
-  [data-kh="alert"][data-variant="info"] {
-    --kh-alert-icon:  var(--kh-color-info);
-    --kh-alert-glyph: var(--kh-glyph-info);
-  }
-
-  /* 地を塗る版。情報量は同じで、主張だけ強い。多用しない */
-  [data-kh="alert"][data-tone="soft"] [data-part="icon"]        { --kh-alert-icon: currentColor; }
-  [data-kh="alert"][data-tone="soft"] [data-part="title"]       { color: inherit; }
-  /* 薄めない。deep は soft の地の上で 4.5:1 を超えるように選んであり、opacity 0.75 を掛けると
-     warning / success で 3.3:1 まで落ちていた。見出しとは太さで分ける */
-  [data-kh="alert"][data-tone="soft"] [data-part="description"] { color: inherit; }
-  /* soft の地の上ではリンクの青が沈む（danger の地で 3.8:1）。Link は常に下線があるので、
-     色は Alert の文字に合わせても見分けられる */
-  [data-kh="alert"][data-tone="soft"] [data-part="description"] [data-kh="link"] { color: inherit; }
-
-  [data-kh="alert"][data-tone="soft"][data-variant="danger"] {
-    --kh-alert-bg: var(--kh-color-danger-soft);
-    --kh-alert-border: var(--kh-color-danger-line);
-    color: var(--kh-color-danger-deep);
-  }
-  [data-kh="alert"][data-tone="soft"][data-variant="warning"] {
-    --kh-alert-bg: var(--kh-color-warning-soft);
-    --kh-alert-border: var(--kh-color-warning-line);
-    color: var(--kh-color-warning-deep);
-  }
-  [data-kh="alert"][data-tone="soft"][data-variant="success"] {
-    --kh-alert-bg: var(--kh-color-success-soft);
-    --kh-alert-border: var(--kh-color-success-line);
-    color: var(--kh-color-success-deep);
-  }
-  [data-kh="alert"][data-tone="soft"][data-variant="info"] {
-    --kh-alert-bg: var(--kh-color-info-soft);
-    --kh-alert-border: var(--kh-color-info-line);
-    color: var(--kh-color-info-deep);
+    margin-inline-start: var(--kh-space-3);
   }
 }

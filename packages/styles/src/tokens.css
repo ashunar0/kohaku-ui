@@ -143,8 +143,9 @@
   --kh-glyph-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E");
   --kh-glyph-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
 
-  /* Alert の variant 用。一般にここは同梱しないが、利用者が 1 人で
+  /* Alert の tone 用。一般にここは同梱しないが、利用者が 1 人で
      Lucide に揃う前提なので出す。配る相手が増えたら見直す */
+  --kh-glyph-sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z' /%3E%3Cpath d='M20 2v4' /%3E%3Cpath d='M22 4h-4' /%3E%3Ccircle cx='4' cy='20' r='2' /%3E%3C/svg%3E");  /* accent（仮） */
   --kh-glyph-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='M12 16v-4' /%3E%3Cpath d='M12 8h.01' /%3E%3C/svg%3E");
   --kh-glyph-circle-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='m15 9-6 6' /%3E%3Cpath d='m9 9 6 6' /%3E%3C/svg%3E");
   /* パスワードの表示切り替え（PasswordInput）。隠しているときは eye、見せているときは eye-off */
@@ -196,6 +197,7 @@
   /* Badge など、塗らずに accent の意味を出す淡い地と文字。info（P1 / P8）と見分けるため 1 段ずつ濃い。
      仮の値（2026-12-14）。正式に決めるのは後で（docs/notes.md） */
   --kh-color-accent-soft:   var(--kh-blue-3);   /* P3 */
+  --kh-color-accent-line:   var(--kh-blue-5);   /* P5  soft の地の枠線（Alert の surface）。仮 */
   --kh-color-accent-deep:   var(--kh-blue-10);  /* P10  P3 の上で 7.07:1 */
   /* 帯の上の補助文字。fg-muted（S9）は P2 の上で 4.28:1 で割れるので 1 段濃い S10（7.94:1） */
   --kh-color-fg-muted-on-subtle:  var(--kh-gray-10);
@@ -287,6 +289,7 @@
   --kh-color-accent-subtle:       var(--kh-blue-10);
   --kh-color-accent-subtle-hover: var(--kh-blue-9);
   --kh-color-accent-soft:   var(--kh-blue-8);   /* 仮 */
+  --kh-color-accent-line:   var(--kh-blue-6);   /* 仮 */
   --kh-color-accent-deep:   var(--kh-blue-1);   /* 仮  P8 の上で 7.48:1 */
   --kh-color-fg-muted-on-subtle:  var(--kh-gray-6);   /* fg-muted のまま。P10 の上で 6.22:1 */
 

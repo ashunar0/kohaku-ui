@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Badge, Button, Card, HStack, Icon, IconButton, Stack, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Stack, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -262,6 +262,45 @@ function Page() {
           {[12, 14, 16, 20, 24].map((px) => (
             <span key={px} style={{ fontSize: px, display: "inline-flex", gap: 4, alignItems: "center" }}><SaveIcon />{px}px の文</span>
           ))}
+        </div>
+      </Section>
+
+      <Section title="Alert — tone × emphasis（icon は空。絵柄は CSS が描く）">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          {([undefined, "surface"] as const).map((e) => (
+            <div key={e ?? "none"} style={{ display: "grid", gap: 8, alignContent: "start" }}>
+              <span style={label}>emphasis: {e ?? none}</span>
+              {tones.map((t) => (
+                <Alert.Root key={t ?? "none"} tone={t} emphasis={e} data-testid={`alert-${t ?? "none"}-${e ?? "none"}`}>
+                  <Alert.Icon />
+                  <Alert.Title>{t ?? "tone なし"}</Alert.Title>
+                  <Alert.Description>招待リンクは 7 日で失効します。</Alert.Description>
+                </Alert.Root>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Alert — part を省く・svg を入れる・actions">
+        <div style={{ display: "grid", gap: 8 }}>
+          <Alert.Root tone="danger"><Alert.Title>icon なし（幅が空かない）</Alert.Title></Alert.Root>
+          <Alert.Root tone="info"><Alert.Icon /><Alert.Title>title だけ</Alert.Title></Alert.Root>
+          <Alert.Root tone="info"><Alert.Icon /><Alert.Description>description だけ</Alert.Description></Alert.Root>
+          <Alert.Root tone="success">
+            <Alert.Icon><SaveIcon /></Alert.Icon>
+            <Alert.Title>svg を入れた icon</Alert.Title>
+            <Alert.Description>既定の絵柄の代わりに表示する。</Alert.Description>
+          </Alert.Root>
+          <Alert.Root tone="warning">
+            <Alert.Icon />
+            <Alert.Title>請求先情報が未入力です</Alert.Title>
+            <Alert.Description>次回の請求までに入力してください。</Alert.Description>
+            <Alert.Actions>
+              <Button emphasis="outline" size="sm">あとで</Button>
+              <Button size="sm">入力する</Button>
+            </Alert.Actions>
+          </Alert.Root>
         </div>
       </Section>
 

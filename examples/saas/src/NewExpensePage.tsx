@@ -81,7 +81,7 @@ export function NewExpensePage() {
       <form noValidate onSubmit={submit} className="new-expense-form">
         <VStack gap="lg">
           {listed.length > 0 && (
-            <Alert.Root variant="danger" ref={summary} tabIndex={-1}>
+            <Alert.Root tone="danger" ref={summary} tabIndex={-1}>
               <Alert.Icon />
               <Alert.Title>{listed.length} 件の入力に問題があります</Alert.Title>
               <Alert.Description>

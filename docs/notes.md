@@ -2481,3 +2481,32 @@ hisui の文字組み・body だけの Card）は解消した。テーマはど�
   受け継いでいたのが、Avatar が自分の大きさ（12px）の 0.02em を持つようになった
 - 確認ページの hisui の CSS を 4ac31df に取り直した。処理中のボタンは両側とも薄くならない（opacity 1）。emphasis なしのアイコンだけのボタンは両側とも ghost。
   12px・行間 1.2 の中に置いた Stack は両側とも周りのまま、Stack の中の Card と Badge は両側とも自分の文字組みを持つ
+
+### 契約 v2（Alert）に合わせた（2026-12-16）
+
+`data-kh="alert"` をやめ、すべての要素に `data-scope="alert"` を付けた。`variant` は `tone` に、`tone="soft"` は `emphasis="surface"` に替えた。
+既定の見た目（中立の面で、色を持つのはアイコンだけ）と、actions を文の右に置く形は変えていない。
+
+- **soft は subtle でなく surface にした。** 薄い地に同じ色の枠線が付く形で、hisui の Badge の surface と同じ意味のため
+- **role は部品が付けない（あさひが了承）。** 読み上げが要るかは色の意味でなく、あとから表示されるかどうかで決まるため。
+  examples で付けたのは取り込み画面だけ。読み込みが終わってから表示され、フォーカスも移らない。取り込む前に知らせたいので `role="alert"` にした。
+  `alert` は要素が追加されたときに読み上げの対象になるので、空の入れ物は先に置いていない（入れ物が要るのは `status`）。
+  新規申請と会員登録のエラーの一覧はフォーカスを移すので付けない。設定のダイアログの中の Alert は最初からあるので付けない
+- **neutral の空の icon は表示しない。** 絵柄が無いまま塗られて、16px の灰色の四角が出ていた
+- **列の間隔を gap から icon と actions の margin に替えた。** 省いた part の分の間隔が残らないので、`:has()` で列を 4 通り書き分けなくて済む
+- **accent を足した（仮）。** 絵柄は Lucide の sparkles、アイコンの色は `--kh-color-accent`。surface の地と文字は Badge の accent と同じ組で、
+  枠線の `--kh-color-accent-line`（light は P5、dark は P6）だけ足した。light の既定では info（P5）と色が近く、絵柄で見分ける。
+  Storybook の Alert の Tones と Surface に 6 つ並べてある。絵柄はあさひが画面を見て決める
+- **surface の neutral に地を付けた。** soft のときは tone を付けないと地が白いままだった。地は Badge の neutral と同じ、枠線は `--kh-color-border-strong`
+  （`--kh-color-border` だと dark で地と同じ色になって見えない）
+- **surface の中のリンクの色は、`--kh-color-link` を root で `currentColor` にして合わせる。** Link は契約にまだ無いので、Alert の CSS から直接指さない
+- title は `p` から `div` にした（契約）
+
+確かめたこと（Chromium）:
+
+- Storybook の全 164 ストーリーを light / dark で比べた。Alert 以外の差は 0。Alert も、前からあったものは矩形と色の差が 0。
+  ほかに WithActions に `Alert.Icon` を足した（tone を付けるなら icon も置く、という契約に合わせた）
+- 同じ組み合わせを React と Vue で描き、DOM・computed style・矩形の差が 0
+
+前から残っているもの: 既定の Alert のアイコンは、light の warning（1.72:1）と dark の success（2.00:1）・info（2.55:1）・danger（2.61:1）で 3:1 に届かない。
+意味は文章が持つ前提で、今回は変えていない。

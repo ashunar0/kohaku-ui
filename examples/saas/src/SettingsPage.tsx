@@ -189,7 +189,7 @@ function Account() {
           <Dialog.Description>申請履歴と添付ファイルもすべて削除されます。この操作は取り消せません。</Dialog.Description>
 
           <VStack gap="md">
-            <Alert.Root variant="danger">
+            <Alert.Root tone="danger">
               <Alert.Icon />
               <Alert.Title>承認待ちの申請が 3 件あります</Alert.Title>
               <Alert.Description>削除すると、これらの申請は取り下げられます。</Alert.Description>

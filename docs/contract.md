@@ -10,8 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon を足した。どれも振る舞いを持たない部品。
-v2 の案として Alert を書いた（まだ実装していない）。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -240,7 +239,7 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - 部品の中に置いたときの大きさは、置かれた部品の CSS が決める（Button の size に合わせる、など）
 - 文の中に置く部品なので、3 章の「文字サイズを自分で持つ」は当てない
 
-### Alert（v2 の案）
+### Alert
 
 画面の中に表示し続ける通知。
 
@@ -335,7 +334,7 @@ v1 で足した部品:
 | VStack / HStack `gap={n}` | `data-gap` の名前。どの番号をどの名前にするかは kohaku が決める |
 | `data-kh="icon"` | `data-scope="icon" data-part="root"` |
 
-v2 の案（Alert）:
+v2 で足した部品:
 
 | 今 | 契約 |
 |---|---|
@@ -373,7 +372,7 @@ v1 で足した部品:
 | Stack `direction="row-reverse"` / `"column-reverse"` | 契約に無い（使っていなければ外す） |
 | Button の中の svg（`className="size-4"`） | `data-scope="icon" data-part="root"` |
 
-v2 の案（Alert。hisui の手元の main、ba1318e の時点）:
+v2 で足した部品（「今」は hisui の手元の main、ba1318e の時点）:
 
 | 今 | 契約 |
 |---|---|

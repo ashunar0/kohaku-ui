@@ -66,7 +66,7 @@ export { default as Table } from "./Table.vue"
 export { default as Link } from "./Link.vue"
 export { default as Spinner } from "./Spinner.vue"
 export const Breadcrumbs = Object.assign(BreadcrumbsVue, { Item: BreadcrumbsItem })
-export { Alert, type AlertVariant } from "./alert"
+export { Alert } from "./alert"
 
 // Ark に組み立て規約を被せたもの。隠した部品は同じ名前空間から素のまま出す（選択肢を奪わない）
 export const Checkbox = Object.assign(CheckboxVue, {

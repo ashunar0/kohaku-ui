@@ -5,16 +5,16 @@ const meta = {
   title: "Feedback/Alert",
   component: Alert,
   args: {
-    variant: "info",
+    tone: "info",
     title: "メンテナンスのお知らせ",
     children: "3 月 12 日 2:00〜4:00 の間、一部機能が利用できません。",
   },
   argTypes: {
-    variant: {
+    tone: {
       control: "inline-radio",
-      options: ["neutral", "danger", "warning", "success", "info"],
+      options: ["neutral", "accent", "success", "danger", "warning", "info"],
     },
-    tone: { control: "inline-radio", options: [undefined, "soft"] },
+    emphasis: { control: "inline-radio", options: [undefined, "surface"] },
     icon: { control: false },
   },
 } satisfies Meta<typeof Alert>
@@ -25,30 +25,33 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 /**
- * アイコンは variant ごとに CSS が描く。`icon` を渡す必要はない。
+ * アイコンは tone ごとに CSS が描く。`icon` を渡す必要はない。
  * 一般に UI ライブラリはここを同梱しないが、kohaku は利用者が
  * Lucide に揃える前提なので既定で出す（経緯は docs/notes.md）。
  */
-export const Variants: Story = {
+export const Tones: Story = {
   render: () => (
     <div style={{ display: "grid", gap: ".75rem" }}>
-      <Alert variant="info" title="メンテナンスのお知らせ">3 月 12 日 2:00〜4:00 は一部機能が使えません。</Alert>
-      <Alert variant="success" title="デプロイが完了しました">2 分 14 秒で 3 件の変更が反映されました。</Alert>
-      <Alert variant="warning" title="容量が残りわずかです">80% を超えました。不要なファイルを削除してください。</Alert>
-      <Alert variant="danger" title="支払いが確認できませんでした">3 日以内に更新されない場合、サービスが停止します。</Alert>
-      <Alert variant="neutral" title="neutral は絵柄を持たない">中立なのでアイコンを出さない。</Alert>
+      <Alert tone="accent" title="新しい集計画面を公開しました">部門ごとの支出を月別に比較できます。</Alert>
+      <Alert tone="info" title="メンテナンスのお知らせ">3 月 12 日 2:00〜4:00 は一部機能が使えません。</Alert>
+      <Alert tone="success" title="デプロイが完了しました">2 分 14 秒で 3 件の変更が反映されました。</Alert>
+      <Alert tone="warning" title="容量が残りわずかです">80% を超えました。不要なファイルを削除してください。</Alert>
+      <Alert tone="danger" title="支払いが確認できませんでした">3 日以内に更新されない場合、サービスが停止します。</Alert>
+      <Alert tone="neutral" title="neutral は絵柄を持たない">中立なのでアイコンを出さない。</Alert>
     </div>
   ),
 }
 
 /** 地を塗る版。情報量は同じで主張だけ強い。1 画面に 1 枚まで */
-export const Soft: Story = {
+export const Surface: Story = {
   render: () => (
     <div style={{ display: "grid", gap: ".75rem" }}>
-      <Alert variant="info" tone="soft" title="メンテナンスのお知らせ">3 月 12 日 2:00〜4:00 は一部機能が使えません。</Alert>
-      <Alert variant="success" tone="soft" title="デプロイが完了しました">2 分 14 秒で 3 件の変更が反映されました。</Alert>
-      <Alert variant="warning" tone="soft" title="容量が残りわずかです">80% を超えました。不要なファイルを削除してください。</Alert>
-      <Alert variant="danger" tone="soft" title="支払いが確認できませんでした">3 日以内に更新されない場合、サービスが停止します。</Alert>
+      <Alert tone="accent" emphasis="surface" title="新しい集計画面を公開しました">部門ごとの支出を月別に比較できます。</Alert>
+      <Alert tone="info" emphasis="surface" title="メンテナンスのお知らせ">3 月 12 日 2:00〜4:00 は一部機能が使えません。</Alert>
+      <Alert tone="success" emphasis="surface" title="デプロイが完了しました">2 分 14 秒で 3 件の変更が反映されました。</Alert>
+      <Alert tone="warning" emphasis="surface" title="容量が残りわずかです">80% を超えました。不要なファイルを削除してください。</Alert>
+      <Alert tone="danger" emphasis="surface" title="支払いが確認できませんでした">3 日以内に更新されない場合、サービスが停止します。</Alert>
+      <Alert tone="neutral" emphasis="surface" title="neutral は絵柄を持たない">中立なのでアイコンを出さない。</Alert>
     </div>
   ),
 }
@@ -65,7 +68,8 @@ export const CustomIcon: Story = {
 /** 細かく組みたいときは part を直接使う */
 export const WithActions: Story = {
   render: () => (
-    <Alert.Root variant="warning">
+    <Alert.Root tone="warning">
+      <Alert.Icon />
       <Alert.Title>請求先情報が未入力です</Alert.Title>
       <Alert.Description>次回の請求までに入力してください。</Alert.Description>
       <Alert.Actions>
@@ -86,7 +90,7 @@ export const WithActions: Story = {
 export const List: Story = {
   render: () => (
     <div style={{ display: "grid", gap: ".75rem" }}>
-      <Alert.Root variant="danger" tabIndex={-1}>
+      <Alert.Root tone="danger" tabIndex={-1}>
         <Alert.Icon />
         <Alert.Title>3 件の入力に問題があります</Alert.Title>
         <Alert.Description>
@@ -97,7 +101,7 @@ export const List: Story = {
           </ul>
         </Alert.Description>
       </Alert.Root>
-      <Alert.Root variant="danger" tone="soft">
+      <Alert.Root tone="danger" emphasis="surface">
         <Alert.Icon />
         <Alert.Title>3 件の入力に問題があります</Alert.Title>
         <Alert.Description>
