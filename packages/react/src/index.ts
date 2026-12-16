@@ -36,6 +36,7 @@ export { Select, type SelectTriggerProps, type SelectContentProps } from "./sele
 export { Tooltip, type TooltipRootProps, type TooltipContentProps } from "./tooltip"
 export { Popover, type PopoverContentProps } from "./popover"
 export { Menu, type MenuContentProps, type MenuItemProps } from "./menu"
+export * as Field from "./field"
 export { DatePicker, type DatePickerProps } from "./date-picker"
 export { Avatar, type AvatarProps } from "./avatar"
 export { DescriptionList, type DescriptionListProps, type DescriptionListItemProps } from "./description-list"
@@ -47,6 +48,6 @@ export { Toast, Toaster, type ToasterProps } from "./toast"
 export { FileUpload, type FileUploadProps } from "./file-upload"
 
 // Ark をそのまま使うもの（隠すものが無いので再輸出）
-export { Collapsible, Field, Fieldset, Portal, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/react"
+export { Collapsible, Fieldset, Portal, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/react"
 
 export type { Tone, Emphasis, Size, Gap, FieldSize } from "./types"

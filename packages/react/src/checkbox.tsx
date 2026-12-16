@@ -1,5 +1,6 @@
 import { Checkbox as Ark } from "@ark-ui/react"
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { useDescribedBy } from "./field-context"
 
 export type CheckboxProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
   /** チェックマークを差し替える。省略すると CSS が --kh-glyph-check を描く */
@@ -25,6 +26,8 @@ export type CheckboxProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
 export function Checkbox({ indicator, indeterminateIndicator, children, description, ...props }: CheckboxProps) {
   const id = useId()
   const descId = description != null ? `${id}-description` : undefined
+  // Field の中なら、補足文とエラー文もつなげる
+  const describedBy = useDescribedBy(descId)
   return (
     <Ark.Root {...props}>
       <Ark.Control>
@@ -35,7 +38,7 @@ export function Checkbox({ indicator, indeterminateIndicator, children, descript
       {description != null ? (
         <span data-scope="checkbox" data-part="description" id={descId}>{description}</span>
       ) : null}
-      <Ark.HiddenInput aria-describedby={descId} />
+      <Ark.HiddenInput aria-describedby={describedBy} />
     </Ark.Root>
   )
 }

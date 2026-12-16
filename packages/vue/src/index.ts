@@ -103,6 +103,7 @@ export const DatePicker = Object.assign(DatePickerVue, {
   Positioner: ArkDatePicker.Positioner, Content: ArkDatePicker.Content, Context: ArkDatePicker.Context,
   Calendar: DatePickerCalendar, translations: datePickerTranslations,
 })
+export * as Field from "./field"
 export const PasswordInput = Object.assign(PasswordInputVue, {
   Root: ArkPasswordInput.Root, Label: ArkPasswordInput.Label, Control: ArkPasswordInput.Control,
   Input: ArkPasswordInput.Input, VisibilityTrigger: ArkPasswordInput.VisibilityTrigger,
@@ -143,6 +144,6 @@ export const FileUpload = Object.assign(FileUploadVue, {
 })
 
 // Ark をそのまま使うもの（隠すものが無いので再輸出）
-export { Collapsible, Field, Fieldset, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/vue"
+export { Collapsible, Fieldset, Tabs, createListCollection, createToaster, parseDate } from "@ark-ui/vue"
 
 export type { Tone, Emphasis, Size, Gap, FieldSize } from "./types"

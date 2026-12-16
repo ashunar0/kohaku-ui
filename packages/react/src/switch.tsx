@@ -1,5 +1,6 @@
 import { Switch as Ark } from "@ark-ui/react"
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { useDescribedBy } from "./field-context"
 import { VisuallyHidden } from "./visually-hidden"
 
 export type SwitchProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
@@ -23,6 +24,8 @@ export type SwitchProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
 export function Switch({ children, description, "aria-label": ariaLabel, ...props }: SwitchProps) {
   const id = useId()
   const descId = description != null ? `${id}-description` : undefined
+  // Field の中なら、補足文とエラー文もつなげる
+  const describedBy = useDescribedBy(descId)
   return (
     <Ark.Root {...props}>
       <Ark.Control>
@@ -39,7 +42,7 @@ export function Switch({ children, description, "aria-label": ariaLabel, ...prop
       {description != null ? (
         <span data-scope="switch" data-part="description" id={descId}>{description}</span>
       ) : null}
-      <Ark.HiddenInput role="switch" aria-describedby={descId} />
+      <Ark.HiddenInput role="switch" aria-describedby={describedBy} />
     </Ark.Root>
   )
 }

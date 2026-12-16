@@ -1,5 +1,6 @@
 import { DatePicker as Ark, Portal, useFieldContext } from "@ark-ui/react"
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import { useDescribedBy } from "./field-context"
 
 type RootProps = ComponentPropsWithoutRef<typeof Ark.Root>
 
@@ -48,10 +49,7 @@ export function DatePicker({ label, inputLabels = ["開始日", "終了日"], tr
   // Select と同じものを Field から受け取る: 状態・ラベルの紐付け・補足文とエラー文言の紐付け
   const field = useFieldContext()
   const required = props.required ?? field?.required
-  const described = field && {
-    "aria-describedby": field.ariaDescribedby,
-    "aria-errormessage": field.invalid ? field.getInputProps()["aria-errormessage"] : undefined,
-  }
+  const describedBy = useDescribedBy()
   return (
     <Ark.Root
       ids={field ? { label: () => field.ids.label, input: (i) => (i === 0 ? field.ids.control : `${field.ids.control}::${i}`), ...props.ids } : props.ids}
@@ -68,11 +66,11 @@ export function DatePicker({ label, inputLabels = ["開始日", "終了日"], tr
       {/* data-required は任意の印を消すため（Field のラベルと同じ。field.css） */}
       {label ? <Ark.Label data-required={required ? "" : undefined}>{label}</Ark.Label> : null}
       <Ark.Control>
-        <Ark.Input index={0} aria-label={range ? inputLabels[0] : undefined} {...described} />
+        <Ark.Input index={0} aria-label={range ? inputLabels[0] : undefined} aria-describedby={describedBy} />
         {range ? (
           <>
             <span data-scope="date-picker" data-part="range-separator" aria-hidden="true">〜</span>
-            <Ark.Input index={1} aria-label={inputLabels[1]} {...described} />
+            <Ark.Input index={1} aria-label={inputLabels[1]} aria-describedby={describedBy} />
           </>
         ) : null}
         <Ark.Trigger />

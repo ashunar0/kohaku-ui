@@ -8,6 +8,7 @@
  * 選ぶ操作はボタンに一本化する。
  */
 import { FileUpload, type FileUploadFileError, type FileUploadRootProps } from "@ark-ui/vue"
+import { useDescribedBy } from "./field-context"
 import { defaultFormatError, fileKey, formatSize, translations as ja } from "./file-upload-text"
 
 withDefaults(defineProps<{
@@ -24,6 +25,8 @@ withDefaults(defineProps<{
   triggerText: "ファイルを選択",
   formatError: defaultFormatError,
 })
+// Ark は隠れた input にだけ付けるので、操作するボタンにも付ける
+const describedBy = useDescribedBy()
 </script>
 
 <template>
@@ -31,7 +34,7 @@ withDefaults(defineProps<{
     <FileUpload.Label v-if="label || $slots.label"><slot name="label">{{ label }}</slot></FileUpload.Label>
     <FileUpload.Dropzone disable-click role="group">
       <span>{{ dropzoneText }}</span>
-      <FileUpload.Trigger>{{ triggerText }}</FileUpload.Trigger>
+      <FileUpload.Trigger :aria-describedby="describedBy">{{ triggerText }}</FileUpload.Trigger>
     </FileUpload.Dropzone>
     <FileUpload.HiddenInput />
     <FileUpload.Context v-slot="api">

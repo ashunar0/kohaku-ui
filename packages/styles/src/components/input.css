@@ -45,6 +45,12 @@
     padding-block: var(--kh-field-optical-shift, 0.5px) 0;
   }
 
+  /* select を囲む箱。kohaku の矢印は select の背景に描くので、ここには何も描かない。
+     箱を並びに出さず、Field.Select に書いた幅や、Group の中での並び方が select に効くようにする */
+  [data-scope="field"][data-part="select-control"] {
+    display: contents;
+  }
+
   /* 値が空の option（「選んでください」）を選んでいる間は placeholder と同じ薄さにする。
      開いた一覧の項目は通常の文字色に戻す */
   [data-scope="field"][data-part="select"]:has(> option[value=""]:checked) {
@@ -122,13 +128,15 @@
   }
 
   [data-scope="input"]:is([data-part="root"], [data-part="control"])[data-size="sm"],
-  [data-scope="textarea"][data-part="root"][data-size="sm"] {
+  [data-scope="textarea"][data-part="root"][data-size="sm"],
+  [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])[data-size="sm"] {
     --kh-field-height:    2.25rem;
     --kh-field-padding-x: var(--kh-space-3);
     --kh-field-font-size: var(--kh-text-md);
   }
   [data-scope="input"]:is([data-part="root"], [data-part="control"])[data-size="lg"],
-  [data-scope="textarea"][data-part="root"][data-size="lg"] {
+  [data-scope="textarea"][data-part="root"][data-size="lg"],
+  [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])[data-size="lg"] {
     --kh-field-height:    2.75rem;
     --kh-field-padding-x: var(--kh-space-4);
     --kh-field-font-size: var(--kh-text-lg);

@@ -7,6 +7,7 @@
  */
 import { Switch } from "@ark-ui/vue"
 import { computed, useAttrs, useId, useSlots } from "vue"
+import { useDescribedBy } from "./field-context"
 import VisuallyHidden from "./VisuallyHidden.vue"
 
 // aria-label をラベルの無いときだけ画面に出さないラベルにするので、attrs は自分で振り分ける
@@ -26,11 +27,8 @@ const rootAttrs = computed(() => {
   const { "aria-label": _, ...rest } = attrs
   return rest
 })
-// 渡すものだけ並べる。Vue は undefined を明示すると Ark が付けた属性ごと消すため
-const inputAttrs = computed(() => ({
-  role: "switch",
-  ...(descId.value ? { "aria-describedby": descId.value } : {}),
-}))
+// Field の中なら、補足文とエラー文もつなげる
+const describedBy = useDescribedBy(() => descId.value)
 </script>
 
 <template>
@@ -44,6 +42,6 @@ const inputAttrs = computed(() => ({
     <span v-if="descId" :id="descId" data-scope="switch" data-part="description">
       <slot name="description">{{ description }}</slot>
     </span>
-    <Switch.HiddenInput v-bind="inputAttrs" />
+    <Switch.HiddenInput role="switch" :aria-describedby="describedBy" />
   </Switch.Root>
 </template>

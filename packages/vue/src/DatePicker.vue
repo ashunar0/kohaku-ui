@@ -8,6 +8,7 @@
 import { computed, useAttrs } from "vue"
 import { DatePicker, useFieldContext, type DatePickerRootProps } from "@ark-ui/vue"
 import DatePickerCalendar from "./DatePickerCalendar.vue"
+import { useDescribedBy } from "./field-context"
 import { translations as ja } from "./date-picker-text"
 
 const props = withDefaults(defineProps<{
@@ -39,14 +40,7 @@ const ids = computed(() => {
     ...(attrs.ids as object | undefined),
   }
 })
-const described = computed(() => {
-  const f = field?.value
-  if (!f) return {}
-  return {
-    "aria-describedby": f.ariaDescribedby,
-    "aria-errormessage": f.invalid ? f.getInputProps()["aria-errormessage"] : undefined,
-  }
-})
+const describedBy = useDescribedBy()
 </script>
 
 <template>
@@ -67,10 +61,10 @@ const described = computed(() => {
       <slot name="label">{{ label }}</slot>
     </DatePicker.Label>
     <DatePicker.Control>
-      <DatePicker.Input :index="0" :aria-label="selectionMode === 'range' ? inputLabels[0] : undefined" v-bind="described" />
+      <DatePicker.Input :index="0" :aria-label="selectionMode === 'range' ? inputLabels[0] : undefined" :aria-describedby="describedBy" />
       <template v-if="selectionMode === 'range'">
         <span data-scope="date-picker" data-part="range-separator" aria-hidden="true">〜</span>
-        <DatePicker.Input :index="1" :aria-label="inputLabels[1]" v-bind="described" />
+        <DatePicker.Input :index="1" :aria-label="inputLabels[1]" :aria-describedby="describedBy" />
       </template>
       <DatePicker.Trigger />
     </DatePicker.Control>

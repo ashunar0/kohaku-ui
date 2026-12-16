@@ -1,5 +1,6 @@
 import { FileUpload as Ark, type FileUploadFileError } from "@ark-ui/react"
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import { useDescribedBy } from "./field-context"
 
 export type FileUploadProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
   label?: ReactNode
@@ -52,12 +53,14 @@ export function FileUpload({
   label, dropzoneText = "ここにファイルをドロップ", triggerText = "ファイルを選択",
   formatError = defaultFormatError, translations: t, children, ...props
 }: FileUploadProps) {
+  // Ark は隠れた input にだけ付けるので、操作するボタンにも付ける
+  const describedBy = useDescribedBy()
   return (
     <Ark.Root translations={{ ...translations, ...t }} {...props}>
       {label != null ? <Ark.Label>{label}</Ark.Label> : null}
       <Ark.Dropzone disableClick role="group">
         <span>{dropzoneText}</span>
-        <Ark.Trigger>{triggerText}</Ark.Trigger>
+        <Ark.Trigger aria-describedby={describedBy}>{triggerText}</Ark.Trigger>
       </Ark.Dropzone>
       <Ark.HiddenInput />
       <Ark.Context>

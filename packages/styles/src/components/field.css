@@ -101,7 +101,9 @@
     container-type: inline-size;
   }
   :is([data-label-position="side"] [data-scope="field"][data-part="root"],
-      [data-scope="field"][data-part="root"][data-label-position="side"]):not([data-scope="fieldset"] *) > * {
+      [data-scope="field"][data-part="root"][data-label-position="side"]):not([data-scope="fieldset"] *) > *,
+  :is([data-label-position="side"] [data-scope="field"][data-part="root"],
+      [data-scope="field"][data-part="root"][data-label-position="side"]):not([data-scope="fieldset"] *) > [data-part="select-control"] > * {
     grid-column: 2;
   }
   /* 入力欄と同じ高さの箱の中で中央に置き、1 行目と中心を揃える */
@@ -123,7 +125,9 @@
      ラベル列を広げたときは閾値が追従しない（@container に var() は書けない） */
   @container (width < 26rem) {
     :is([data-label-position="side"] [data-scope="field"][data-part="root"],
-      [data-scope="field"][data-part="root"][data-label-position="side"]):not([data-scope="fieldset"] *) > * {
+      [data-scope="field"][data-part="root"][data-label-position="side"]):not([data-scope="fieldset"] *) > *,
+    :is([data-label-position="side"] [data-scope="field"][data-part="root"],
+      [data-scope="field"][data-part="root"][data-label-position="side"]):not([data-scope="fieldset"] *) > [data-part="select-control"] > * {
       grid-column: 1 / -1;
     }
     :is([data-label-position="side"] [data-scope="field"][data-part="root"],

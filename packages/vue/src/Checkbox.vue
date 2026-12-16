@@ -12,6 +12,7 @@
  */
 import { Checkbox, type CheckboxCheckedState } from "@ark-ui/vue"
 import { computed, useId, useSlots, type PropType } from "vue"
+import { useDescribedBy } from "./field-context"
 
 /* Ark Vue の checked / defaultChecked は boolean | "indeterminate" なので、
    <Checkbox default-checked> のように値を書かないと "" が渡り、true にならない。
@@ -26,6 +27,8 @@ const props = defineProps({
 const slots = useSlots()
 const id = useId()
 const descId = computed(() => (props.description != null || slots.description ? `${id}-description` : undefined))
+// Field の中なら、補足文とエラー文もつなげる
+const describedBy = useDescribedBy(() => descId.value)
 /* checked を props で宣言すると、Vue は v-model:checked の onUpdate:checked を下へ流さない
    （宣言した側が自分で扱うとみなす）。Ark の通知を受けて親へ返す */
 const emit = defineEmits<{ "update:checked": [value: CheckboxCheckedState] }>()
@@ -41,6 +44,6 @@ const emit = defineEmits<{ "update:checked": [value: CheckboxCheckedState] }>()
     <span v-if="descId" :id="descId" data-scope="checkbox" data-part="description">
       <slot name="description">{{ description }}</slot>
     </span>
-    <Checkbox.HiddenInput :aria-describedby="descId" />
+    <Checkbox.HiddenInput :aria-describedby="describedBy" />
   </Checkbox.Root>
 </template>

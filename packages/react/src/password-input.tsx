@@ -1,5 +1,6 @@
 import { PasswordInput as Ark, usePasswordInputContext } from "@ark-ui/react"
 import type { ComponentPropsWithoutRef, MouseEvent } from "react"
+import { useDescribedBy } from "./field-context"
 
 type RootProps = ComponentPropsWithoutRef<typeof Ark.Root>
 type InputProps = ComponentPropsWithoutRef<typeof Ark.Input>
@@ -18,12 +19,13 @@ const translations: NonNullable<RootProps["translations"]> = {
 
 /**
  * パスワードの入力欄。右端のボタンで表示を切り替える。
- * Field.Root の中に置くと、invalid / required / disabled と入力欄の id は Field から受け取る。
+ * Field.Root の中に置くと、invalid / required / disabled・入力欄の id・補足文とエラー文は Field から受け取る。
  * 組み立てを自分で持ちたいときは PasswordInput.Root などの素の部品を使う。
  */
 export function PasswordInput({
   label, visible, defaultVisible, onVisibilityChange, translations: t, ignorePasswordManagers, autoComplete, ...props
 }: PasswordInputProps) {
+  const describedBy = useDescribedBy(props["aria-describedby"])
   return (
     <Ark.Root
       visible={visible}
@@ -35,7 +37,7 @@ export function PasswordInput({
     >
       {label ? <Ark.Label>{label}</Ark.Label> : null}
       <Ark.Control>
-        <Ark.Input {...props} />
+        <Ark.Input {...props} aria-describedby={describedBy} />
         <VisibilityTrigger />
       </Ark.Control>
     </Ark.Root>
