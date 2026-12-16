@@ -1,12 +1,13 @@
 @layer kohaku {
-  /* 1 行の入力欄と textarea に共通する枠・focus・disabled・invalid・size。
-     複数行だけの指定は textarea.css */
-  [data-scope="field"][data-part="input"],
-  [data-scope="field"][data-part="textarea"],
-  [data-scope="field"][data-part="select"],
-  [data-scope="password-input"][data-part="input"],
-  [data-kh="input"],
-  [data-kh="textarea"] {
+  /* 入力欄に共通する枠・focus・disabled・invalid・size（docs/contract.md の Input / Field）。
+     単独の入力欄と Field の中の入力欄は data-scope が違うが、見た目は同じ。複数行だけの指定は textarea.css。
+     状態は標準の属性と疑似クラスで見る。data-invalid などは、付けないマークアップ層がある */
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]),
+    [data-scope="password-input"][data-part="input"]
+  ) {
     /* 既定は md（40px / 16px）。fallback で持つので祖先から一括で寄せられる */
     display: block;
     width: 100%;
@@ -53,11 +54,12 @@
     color: var(--kh-color-fg);
   }
 
-  [data-scope="password-input"][data-part="input"]::placeholder,
-  [data-scope="field"][data-part="input"]::placeholder,
-  [data-scope="field"][data-part="textarea"]::placeholder,
-  [data-kh="input"]::placeholder,
-  [data-kh="textarea"]::placeholder {
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]),
+    [data-scope="password-input"][data-part="input"]
+  )::placeholder {
     /* placeholder は「テキスト」なので WCAG 1.4.3 (AA) の 4.5:1 が要る。
        fg-faint (#9fa0a2) は 2.62:1 で不足するため fg-muted を使う。 */
     color: var(--kh-color-fg-muted);
@@ -67,41 +69,43 @@
      input 自身の枠を太くする方式にすると、同じ角丸の矩形を使うので
      構造上ずれようがない。border 1px + inset 1px = 見た目 2px の枠。
      inset shadow は padding box に沿うため、角も完全に同心。 */
-  [data-scope="field"][data-part="input"]:focus-visible,
-  [data-scope="field"][data-part="textarea"]:focus-visible,
-  [data-scope="field"][data-part="select"]:focus-visible,
-  [data-scope="password-input"][data-part="input"]:focus-visible,
-  [data-kh="input"]:focus-visible,
-  [data-kh="textarea"]:focus-visible {
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]),
+    [data-scope="password-input"][data-part="input"]
+  ):focus-visible {
     outline: none;
     border-color: var(--kh-color-ring);
     box-shadow: inset 0 0 0 var(--kh-ring-inset) var(--kh-color-ring);
   }
-  [data-scope="field"][data-part="input"]:disabled,
-  [data-scope="field"][data-part="textarea"]:disabled,
-  [data-scope="field"][data-part="select"]:disabled,
-  [data-scope="password-input"][data-part="input"]:disabled,
-  [data-kh="input"]:disabled,
-  [data-kh="textarea"]:disabled {
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]),
+    [data-scope="password-input"][data-part="input"]
+  ):disabled {
     background: var(--kh-color-surface-muted);
     color: var(--kh-color-fg-faint);
     cursor: not-allowed;
   }
   /* 読み取り専用。値は読めるので文字は濃いまま、枠だけ点線にする（デジタル庁と同じ）。
-     disabled と違ってフォーカスでき、読み上げられ、送信もされる */
-  [data-scope="field"][data-part="input"][readonly]:not(:disabled),
-  [data-scope="field"][data-part="textarea"][readonly]:not(:disabled),
-  [data-scope="password-input"][data-part="input"][readonly]:not(:disabled),
-  [data-kh="input"][readonly]:not(:disabled),
-  [data-kh="textarea"][readonly]:not(:disabled) {
+     disabled と違ってフォーカスでき、読み上げられ、送信もされる。
+     select は入れない。HTML の readonly は select に効かず、Ark の Vue 版は偽のときも readonly="false" を付ける */
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="field"]:is([data-part="input"], [data-part="textarea"]),
+    [data-scope="password-input"][data-part="input"]
+  )[readonly]:not(:disabled) {
     border-style: dashed;
   }
-  [data-part="input"][data-invalid],
-  [data-part="textarea"][data-invalid],
-  [data-scope="field"][data-part="select"][data-invalid],
-  [data-scope="password-input"][data-part="input"][data-invalid],
-  [data-kh="input"][aria-invalid="true"],
-  [data-kh="textarea"][aria-invalid="true"] {
+  :is(
+    [data-scope="input"][data-part="root"],
+    [data-scope="textarea"][data-part="root"],
+    [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]),
+    [data-scope="password-input"][data-part="input"]
+  )[aria-invalid="true"] {
     border-color: var(--kh-color-invalid);
     --kh-color-ring: var(--kh-color-ring-invalid);
   }
@@ -111,23 +115,20 @@
      数字のインクはベースライン寄りで、和文用の補正（上の padding で下げる）のままだと枠の中心より
      1px 下に出る。同じ量を下の padding に置いて持ち上げる。14px でずれ 0、16px（lg）は補正なしで
      +0.25px（補正すると -0.75px）。位置の端数を 4 通り変えて測った（docs/notes.md） */
-  [data-scope="field"][data-part="input"][data-numeric],
-  [data-kh="input"][data-numeric] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-numeric] {
     padding-block: 0 calc(var(--kh-field-optical-shift, 0.5px) * 2);
     font-variant-numeric: tabular-nums;
     text-align: right;
   }
 
-  [data-kh="input"][data-size="sm"],
-  [data-kh="input-icon"][data-size="sm"],
-  [data-kh="textarea"][data-size="sm"] {
+  [data-scope="input"]:is([data-part="root"], [data-part="control"])[data-size="sm"],
+  [data-scope="textarea"][data-part="root"][data-size="sm"] {
     --kh-field-height:    2.25rem;
     --kh-field-padding-x: var(--kh-space-3);
     --kh-field-font-size: var(--kh-text-md);
   }
-  [data-kh="input"][data-size="lg"],
-  [data-kh="input-icon"][data-size="lg"],
-  [data-kh="textarea"][data-size="lg"] {
+  [data-scope="input"]:is([data-part="root"], [data-part="control"])[data-size="lg"],
+  [data-scope="textarea"][data-part="root"][data-size="lg"] {
     --kh-field-height:    2.75rem;
     --kh-field-padding-x: var(--kh-space-4);
     --kh-field-font-size: var(--kh-text-lg);
@@ -137,14 +138,14 @@
   /* ---- 枠の内側の左にアイコン（検索の虫眼鏡など） -------------------------
      単位（年・歳・円）は枠の外（Affix）。こちらは入力欄の働きを示す絵なので内側。
      size は箱にも付くので、箱の中のアイコンも入力欄と同じ padding を見られる */
-  [data-kh="input-icon"] {
+  [data-scope="input"][data-part="control"] {
     position: relative;
     display: block;
     /* 入力欄の中の文字は、ページ上の位置の端数しだいで 1px 上下する（外に描くアイコンは
        動かない）。箱ごと 1 枚のレイヤーにして同じ基準で描かせる（DatePicker と同じ） */
     will-change: transform;
   }
-  [data-kh="input-icon"] > [data-part="icon"] {
+  [data-scope="input"][data-part="icon"] {
     position: absolute;
     inset-block: 0;
     inset-inline-start: var(--kh-field-padding-x, var(--kh-space-4));
@@ -158,11 +159,11 @@
     color: var(--kh-color-fg-muted);
     pointer-events: none;
   }
-  [data-kh="input-icon"] > [data-part="icon"] > svg {
+  [data-scope="input"][data-part="icon"] > svg {
     width: var(--kh-input-icon-size, 1rem);
     height: var(--kh-input-icon-size, 1rem);
   }
-  [data-kh="input-icon"] > [data-kh="input"] {
+  [data-scope="input"][data-part="control"] > [data-scope="input"][data-part="root"] {
     padding-inline-start: calc(
       var(--kh-field-padding-x, var(--kh-space-4)) + var(--kh-input-icon-size, 1rem) + var(--kh-space-2)
     );

@@ -69,7 +69,7 @@ const described = computed(() => {
     <DatePicker.Control>
       <DatePicker.Input :index="0" :aria-label="selectionMode === 'range' ? inputLabels[0] : undefined" v-bind="described" />
       <template v-if="selectionMode === 'range'">
-        <span data-kh="date-range-sep" aria-hidden="true">〜</span>
+        <span data-scope="date-picker" data-part="range-separator" aria-hidden="true">〜</span>
         <DatePicker.Input :index="1" :aria-label="inputLabels[1]" v-bind="described" />
       </template>
       <DatePicker.Trigger />

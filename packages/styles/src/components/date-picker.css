@@ -79,7 +79,7 @@
   /* 範囲の「〜」。kohaku が足す要素（Ark には無い）。
      和文の「〜」は全角の箱の中央に描かれ、両隣の数字のインクより 1.5px 上に出るので下げる
      （実測 @14px Hiragino、2 倍で。docs/notes.md） */
-  [data-kh="date-range-sep"] {
+  [data-scope="date-picker"][data-part="range-separator"] {
     color: var(--kh-color-fg-muted);
     translate: 0 var(--kh-date-range-sep-shift, 0.1em);
   }

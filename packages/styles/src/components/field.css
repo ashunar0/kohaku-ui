@@ -1,10 +1,8 @@
 @layer kohaku {
-  /* Field は Ark UI のコンポーネント。第一に Ark の anatomy を狙う。
-     Ark を使わない素の HTML 用に data-kh="..." も併記する。
-     （Ark の part 名は Zag の慣例に沿った kebab-case。playground で要検証） */
+  /* Field は Ark UI のコンポーネント。契約（docs/contract.md の Field）の part 名は Ark と同じなので、
+     Ark を使わない HTML でも、同じ data-scope と data-part を書けば同じ見た目になる */
 
-  [data-scope="field"][data-part="root"],
-  [data-kh="field"] {
+  [data-scope="field"][data-part="root"] {
     display: flex;
     flex-direction: column;
   }
@@ -13,8 +11,7 @@
   [data-scope="field"][data-part="label"],
   [data-scope="file-upload"][data-part="label"],
   [data-scope="select"][data-part="label"],
-  [data-scope="date-picker"][data-part="label"],
-  [data-kh="label"] {
+  [data-scope="date-picker"][data-part="label"] {
     display: flex;
     align-items: center;
     gap: var(--kh-space-1);
@@ -72,15 +69,13 @@
   }
 
   /* ---- helper / error ---------------------------------------------------- */
-  [data-scope="field"][data-part="helper-text"],
-  [data-kh="help"] {
+  [data-scope="field"][data-part="helper-text"] {
     margin-top: var(--kh-space-2);
     font-size: var(--kh-text-sm);
     color: var(--kh-color-fg-muted);
     line-height: var(--kh-leading-ui);
   }
-  [data-scope="field"][data-part="error-text"],
-  [data-kh="error"] {
+  [data-scope="field"][data-part="error-text"] {
     display: flex;
     align-items: center;
     gap: var(--kh-space-1);
@@ -152,8 +147,10 @@
   @media (forced-colors: active) {
     /* エラーは枠の色で示せないので、太くする。フォーカス中は輪が勝つ */
     :is(
-        [data-scope="field"], [data-scope="password-input"], [data-kh="input"], [data-kh="textarea"]
-      ):is([data-invalid], [aria-invalid="true"]):is(input, textarea, select):not(:focus-visible),
+        [data-scope="input"][data-part="root"], [data-scope="textarea"][data-part="root"],
+        [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]),
+        [data-scope="password-input"][data-part="input"]
+      )[aria-invalid="true"]:not(:focus-visible),
     [data-scope="select"][data-part="trigger"][data-invalid]:not(:focus-visible),
     [data-scope="date-picker"][data-part="control"]:has([data-part="input"][data-invalid]):not(:focus-within),
     :is(

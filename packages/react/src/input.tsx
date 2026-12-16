@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react"
 import type { FieldSize } from "./types"
 
 /**
- * Field の外で使う素の入力欄。
+ * Field の外で使う素の入力欄（docs/contract.md の Input）。
  * Field.Root の中では Ark の <Field.Input> を使うこと
  * （label との紐付けや invalid の伝播は Ark がやる）。
  *
@@ -22,17 +22,18 @@ export type InputProps = Omit<ComponentPropsWithoutRef<"input">, "size"> & {
 export function Input({ size, icon, numeric, ...props }: InputProps) {
   const input = (
     <input
-      data-kh="input"
       data-size={size}
       data-numeric={numeric ? "" : undefined}
       inputMode={numeric ? "numeric" : undefined}
       {...props}
+      data-scope="input"
+      data-part="root"
     />
   )
   if (!icon) return input
   return (
-    <span data-kh="input-icon" data-size={size}>
-      <span data-part="icon" aria-hidden="true">{icon}</span>
+    <span data-size={size} data-scope="input" data-part="control">
+      <span data-scope="input" data-part="icon" aria-hidden="true">{icon}</span>
       {input}
     </span>
   )

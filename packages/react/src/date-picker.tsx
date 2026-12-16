@@ -71,7 +71,7 @@ export function DatePicker({ label, inputLabels = ["開始日", "終了日"], tr
         <Ark.Input index={0} aria-label={range ? inputLabels[0] : undefined} {...described} />
         {range ? (
           <>
-            <span data-kh="date-range-sep" aria-hidden="true">〜</span>
+            <span data-scope="date-picker" data-part="range-separator" aria-hidden="true">〜</span>
             <Ark.Input index={1} aria-label={inputLabels[1]} {...described} />
           </>
         ) : null}

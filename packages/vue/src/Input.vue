@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Field の外で使う素の入力欄。v-model が使える。
+ * Field の外で使う素の入力欄（docs/contract.md の Input）。v-model が使える。
  * Field.Root の中では Ark の <Field.Input> を使うこと
  * （label との紐付けや invalid の伝播は Ark がやる）。
  *
@@ -17,9 +17,9 @@ const model = defineModel<string | number>()
 </script>
 
 <template>
-  <span v-if="$slots.icon" data-kh="input-icon" :data-size="size">
-    <span data-part="icon" aria-hidden="true"><slot name="icon" /></span>
-    <input v-model="model" data-kh="input" :data-size="size" :data-numeric="numeric ? '' : undefined" :inputmode="numeric ? 'numeric' : undefined" v-bind="$attrs" />
+  <span v-if="$slots.icon" :data-size="size" data-scope="input" data-part="control">
+    <span data-scope="input" data-part="icon" aria-hidden="true"><slot name="icon" /></span>
+    <input v-model="model" :data-size="size" :data-numeric="numeric ? '' : undefined" :inputmode="numeric ? 'numeric' : undefined" v-bind="$attrs" data-scope="input" data-part="root" />
   </span>
-  <input v-else v-model="model" data-kh="input" :data-size="size" :data-numeric="numeric ? '' : undefined" :inputmode="numeric ? 'numeric' : undefined" v-bind="$attrs" />
+  <input v-else v-model="model" :data-size="size" :data-numeric="numeric ? '' : undefined" :inputmode="numeric ? 'numeric' : undefined" v-bind="$attrs" data-scope="input" data-part="root" />
 </template>
