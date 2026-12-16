@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -473,6 +473,44 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `remove` の絵柄は CSS が描く。中身は空にし、何を外すのかまで分かる名前を `aria-label` で付ける（「外す」だけだと、札が並んだときに区別できない）。
   文言はマークアップ層が決める
 
+### DescriptionList
+
+項目名と値の並び（申請の詳細など）。
+
+```html
+<dl data-scope="description-list" data-part="root">
+  <div data-scope="description-list" data-part="item">
+    <dt data-scope="description-list" data-part="term">部署</dt>
+    <dd data-scope="description-list" data-part="details">営業部</dd>
+  </div>
+</dl>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `dl` |
+| `item` | `div` |
+| `term` | `dt`（項目名） |
+| `details` | `dd`（値） |
+
+使う軸: なし
+
+- **この 4 つの要素は替えない。** `dl` の直下に置けるのは `dt` と `dd` か、それを包む `div` だけで、2 つの書き方は混ぜられない（HTML の決まり）。
+  契約は、必ず `item`（`div`）で包む形にそろえる。`root` の直下に `item` 以外を置かない
+- `item` の中は `term`、`details` の順に 1 つずつ。`div` をさらに重ねない
+- `term` の中に見出し（`h3` など）は置けない（HTML の決まり）。`details` には何を置いてもよい
+- `dd` のブラウザの既定の字下げと、`dl` の上下の余白は CSS が消す
+- 項目名を値の左に置くか上に置くか、項目名の列の幅、区切りの線は、デザインシステムが決める
+
+その部品だけの属性:
+
+| 属性 | 付ける part | 意味 |
+|---|---|---|
+| `data-align` | `item` | 項目名と値の縦のそろえ方。`baseline` / `center`。指定しなければ `baseline`（項目名を、値の 1 行目の文字とそろえる） |
+
+- `center` は、値がアイコンと名前を横に並べた 1 行のときに使う。横に並べた箱の基準線はアイコンで決まるので、`baseline` だと項目名がずれる
+- 項目名を値の上に置くデザインシステムは、`data-align` を無視してよい
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -550,6 +588,8 @@ v5 で足した部品:
 |---|---|
 | `data-kh="tag"` / 子の `data-part` だけ | `data-scope="tag" data-part="root"` / すべての要素に `data-scope="tag"` |
 | Tag の `type` / `remove` | そのまま |
+| `data-kh="description-list"` / 子の `data-part` だけ | `data-scope="description-list" data-part="root"` / すべての要素に `data-scope="description-list"` |
+| DescriptionList の `item` / `term` / `details` と、`item` の `align` | そのまま |
 
 ### hisui
 
@@ -611,6 +651,7 @@ v5 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 |---|---|
 | （Tag は無い） | `data-scope="tag"` の `root` / `type` / `remove` を足す |
 | TagsInput（`data-scope="tags-input"`） | そのまま。Tag とは別のもの |
+| （DescriptionList は無い） | `data-scope="description-list"` の `root` / `item` / `term` / `details` と、`item` の `data-align` を足す |
 
 ## 6. まだ決めていないこと
 

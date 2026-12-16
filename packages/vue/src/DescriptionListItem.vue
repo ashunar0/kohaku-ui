@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** 1 項目。項目名は term か #term スロット、値は既定のスロット（@kohaku/react と同じ） */
+defineOptions({ inheritAttrs: false })
 defineProps<{
   /** 項目名 */
   term?: string
@@ -9,8 +10,8 @@ defineProps<{
 </script>
 
 <template>
-  <div data-part="item" :data-align="align">
-    <dt data-part="term"><slot name="term">{{ term }}</slot></dt>
-    <dd data-part="details"><slot /></dd>
+  <div :data-align="align" v-bind="$attrs" data-scope="description-list" data-part="item">
+    <dt data-scope="description-list" data-part="term"><slot name="term">{{ term }}</slot></dt>
+    <dd data-scope="description-list" data-part="details"><slot /></dd>
   </div>
 </template>

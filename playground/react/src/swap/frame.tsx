@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Breadcrumbs, Button, Card, HStack, Icon, IconButton, Link, Spinner, Stack, Tag, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, HStack, Icon, IconButton, Link, Spinner, Stack, Tag, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -468,6 +468,26 @@ function Page() {
           <Tag>外せない札</Tag>
           <Badge tone="warning">承認待ち</Badge>
         </HStack>
+      </Section>
+
+      <Section title="DescriptionList — 値の折り返し / align=center（アイコンと名前の 1 行）/ Card の中">
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <DescriptionList style={{ maxWidth: "28rem" }}>
+            <DescriptionList.Item term="申請者" align="center"><HStack gap="xs"><SaveIcon size="xl" /><span>山田 太郎</span></HStack></DescriptionList.Item>
+            <DescriptionList.Item term="部署">営業部</DescriptionList.Item>
+            <DescriptionList.Item term="状態"><Badge tone="warning">承認待ち</Badge></DescriptionList.Item>
+            <DescriptionList.Item term="摘要">大阪支社との打ち合わせ（往復）。新幹線の指定席と、新大阪駅から支社までのタクシー代を含む</DescriptionList.Item>
+          </DescriptionList>
+          <Card.Root>
+            <Card.Header><Card.Title>申請内容</Card.Title></Card.Header>
+            <Card.Body>
+              <DescriptionList>
+                <DescriptionList.Item term="申請日">2026/11/10</DescriptionList.Item>
+                <DescriptionList.Item term="科目">交通費</DescriptionList.Item>
+              </DescriptionList>
+            </Card.Body>
+          </Card.Root>
+        </div>
       </Section>
     </div>
   )

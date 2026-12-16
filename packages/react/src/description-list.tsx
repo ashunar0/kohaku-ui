@@ -10,6 +10,9 @@ export type DescriptionListItemProps = Omit<ComponentPropsWithoutRef<"div">, "ch
   align?: "baseline" | "center"
 }
 
+/* data-scope / data-part は props より後ろに置いて残す（docs/contract.md の 1 章） */
+const attrs = (part: string) => ({ "data-scope": "description-list", "data-part": part })
+
 /**
  * 項目名と値の並び（申請の詳細など）。項目名を左の列にそろえ、1 項目 1 行で並べる。
  * 項目名の列の幅は --kh-description-list-term-width（既定 8rem）。
@@ -19,14 +22,14 @@ export type DescriptionListItemProps = Omit<ComponentPropsWithoutRef<"div">, "ch
  *   </DescriptionList>
  */
 export function DescriptionList(props: DescriptionListProps) {
-  return <dl data-kh="description-list" {...props} />
+  return <dl {...props} {...attrs("root")} />
 }
 
 function Item({ term, align, children, ...props }: DescriptionListItemProps) {
   return (
-    <div data-part="item" data-align={align} {...props}>
-      <dt data-part="term">{term}</dt>
-      <dd data-part="details">{children}</dd>
+    <div data-align={align} {...props} {...attrs("item")}>
+      <dt {...attrs("term")}>{term}</dt>
+      <dd {...attrs("details")}>{children}</dd>
     </div>
   )
 }
