@@ -555,6 +555,88 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `indicator` には `aria-hidden="true"` を付け、読み上げない。**状態は、使う側が `body` の中に文字でも書く**（「完了」など）
 - マークアップ層は、`current` の `item` に `aria-current="step"` を付ける。ほかの状態には付けない
 
+### Table（案）
+
+> **これは案。まだ決まっていない。** kohaku も hisui も、この節にはまだ合わせていない。
+> 決まったら「（案）」とこの注記を消し、5 章に読み替えを書く。
+
+行と列に並べたデータ。並べ替えの処理やページ送りは持たず、見た目と表の構造だけを決める。
+
+```html
+<div data-scope="table" data-part="root">
+  <table data-scope="table" data-part="table" aria-label="部署別の経費">
+    <thead data-scope="table" data-part="header">
+      <tr data-scope="table" data-part="row">
+        <th scope="col" data-scope="table" data-part="head">部署</th>
+        <th scope="col" data-scope="table" data-part="head" data-numeric aria-sort="descending">
+          <button type="button" data-scope="table" data-part="sort-trigger">金額</button>
+        </th>
+      </tr>
+    </thead>
+    <tbody data-scope="table" data-part="body">
+      <tr data-scope="table" data-part="row" data-selected>
+        <th scope="row" data-scope="table" data-part="cell">営業部</th>
+        <td data-scope="table" data-part="cell" data-numeric>¥412,300</td>
+      </tr>
+    </tbody>
+    <tfoot data-scope="table" data-part="footer">
+      <tr data-scope="table" data-part="row">
+        <th scope="row" data-scope="table" data-part="cell">合計</th>
+        <td data-scope="table" data-part="cell" data-numeric>¥412,300</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `div`（横にはみ出したときにスクロールする箱） |
+| `table` | `table` |
+| `header` / `body` / `footer` | `thead` / `tbody` / `tfoot`（`footer` は省いてよい） |
+| `row` | `tr` |
+| `head` | `th`（列の見出し。`scope="col"` を付ける） |
+| `cell` | `td`。行の見出しにするセルは `th`（`scope="row"` を付ける） |
+| `sort-trigger` | `button`（並べ替えのボタン。`head` の中に置く。省いてよい） |
+
+使う軸: `data-emphasis`（`outline`）/ `data-size`（`sm` / `md` / `lg`）。どちらも `root` に付ける
+
+- **表の要素は `table` から `td` まで替えない。** `div` と `role` で組むと、読み上げで行と列をたどる操作を自分で作ることになるため
+- `thead` / `tbody` / `tfoot` / `tr` / `th` / `td` にも、ほかの部品と同じく属性を付ける。タグ名で当てる例外は設けない（1 章）。
+  セルの中に別の表を置いても、外側の見た目が混ざらない
+- 行の見出しの `th` は `cell` なので、ほかのセルと同じ見た目にする。ブラウザの既定の太字と中央揃えは CSS が消す
+- マークアップ層の部品は、`className` や `aria-label` などを `root` ではなく `table` に渡す
+- 部品を使わず、上の属性を自分で書いてもよい。`root` の箱を自分で持ちたいとき（仮想スクロールなど）に使う。
+  仮想スクロールの余白にする `tr` には、属性を付けず `aria-hidden="true"` を付ける
+
+その部品だけの属性:
+
+| 属性 | 付ける part | 意味 |
+|---|---|---|
+| `data-numeric` | `head` / `cell` | 金額や件数。右に寄せ、数字の幅をそろえる |
+| `data-align` | `head` / `cell` | 横の揃え。`start` / `center` / `end`。指定しなければ `start` |
+| `data-fit` | `head` / `cell` | 列を中身の幅まで縮め、折り返さない（番号、日付、操作など） |
+| `data-selected` | `body` の `row` | 選択中の行 |
+| `data-empty` | `body` の `row` | 該当なしの行。中の `cell` は 1 つだけで、`colspan` で全部の列をまたぐ。hover の色を付けない |
+| `data-striped` | `root` | 1 行おきに塗る |
+| `data-sticky-header` | `root` | 見出しの行を固定する。高さを決めてスクロールする箱を、`root` の外側に置く |
+| `data-static` | `root` | 行の hover の色を消す |
+
+- **上の 5 つ（`data-numeric` から `data-empty` まで）は、どのデザインシステムも用意する。** 無いと、数字の桁がそろわない、選択中の行が分からないなど、表の意味が伝わりにくくなるため
+- `data-striped` / `data-sticky-header` / `data-static` は、用意しないデザインシステムは無視してよい。無視しても読める
+- 列の幅は契約に入れない。使う側が `head` に `style` などで指定する
+
+**読み上げ**
+
+- 表に名前が要るときは、`table` に `aria-label` か `aria-labelledby` を付ける。`caption` の part は設けない（どちらのデザインシステムにも今は無い）
+- `data-selected` は見た目だけを変える。選択中であることは、行の中のチェックボックスが伝える（`aria-selected` は、ただの表の行には使えない）
+- 操作のボタンだけの列など、見出しを画面に出さない列にも、VisuallyHidden で見出しを置く
+
+**並べ替え**
+
+- 並べ替えの向きは、並べ替えに使っている列の `head` だけに `aria-sort`（`ascending` / `descending`）で付ける。`data-*` では持たない
+- `sort-trigger` の矢印は、CSS が `aria-sort` を見て描く。マークアップには置かない
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
