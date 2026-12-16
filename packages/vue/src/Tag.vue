@@ -5,6 +5,8 @@
  */
 import { computed, useSlots } from "vue"
 
+// data-scope / data-part を残すため、attrs は自分で先に渡す（docs/contract.md の 1 章）
+defineOptions({ inheritAttrs: false })
 const props = defineProps<{
   /** 値の種別（「状態」「取引先」など）。前に小さく出す */
   type?: string
@@ -23,9 +25,9 @@ const label = computed(() => {
 </script>
 
 <template>
-  <span data-kh="tag">
-    <span v-if="type" data-part="type">{{ type }}</span>
+  <span v-bind="$attrs" data-scope="tag" data-part="root">
+    <span v-if="type" data-scope="tag" data-part="type">{{ type }}</span>
     <slot />
-    <button v-if="onRemove" type="button" data-part="remove" :aria-label="label" @click="onRemove" />
+    <button v-if="onRemove" type="button" data-scope="tag" data-part="remove" :aria-label="label" @click="onRemove" />
   </span>
 </template>

@@ -9,15 +9,18 @@ export type TagProps = ComponentPropsWithoutRef<"span"> & {
   removeLabel?: string
 }
 
+/* data-scope / data-part は props より後ろに置いて残す（docs/contract.md の 1 章） */
+const attrs = (part: string) => ({ "data-scope": "tag", "data-part": part })
+
 /** 選んだ値を示す札。外せる。状態を示すだけで外さないものは Badge */
 export function Tag({ type, onRemove, removeLabel, children, ...props }: TagProps) {
   const text = typeof children === "string" || typeof children === "number" ? String(children) : ""
   const label = removeLabel ?? `${type ?? ""}「${text}」を外す`
   return (
-    <span data-kh="tag" {...props}>
-      {type ? <span data-part="type">{type}</span> : null}
+    <span {...props} {...attrs("root")}>
+      {type ? <span {...attrs("type")}>{type}</span> : null}
       {children}
-      {onRemove ? <button type="button" data-part="remove" aria-label={label} onClick={onRemove} /> : null}
+      {onRemove ? <button type="button" aria-label={label} onClick={onRemove} {...attrs("remove")} /> : null}
     </span>
   )
 }

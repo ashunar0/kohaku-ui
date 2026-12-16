@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -447,6 +447,32 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 
 - 「…」の専用の part は契約に入れない。`item` の中に Button（`data-icon`）を置く
 
+### Tag
+
+選んだ値を示す札。絞り込みの条件などに使い、外せる。
+
+```html
+<span data-scope="tag" data-part="root">
+  <span data-scope="tag" data-part="type">状態</span>
+  承認待ち
+  <button type="button" data-scope="tag" data-part="remove" aria-label="状態「承認待ち」を外す"></button>
+</span>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `span` |
+| `type` | `span`（値の種別。省いてよい） |
+| `remove` | `button`（外すボタン。外せないときは省く） |
+
+使う軸: なし
+
+- **Badge とは分ける。** Badge は状態を示すだけで外せず、Tag は選んだ値を示す。どのデザインシステムも、2 つを形で見分けられるようにする。
+  同じ形にすると、表の状態まで外せるように見えるため
+- 入力欄の中で値を足したり消したりする部品（Ark UI の TagsInput）とも別のもの。あちらは `data-scope="tags-input"` で、part の名前も重ならない
+- `remove` の絵柄は CSS が描く。中身は空にし、何を外すのかまで分かる名前を `aria-label` で付ける（「外す」だけだと、札が並んだときに区別できない）。
+  文言はマークアップ層が決める
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -518,6 +544,13 @@ v4 で足した部品:
 | `Breadcrumbs.Item` に直接書いたルーターの Link | `Breadcrumbs.Link asChild` で包む |
 | 区切り（CSS が描く） | そのまま |
 
+v5 で足した部品:
+
+| 今 | 契約 |
+|---|---|
+| `data-kh="tag"` / 子の `data-part` だけ | `data-scope="tag" data-part="root"` / すべての要素に `data-scope="tag"` |
+| Tag の `type` / `remove` | そのまま |
+
 ### hisui
 
 | 今 | 契約 |
@@ -571,6 +604,13 @@ v4 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 | Breadcrumb の `root` / `list` / `item` / `link` / `current-link` | そのまま |
 | 区切りは `separator` を置いたときだけ出る | 隣り合う `item` の間にも CSS が描く。`separator` はそのまま使える |
 | Breadcrumb の `ellipsis` | 契約に無い。hisui だけの part として残してよい |
+
+v5 で足した部品（「今」は hisui の手元の main、f76fd4b の時点）:
+
+| 今 | 契約 |
+|---|---|
+| （Tag は無い） | `data-scope="tag"` の `root` / `type` / `remove` を足す |
+| TagsInput（`data-scope="tags-input"`） | そのまま。Tag とは別のもの |
 
 ## 6. まだ決めていないこと
 

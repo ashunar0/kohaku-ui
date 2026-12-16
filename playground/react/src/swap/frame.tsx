@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Breadcrumbs, Button, Card, HStack, Icon, IconButton, Link, Spinner, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Breadcrumbs, Button, Card, HStack, Icon, IconButton, Link, Spinner, Stack, Tag, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -299,10 +299,10 @@ function Page() {
               <Alert.List><li>姓を入力してください</li><li>利用規約への同意が必要です</li></Alert.List>
             </Alert.Description>
           </Alert.Root>
-          {(["p", "h2"] as const).map((Tag) => (
-            <Alert.Root key={Tag} tone="info">
+          {(["p", "h2"] as const).map((El) => (
+            <Alert.Root key={El} tone="info">
               <Alert.Icon />
-              <Tag data-scope="alert" data-part="title">title を {Tag} に替える</Tag>
+              <El data-scope="alert" data-part="title">title を {El} に替える</El>
               <p data-scope="alert" data-part="description">description を p に替える</p>
             </Alert.Root>
           ))}
@@ -458,6 +458,16 @@ function Page() {
             <Breadcrumbs.Item current>マーケティング部の承認ルート</Breadcrumbs.Item>
           </Breadcrumbs>
         </div>
+      </Section>
+
+      <Section title="Tag — 種別あり / なし、外せる / 外せない（外すボタンの絵は CSS）/ 隣に Badge">
+        <HStack gap="xs" wrap>
+          <Tag type="状態" onRemove={() => {}}>承認待ち</Tag>
+          <Tag onRemove={() => {}}>タクシー</Tag>
+          <Tag type="期間">11/1〜11/30</Tag>
+          <Tag>外せない札</Tag>
+          <Badge tone="warning">承認待ち</Badge>
+        </HStack>
       </Section>
     </div>
   )

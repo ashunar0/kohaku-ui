@@ -2622,3 +2622,14 @@ Windows のコントラスト テーマなど（`forced-colors: active`）。対
   `Breadcrumbs.Item` に `<a>` を直接書いていた箇所は包み直す（Storybook の 1 か所だけだった）
 - 「…」の part（hisui の Ellipsis）は入れない。kohaku は省略せずに改行する。省略が要る画面では Button（アイコンだけ）を置けば足りる
 - 見た目は変えていない
+
+### Tag を契約に入れた（2026-12-16、契約 v5）
+
+- **data-scope は `tag`。** Ark と hisui のどちらにも、この名前の部品は無い。hisui の TagsInput は `tags-input` で、
+  `data-scope` を前方一致や部分一致で当てているセレクタも両方に無いので、混ざらない
+- **軸（tone / emphasis / size）は入れない。** kohaku の Tag は 1 種類だけで、色や大きさを変える場面がまだ無い。
+  色を付けると Badge と見分けにくくもなる。要るようになったら足す
+- **part の名前は `type` と `remove` のまま。** Ark に合わせた `item-delete-trigger` などに替えることもできるが、
+  TagsInput の part と同じ名前になって紛らわしい
+- **「Badge と形で見分けられるようにする」を契約に書いた。** hisui が Tag を作るときに、Badge に × を足しただけの形にしないため（2026-11-12 の判断）
+- props も見た目も変えていない。Storybook の全 165 ストーリーで、明暗とも差は 0

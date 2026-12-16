@@ -27,7 +27,7 @@ Ark UI が出す DOM は React / Vue / Solid / Svelte のどれでも同じな�
 | kohaku 独自 | Button / Badge / Card / Alert / Icon / Group / Affix |
 | Ark に被せる | Field / Fieldset / Input / Textarea / Checkbox / Switch / RadioGroup / Dialog / Select |
 
-Badge / Card / Button / Actions / Stack / Icon は、hisui と共通のマークアップの取り決め（[`docs/contract.md`](docs/contract.md)）に従う。
+Badge / Card / Button など、[`docs/contract.md`](docs/contract.md) の 4 章に載っている部品は、hisui と共通のマークアップの取り決めに従う。
 kohaku が見た目を用意している値は次のとおり。ほかの値は既定の見た目になる。
 
 | | 値 |
