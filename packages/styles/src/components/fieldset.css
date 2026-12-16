@@ -35,7 +35,7 @@
   }
 
   /* 行（Group）を縦に重ねたときの間。住所の「郵便番号…」「町名・番地」など */
-  [data-scope="fieldset"] > [data-kh="group"] + [data-kh="group"] {
+  [data-scope="fieldset"] > [data-scope="group"][data-part="root"] + [data-scope="group"][data-part="root"] {
     margin-top: var(--kh-space-3);
   }
 
@@ -116,12 +116,12 @@
      狭い箱では最小幅を割る欄から次の行に落とす（郵便番号・都道府県は残り、
      市区町村だけが落ちる）。全部を縦に積むと短い欄まで伸びて、入れる長さの
      手がかりが消える。落ちた行の間は Group を重ねたときと同じ 12px */
-  [data-kh="group"]:has(> [data-scope="field"][data-part="root"]) {
+  [data-scope="group"][data-part="root"]:has(> [data-scope="field"][data-part="root"]) {
     align-items: flex-start;
     flex-wrap: wrap;
     row-gap: var(--kh-space-3);
   }
-  [data-kh="group"] > [data-scope="field"][data-part="root"] {
+  [data-scope="group"][data-part="root"] > [data-scope="field"][data-part="root"] {
     flex: 1 1 var(--kh-field-min-width, 8rem);
     min-width: 0;
   }

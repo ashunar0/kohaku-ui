@@ -2,7 +2,7 @@
   /* 入力欄の外に添える単位や文字（歳・年・月・日・円）。Group の中で入力欄の隣に置く。
      枠の内側には置かない（あさひの判断。GOV.UK・Ubie・freee と同じ）。
      読み上げには出さない（aria-hidden）。意味はラベルや aria-label で持たせる */
-  [data-kh="affix"] {
+  [data-scope="affix"][data-part="root"] {
     /* 入力欄と同じ高さの箱の中で中央に置く。Group は Field を含むと上揃えになるため、
        補足文やエラーで Field が伸びても、単位は入力欄の横に留まる */
     display: flex;
@@ -22,7 +22,7 @@
 
   /* 年 [  ] 月 [  ] のように続くとき、単位は前の欄に寄せる。
      Group の gap（8px）に足して、次の欄との間を広げる */
-  [data-kh="group"] > [data-kh="affix"]:not(:last-child) {
+  [data-scope="group"][data-part="root"] > [data-scope="affix"][data-part="root"]:not(:last-child) {
     margin-inline-end: var(--kh-space-2);
   }
 }
