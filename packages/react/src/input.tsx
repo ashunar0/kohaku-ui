@@ -9,7 +9,7 @@ import type { FieldSize } from "./types"
  * icon を渡すと枠の内側の左に置く（検索の虫眼鏡など）。飾りなので読み上げには出さない。
  * numeric は数字だけが入る欄（金額・数量）。右寄せ・等幅数字・数字用の縦位置になり、
  * inputMode を指定しなければ numeric（数字キーボード）にする。
- * Field.Input には data-numeric を直接付ける。
+ * Field.Input にも同じ numeric と size がある。
  * 属性は <input> に流す。
  */
 /* HTML の input には size 属性（表示幅・数値）がある。そのまま交差させると

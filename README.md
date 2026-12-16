@@ -45,6 +45,9 @@ kohaku が見た目を用意している値は次のとおり。ほかの値は�
 | Icon `data-size` | `sm` / `lg` / `xl`。指定がどこにも無ければ 1em |
 | DescriptionList | `item` の `data-align`（`center`）。既定は baseline |
 | Timeline | `item` の `data-state`（`done` / `current` / `rejected` / `waiting`）。既定は waiting |
+| Input / Textarea | `data-size`（`sm` / `lg`。既定は md）、`data-numeric`（Input）。契約の「用意しなくてよいもの」のうち、塗り方と下線だけの形は無し |
+| Field / Fieldset | 入力欄の `data-size` / `data-numeric`、`label` と `legend` の `data-optional`、`legend` の `data-required`、ラベルを横に置く `data-label-position="side"` |
+| Group | `data-size`（`sm` / `lg`）/ `data-attached` |
 | Table | `head` / `cell` の `data-numeric` / `data-fit` / `data-align`（`center` / `end`）、`row` の `data-selected` / `data-empty`。契約の「用意しなくてよいもの」は無し |
 
 `@kohaku/react` / `@kohaku/vue` は、CSS が用意していない値も含めて契約の値をすべて受けて属性に出す。
@@ -142,6 +145,23 @@ import { Button, Dialog } from "@kohaku/vue"
 ```
 
 `.vue` のまま配っているので、利用側の Vite（`@vitejs/plugin-vue`）でコンパイルされる。
+
+### React も Vue も使わない HTML
+
+契約（[`docs/contract.md`](docs/contract.md) の 4 章）の `data-scope` と `data-part` を自分で書けば、部品を使ったときと同じ見た目になる。
+入力欄では、`id` の結び付けと状態の属性も自分で書く。
+
+```html
+<div data-scope="field" data-part="root" data-invalid>
+  <label data-scope="field" data-part="label" for="email">メールアドレス</label>
+  <input data-scope="field" data-part="input" id="email" type="email" aria-invalid="true" aria-describedby="email-error email-help">
+  <span data-scope="field" data-part="helper-text" id="email-help">会社のメールアドレス</span>
+  <span data-scope="field" data-part="error-text" id="email-error">メールアドレスの形式で入力してください</span>
+</div>
+```
+
+エラーは入力欄の `aria-invalid="true"`、無効は `disabled`、読み取り専用は `readonly` で表す。
+無効のときにラベルと補足文も薄くするには、`root` に `data-disabled` を付ける。
 
 ## トークン
 

@@ -172,15 +172,15 @@ export function SignupPage() {
                   <Fieldset.Legend data-required>生年月日</Fieldset.Legend>
                   <Group>
                     <Field.Root required invalid={!!err("birthYear")} id="birthYear" style={{ flex: "0 0 5rem" }}>
-                      <Field.Input data-numeric="" inputMode="numeric" autoComplete="bday-year" aria-label="年" {...bind("birthYear")} />
+                      <Field.Input numeric autoComplete="bday-year" aria-label="年" {...bind("birthYear")} />
                     </Field.Root>
                     <Affix>年</Affix>
                     <Field.Root required invalid={!!err("birthMonth")} id="birthMonth" style={{ flex: "0 0 3.5rem" }}>
-                      <Field.Input data-numeric="" inputMode="numeric" autoComplete="bday-month" aria-label="月" {...bind("birthMonth")} />
+                      <Field.Input numeric autoComplete="bday-month" aria-label="月" {...bind("birthMonth")} />
                     </Field.Root>
                     <Affix>月</Affix>
                     <Field.Root required invalid={!!err("birthDay")} id="birthDay" style={{ flex: "0 0 3.5rem" }}>
-                      <Field.Input data-numeric="" inputMode="numeric" autoComplete="bday-day" aria-label="日" {...bind("birthDay")} />
+                      <Field.Input numeric autoComplete="bday-day" aria-label="日" {...bind("birthDay")} />
                     </Field.Root>
                     <Affix>日</Affix>
                   </Group>

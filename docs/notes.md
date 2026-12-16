@@ -117,6 +117,7 @@ kohaku のルールは「Ark にあるものは Ark の属性を狙う」なの�
 
 → CSS は `[data-scope="field"][data-part="label"]` を第一に狙い、
    Ark を使わない素の HTML 用に `data-kh="label"` を併記する。
+   （2026-12-16 に併記をやめた。Ark と同じ属性を書けば同じ見た目になるので、別の名前は要らない）
 
 **新しいコンポーネントを作る前に、Ark の一覧に無いか確認する。**
 
@@ -2703,3 +2704,32 @@ React と Vue は 3 ブラウザで DOM・computed style・矩形が同じ（Che
 
 確認ページの hisui 側（f76fd4b の table.css）: 表の形、行の線、見出し、合計の行は当たる。数字の右揃え、中央揃え、選択中の行、該当なしの行、
 行の見出しには指定がまだ無い（5 章の hisui の表）。
+
+### 入力欄まわりを契約に入れた（2026-12-16、契約 v7）
+
+Input / Textarea / Field / Fieldset / Group / Affix を `data-scope` に移した。`data-kh` はこれで無くなった。
+
+- **Field は Ark のまま残す**（あさひが決めた）。hisui は自前の Field に替えたが、part の名前は `select-control` を除いて Ark と同じだった。
+  離さなくても差し替えられるので、id と状態の受け渡しを自分で持つ理由が無い
+- **入力欄の状態は `aria-invalid` などの標準の属性で見る。** `data-invalid` を付けないマークアップ層（hisui）では、エラーの赤い枠が出なかった
+- **読み取り専用の点線の枠を `select` に当てない。** HTML の `readonly` は `select` に効かない。Ark の Vue 版は偽でも `readonly="false"` を付けるので、
+  当てると、ふつうの状態でも点線になる
+- **エラー文も `aria-describedby` で指す。** Ark は `aria-errormessage` だけで指すが、対応していない読み上げソフトがある。
+  両方で指すと 2 回読まれうるので、`aria-errormessage` は消す
+- **直すのは Field.Root が配る値だけ。** 入力欄を 1 つずつ直さなくても、Ark の部品は同じ値を読む。Ark の `RootProvider` に、エラー文の id を足した値を渡している。
+  ただし Ark の部品は、直接渡した `aria-describedby`（空でも）で Field の分を上書きするので、kohaku の部品の中では両方をつなげて渡す
+- **Select と FileUpload は、操作するボタンにも説明を付ける。** Ark は送信用の隠れた要素にだけ付けていて、フォーカスしても補足文が読まれなかった。
+  Checkbox と React の Switch は、空の値で上書きして補足文が消えていた
+- **`select-control` は `display: contents`。** kohaku の矢印は `select` の背景に描くので、箱に見た目は要らない。
+  箱として並べると、`Field.Select` に書いた幅や、Group の中での並び方が変わる
+- **Group は Stack や Actions と同じく、文字組みを持たない。** 中の部品が、Group の外に置いたときと同じ見た目になる。
+  変わったのは Group の外側で大きさを決めていた lg だけで、字送りが 0.28 → 0.32px、単位の幅が 0.05px 広がる
+- **RadioGroup は Field でなく Fieldset に置く。** Ark の RadioGroup は Field を見ないので、Field に入れると名前も説明も付かない
+- **Field と Fieldset の root にも文字サイズを持たせた。** 無いと、base.css を読まないページで字送りが 16px を基準に決まり、0.28px のはずが 0.32px になる（Table と同じ）。
+  そのページでは、Field の中に利用側が置いた素の文字が 16px から 14px になる。base.css を読むページでは変わらない
+- **Fieldset の無効は `disabled` で見る。** `data-disabled` を付けないマークアップ層（hisui）では、legend が薄くならなかった
+
+確かめたこと: Storybook の全 165 ストーリー（通常と強制配色）と examples の画面で、明暗とも、見た目の差は上の lg の字送りだけ（アイコン付きの入力欄の lg も同じ 0.04px）。
+アクセシビリティツリーでは、エラー文と補足文が入力欄の説明として出て、エラーが消えると説明からも消える（React と Vue、PasswordInput・DatePicker・Select・Checkbox・Switch・FileUpload も同じ）。
+kohaku と hisui のどちらのマークアップに、どちらの CSS を当てても、Field・Fieldset・単独の入力欄の見た目はマークアップの違いで変わらない（Chromium・Firefox・WebKit の明暗）。
+実機の読み上げソフトでは確かめていない。

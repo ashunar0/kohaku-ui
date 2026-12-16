@@ -127,7 +127,7 @@ export function NewExpensePage() {
           <Field.Root required invalid={!!errors.amount} id="amount">
             <Field.Label>金額<Field.RequiredIndicator /></Field.Label>
             <Group>
-              <Field.Input data-numeric="" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.currentTarget.value)} style={{ width: "12rem" }} />
+              <Field.Input numeric value={amount} onChange={(e) => setAmount(e.currentTarget.value)} style={{ width: "12rem" }} />
               <Affix>円</Affix>
             </Group>
             <Field.ErrorText>{errors.amount}</Field.ErrorText>

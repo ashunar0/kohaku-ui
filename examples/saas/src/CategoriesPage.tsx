@@ -174,7 +174,7 @@ function Add({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange: (open
             <Field.Root>
               <Field.Label data-optional>上限額（1 件あたり）</Field.Label>
               <Group>
-                <Field.Input data-numeric="" inputMode="numeric" value={limit} onChange={(e) => setLimit(e.currentTarget.value)} style={{ width: "12rem" }} />
+                <Field.Input numeric value={limit} onChange={(e) => setLimit(e.currentTarget.value)} style={{ width: "12rem" }} />
                 <Affix>円</Affix>
               </Group>
             </Field.Root>

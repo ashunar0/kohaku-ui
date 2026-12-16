@@ -64,7 +64,7 @@ export const WithIcon: Story = {
 /**
  * 数字だけが入る欄（金額・数量）は numeric。表の numeric と同じく右寄せ・等幅数字にし、
  * 縦位置を数字に合わせる（和文用の補正のままだと 1px 下に出る）。inputMode は numeric になる。
- * Field.Input には `data-numeric` を直接付ける
+ * Field.Input も同じ
  */
 export const Numeric: Story = {
   render: () => (
@@ -76,7 +76,7 @@ export const Numeric: Story = {
       <Field.Root>
         <Field.Label>数量</Field.Label>
         <Group>
-          <Field.Input data-numeric="" inputMode="numeric" defaultValue="3" style={{ width: "5rem" }} />
+          <Field.Input numeric defaultValue="3" style={{ width: "5rem" }} />
           <Affix>個</Affix>
         </Group>
       </Field.Root>

@@ -5,6 +5,8 @@
   [data-scope="field"][data-part="root"] {
     display: flex;
     flex-direction: column;
+    /* 起点の部品なので文字サイズを持つ。無いと、base.css を読まないページで字送りが 16px を基準に決まる */
+    font-size: var(--kh-text-md);
   }
 
   /* ---- label ------------------------------------------------------------ */

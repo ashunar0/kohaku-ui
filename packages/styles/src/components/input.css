@@ -149,6 +149,7 @@
   [data-scope="input"][data-part="control"] {
     position: relative;
     display: block;
+    font-size: var(--kh-field-font-size, var(--kh-text-md));
     /* 入力欄の中の文字は、ページ上の位置の端数しだいで 1px 上下する（外に描くアイコンは
        動かない）。箱ごと 1 枚のレイヤーにして同じ基準で描かせる（DatePicker と同じ） */
     will-change: transform;

@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, HStack, Icon, IconButton, Link, Spinner, Stack, Table, Tag, Timeline, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Affix, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, Field, Fieldset, Group, HStack, Icon, IconButton, Input, Link, Spinner, Stack, Table, Tag, Textarea, Timeline, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -30,6 +30,10 @@ const themes = {
       await import("./hisui/stack/stack.css")
       await import("./hisui/icon/icon.css")
       await import("./hisui/table/table.css")
+      await import("./hisui/input/input.css")
+      await import("./hisui/textarea/textarea.css")
+      await import("./hisui/field/field.css")
+      await import("./hisui/fieldset/fieldset.css")
     },
     set: (dark: boolean) => document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"),
     page: { background: "var(--hs-color-canvas)", color: "var(--hs-color-fg)" },
@@ -565,6 +569,59 @@ function Page() {
               </Table.Row>
             </Table.Body>
           </Table.Root>
+        </div>
+      </Section>
+
+      <Section title="Input / Textarea — 通常・エラー・無効・読み取り専用 / 大きさ / numeric・アイコン">
+        <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(2, minmax(0, 1fr))", alignItems: "start" }}>
+          <Input aria-label="通常" placeholder="例：山田 太郎" />
+          <Input aria-label="エラー" aria-invalid defaultValue="山田" />
+          <Input aria-label="無効" disabled defaultValue="山田 太郎" />
+          <Input aria-label="読み取り専用" readOnly defaultValue="山田 太郎" />
+          <Input aria-label="sm" size="sm" defaultValue="sm" />
+          <Input aria-label="lg" size="lg" defaultValue="lg" />
+          <Input aria-label="金額" numeric defaultValue="12,800" />
+          <Input aria-label="検索" type="search" icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>} placeholder="検索" />
+          <Textarea aria-label="備考" defaultValue="備考" />
+          <Textarea aria-label="備考（エラー）" aria-invalid defaultValue="備考" />
+        </div>
+      </Section>
+
+      <Section title="Field — 必須・エラー・無効・読み取り専用 / textarea / select / 任意">
+        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(2, minmax(0, 1fr))", alignItems: "start" }}>
+          <Field.Root required>
+            <Field.Label>氏名<Field.RequiredIndicator /></Field.Label>
+            <Field.Input placeholder="例：山田 太郎" />
+            <Field.HelperText>戸籍上の氏名</Field.HelperText>
+          </Field.Root>
+          <Field.Root required invalid>
+            <Field.Label>メールアドレス<Field.RequiredIndicator /></Field.Label>
+            <Field.Input defaultValue="yamada" />
+            <Field.HelperText>会社のメールアドレス</Field.HelperText>
+            <Field.ErrorText>メールアドレスの形式で入力してください</Field.ErrorText>
+          </Field.Root>
+          <Field.Root disabled><Field.Label>社員番号</Field.Label><Field.Input defaultValue="1043" /><Field.HelperText>変更できません</Field.HelperText></Field.Root>
+          <Field.Root readOnly><Field.Label>部署</Field.Label><Field.Input defaultValue="営業部" /></Field.Root>
+          <Field.Root><Field.Label data-optional>備考</Field.Label><Field.Textarea defaultValue="備考" /></Field.Root>
+          <Field.Root invalid><Field.Label>都道府県</Field.Label><Field.Select><option>東京都</option></Field.Select><Field.ErrorText>選択してください</Field.ErrorText></Field.Root>
+        </div>
+      </Section>
+
+      <Section title="Fieldset / Group / Affix — 束ねた問い / 単位 / 連結">
+        <div style={{ display: "grid", gap: 16 }}>
+          <Fieldset.Root invalid>
+            <Fieldset.Legend data-required>生年月日</Fieldset.Legend>
+            <Group>
+              <Field.Root style={{ flex: "0 0 5rem" }}><Field.Input numeric aria-label="年" defaultValue="1990" /></Field.Root>
+              <Affix>年</Affix>
+              <Field.Root style={{ flex: "0 0 4rem" }}><Field.Input numeric aria-label="月" defaultValue="4" /></Field.Root>
+              <Affix>月</Affix>
+            </Group>
+            <Fieldset.HelperText>西暦で入力してください</Fieldset.HelperText>
+            <Fieldset.ErrorText>日を入力してください</Fieldset.ErrorText>
+          </Fieldset.Root>
+          <Group><Input numeric aria-label="金額" defaultValue="12,800" style={{ width: 160 }} /><Affix>円</Affix></Group>
+          <Group attached size="sm"><Input aria-label="申請を検索" placeholder="申請を検索" /><Button emphasis="outline">検索</Button></Group>
         </div>
       </Section>
     </div>

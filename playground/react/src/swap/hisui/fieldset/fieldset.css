@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Fieldset — root（<fieldset>） / legend（<legend>） / helper-text / error-text
+
+   無効の状態は、標準の disabled 属性で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="fieldset"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 4);
+    margin: 0;
+    padding: calc(var(--hs-spacing) * 4);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+  }
+  /* :disabled は、無効の Fieldset の中にある Fieldset にも当たって二重に薄くなるので、属性で見る */
+  [data-scope="fieldset"][data-part="root"][disabled] {
+    opacity: 0.6;
+  }
+
+  [data-scope="fieldset"][data-part="legend"] {
+    padding: 0 var(--hs-spacing);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-semibold);
+    letter-spacing: -0.025em;
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="fieldset"]:is([data-part="helper-text"], [data-part="error-text"]) {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+  }
+  [data-scope="fieldset"][data-part="helper-text"] {
+    margin-top: calc(var(--hs-spacing) * -2);
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="fieldset"][data-part="error-text"] {
+    color: var(--hs-color-danger-fg);
+  }
+}

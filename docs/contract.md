@@ -10,7 +10,8 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList / Timeline、v6 で Table を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList / Timeline、v6 で Table、v7 で Input / Textarea / Field / Fieldset / Group / Affix を足した。
+Field と Fieldset は id と状態を中の入力欄に配る。ほかは振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -87,7 +88,7 @@ v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、
 
 - 文の中に置く部品（Icon、Link など）は、文字サイズを自分で持たない。周りの文字の大きさに合わせるため。
   Link は文字を持つので、書体と行間も持たない。持つと、文の途中で字が変わり、その行だけ高くなる
-- 並べるための箱（Stack、Actions）は、文字組みを持たない。自分では文字を持たず、中身の大きさは中身か周りが決めるため。
+- 並べるための箱（Stack、Actions、Group）は、文字組みを持たない。自分では文字を持たず、中身の大きさは中身か周りが決めるため。
   たとえば 12px の補足の中に置いた Stack が、16px に変わらないようにする
 
 - reset と base（ページ全体に効く CSS）は契約に含めない。入れるかどうかはページが決める
@@ -648,12 +649,9 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - 矢印は、CSS が `aria-sort` を見て描く。マークアップには置かない
 - `data-*` は用意していなくても表が読めるが、`sort-trigger` はブラウザの既定のボタンで表示される。差し替える画面で使うなら、両方に用意する
 
-### 入力欄まわり（案）
+### 入力欄の共通の決まり
 
-> **この節は案。まだ決まっていない。** 対象は Input / Textarea / Field / Fieldset / Group / Affix。
-> 決まったら部品ごとの節に分け、「（案）」とこの注記を消して、5 章に読み替えを書く。
-
-**共通の決まり**
+Input / Textarea / Field / Fieldset と、Ark UI の入力の部品に共通する決まり。
 
 - **Field の中の入力欄は `data-scope="field"`、単独の入力欄は `data-scope="input"` / `"textarea"`。** 名前は分けるが、見た目は同じにする。
   CSS は両方を `:is()` で並べて、1 か所で当てる
@@ -664,14 +662,14 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 |---|---|---|
 | エラー | `aria-invalid="true"` | `data-invalid` |
 | 無効 | `disabled` | `data-disabled` |
-| 読み取り専用 | `readonly` | `data-readonly` |
+| 読み取り専用 | `readonly`（`select` には無い） | `data-readonly` |
 | 必須 | `required` | なし |
 | フォーカス | `:focus-visible` など | なし |
 
 - ラベルや補足文の見た目を状態で変えるときは、`root` の属性を見る
 - 読み取り専用の見た目を変えるかどうかは、デザインシステムが決める
 
-#### Input / Textarea
+### Input / Textarea
 
 Field を使わず、単独で置く入力欄（検索など）。名前は `aria-label` などで付ける。
 
@@ -697,7 +695,7 @@ Field を使わず、単独で置く入力欄（検索など）。名前は `ari
 - **`root` は、いつも入力欄そのもの。** アイコンがあるときは `root` が一番外側ではなくなるが、アイコンの有無で入力欄の part が変わらないほうを選ぶ
 - `data-numeric` は、金額や数量だけを入れる欄。右に寄せ、数字の幅をそろえる（Table と同じ名前）
 
-#### Field
+### Field
 
 ラベル、入力欄、補足文、エラー文の組。入力欄 1 つにつき 1 つ置く。
 
@@ -716,7 +714,7 @@ Field を使わず、単独で置く入力欄（検索など）。名前は `ari
 | `label` | `label` |
 | `required-indicator` | `span`（`aria-hidden="true"`。必須のときだけ置く） |
 | `input` / `textarea` | `input` / `textarea` |
-| `select-control` | `div`（`select` を囲む。矢印は CSS がここに描く） |
+| `select-control` | `div`（`select` を囲む。矢印を箱に描くデザインシステムのためのもの） |
 | `select` | `select` |
 | `helper-text` | `span` |
 | `error-text` | `span`（エラーのときだけ置く） |
@@ -725,12 +723,15 @@ Field を使わず、単独で置く入力欄（検索など）。名前は `ari
 
 - **part の名前は Ark UI の Field と同じ。** `select-control` だけは Ark に無いので、マークアップ層が足す
 - `label` の `for` と入力欄の `id` を結び付ける。id の形はマークアップ層が決める
-- 入力欄の `aria-describedby` は、補足文と、表示中のエラー文の両方を指す。`aria-errormessage` は対応していない読み上げソフトがあるので、それだけに頼らない
+- **入力欄の `aria-describedby` は、表示中のエラー文と補足文の両方を、この順で指す。** 置いていないものは指さない。
+  `aria-errormessage` は使わない。対応していない読み上げソフトがあり、両方で指すと 2 回読まれうるため
 - `required-indicator` の中身は `*`。見た目の文言はデザインシステムが替えてよい（kohaku は「必須」と描く）
 - `label` に `data-optional` を付けると「任意」の印を出す。必須の欄には付けない
-- PasswordInput など、ほかの入力の部品を Field の中に置くときも、`id`、状態、`aria-describedby` を同じように渡す
+- ほかの入力の部品（PasswordInput、Select、Checkbox など）を Field の中に置くときも、`id`、状態、`aria-describedby` を同じように渡す。
+  `aria-describedby` は、送信用の隠れた要素だけでなく、実際に操作する要素（Select や FileUpload ではボタン）に付ける
+- RadioGroup は Field ではなく Fieldset の中に置く。問いの名前は `legend` が持つ
 
-#### Fieldset
+### Fieldset
 
 複数の Field を 1 つの問いとして束ねる（氏名の姓と名など）。
 
@@ -742,7 +743,7 @@ Field を使わず、単独で置く入力欄（検索など）。名前は `ari
 
 - CSS は、無効を `[disabled]` で見る（`:disabled` は、無効な Fieldset の中の Fieldset にも当たる）
 
-#### Group / Affix
+### Group / Affix
 
 入力欄とボタン、入力欄と単位を、横に並べる箱。
 
@@ -773,7 +774,7 @@ Field を使わず、単独で置く入力欄（検索など）。名前は `ari
 - Affix は入力欄の枠の外に置く。読み上げないので、単位の意味はラベルか `aria-label` に書く
 - Affix を Group の part にしないのは、Group の外でも使えるようにするため
 
-#### ほかの入力の部品
+### ほかの入力の部品
 
 Select / DatePicker / PasswordInput / FileUpload / Checkbox / RadioGroup / Switch の `data-scope` と `data-part` は、Ark UI の名前を使う。
 DatePicker の範囲指定で、2 つの入力欄の間に置く「〜」は Ark に無いので、次の part を足す。
@@ -782,7 +783,7 @@ DatePicker の範囲指定で、2 つの入力欄の間に置く「〜」は Ark
 <span data-scope="date-picker" data-part="range-separator" aria-hidden="true">〜</span>
 ```
 
-#### 用意しなくてよいもの
+#### 用意しなくてよいもの（入力欄まわり）
 
 | 属性 | 付ける場所 | 意味 |
 |---|---|---|
@@ -887,6 +888,21 @@ v6 で足した部品:
 | `data-numeric` / `data-fit` / `data-align` | `Table.Head` などの `numeric` / `fit` / `align`。属性の名前はそのまま |
 | `data-selected` / `data-empty` | `Table.Row` の `selected` / `empty`。属性の名前はそのまま |
 
+v7 で足した部品:
+
+| 今 | 契約 |
+|---|---|
+| `data-kh="input"` / `data-kh="textarea"` | `data-scope="input"` / `"textarea"` の `root` |
+| `data-kh="input-icon"` / 中の `data-part="icon"` | `data-scope="input"` の `control` / `icon` |
+| `data-kh="group"` / `data-kh="affix"` | `data-scope="group"` / `"affix"` の `root` |
+| 素の HTML 用の `data-kh="field"` / `"label"` / `"help"` / `"error"` | `data-scope="field"` の `root` / `label` / `helper-text` / `error-text` |
+| `data-kh="date-range-sep"` | `data-scope="date-picker" data-part="range-separator"` |
+| CSS が見ていた入力欄の `data-invalid` | `aria-invalid="true"` |
+| `Field.Input` に直接付けた `data-numeric` と `inputMode` | そのまま使える。`numeric` でもよい |
+| （なし） | `Field.Input` / `Field.Textarea` / `Field.Select` の `size` |
+| `Field.Select` の `select` だけ | `select-control` で囲む |
+| `aria-errormessage` | 無くす。エラー文も `aria-describedby` で指す |
+
 ### hisui
 
 | 今 | 契約 |
@@ -960,15 +976,25 @@ v6 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 | （行の見出しは無い。`cell` を `th` にすると、太字で中央揃えになる） | `cell` の `th` も、ほかのセルと同じ見た目にする |
 | Head に `scope` が付かない | `scope="col"` を付ける |
 
+v7 で足した部品（「今」は hisui の手元の main、f76fd4b の時点）:
+
+| 今 | 契約 |
+|---|---|
+| Input / Textarea / Field / Fieldset の part と状態、Field の `select-control`、`data-emphasis` / `data-size` / `data-flushed` | そのまま |
+| 補足文やエラー文を置いていなくても、`aria-describedby` がその id を指す | 置いたものだけを指す |
+| （なし） | `data-numeric` を足す |
+| （アイコン付きの入力欄は無い） | `data-scope="input"` の `control` / `icon` を足す |
+| （Group と Affix は無い） | `data-scope="group"` / `"affix"` の `root` と、`group` の `data-attached` / `data-size` を足す |
+| （なし） | `label` と `legend` の `data-optional`、`legend` の `data-required` に印を描く |
+| （DatePicker の範囲の区切りは無い） | `data-scope="date-picker" data-part="range-separator"` を足す |
+
 ## 6. まだ決めていないこと
 
 - **Tailwind に流すトークンの名前。** 差し替えたあとも利用側の Tailwind の指定（`bg-surface` など）が
   そのまま使えるように、共通の名前をそろえたい。今は fg / surface / border あたりが両方にある
 - **Ark UI に被せる部品の扱い。** `data-scope` と `data-part` は Ark が出すので決まっているが、
   `data-tone` などの軸を Ark の部品にどう渡すか。
-  入力欄まわりの案は 4 章の「入力欄まわり（案）」に書いた（Ark の名前をそのまま使い、状態は標準の属性で見る）
+  入力欄まわりは v7 で決めた（Ark の名前をそのまま使い、軸は Ark の部品に属性として足す）。Dialog や Tabs などは残っている。
   あわせて、`asChild` で契約の部品を渡したときに Ark の `data-scope` / `data-part` が消える件（1 章の暫定の決まり）。
   Ark が自分の部品を `data-part` で探す場面があると、動かなくなるおそれがある
 - **この文書の置き場所。** kohaku にも hisui にも属さないので、いずれ別の場所に移す
-- **Group（入力欄とボタンをくっつける箱）。** 入力欄（Ark の Field）の扱いを決めるときに一緒に入れる。
-  4 章の「入力欄まわり（案）」に案を書いた

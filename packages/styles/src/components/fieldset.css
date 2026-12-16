@@ -9,6 +9,8 @@
     margin: 0;
     padding: 0;
     border: 0;
+    /* 起点の部品なので文字サイズを持つ。無いと、base.css を読まないページで字送りが 16px を基準に決まる */
+    font-size: var(--kh-text-md);
   }
 
   /* legend は Field のラベルと同じ見た目。グループ全体のラベルなので */
@@ -60,7 +62,7 @@
 
   /* 中の Field は Ark 上 disabled を知らない（input は fieldset の disabled で無効になる）
      ので、ラベルもここで落とす */
-  [data-scope="fieldset"][data-part="root"][data-disabled] :is([data-part="legend"], [data-part="label"], [data-part="helper-text"]) {
+  [data-scope="fieldset"][data-part="root"][disabled] :is([data-part="legend"], [data-part="label"], [data-part="helper-text"]) {
     color: var(--kh-color-fg-faint);
   }
 

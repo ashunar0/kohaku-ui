@@ -3,7 +3,8 @@ import { Field } from "@kohaku/react"
 
 /**
  * Ark の Field。label と入力欄の紐付け、invalid / disabled の伝播を Ark がやる。
- * kohaku は `[data-scope="field"][data-part="..."]` に CSS を当てるだけ。
+ * kohaku は `[data-scope="field"][data-part="..."]` に CSS を当て、エラー文も補足文と一緒に
+ * 入力欄の説明（aria-describedby）にする。
  */
 const meta = {
   title: "Form/Field",
@@ -194,4 +195,19 @@ export const LabelSideNarrow: Story = {
       </div>
     )
   },
+}
+
+/** 高さは単独の Input / Textarea と同じ 3 段。指定がなければ md。Group の size でまとめて変えてもよい */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", maxWidth: "20rem" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <div key={size} style={{ display: "grid", gap: "0.5rem" }}>
+          <Field.Root><Field.Label>{size}</Field.Label><Field.Input size={size} defaultValue="山田 太郎" /></Field.Root>
+          <Field.Root><Field.Select size={size} aria-label={`${size} の都道府県`} defaultValue="東京都"><option>東京都</option><option>大阪府</option></Field.Select></Field.Root>
+          <Field.Root><Field.Textarea size={size} aria-label={`${size} の備考`} defaultValue="備考" /></Field.Root>
+        </div>
+      ))}
+    </div>
+  ),
 }

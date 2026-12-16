@@ -9,9 +9,9 @@
    ========================================================================== */
 
 @layer kohaku {
-  :where([data-kh], [data-scope]),
-  :where([data-kh], [data-scope])::before,
-  :where([data-kh], [data-scope])::after {
+  :where([data-scope]),
+  :where([data-scope])::before,
+  :where([data-scope])::after {
     box-sizing: border-box;
   }
 
@@ -19,7 +19,7 @@
      - button / input などはブラウザ既定のフォントで継承が切れる
      - 既存 CSS の `* { font-family: … }` は継承より強い
      ので明示する */
-  :where([data-kh], [data-scope]) {
+  :where([data-scope]) {
     font: inherit;
     font-feature-settings: inherit;
     letter-spacing: inherit;
@@ -34,8 +34,8 @@
      自分では文字を持たないため。12px の補足の中に置いた Stack が kohaku の行間に変わらないようにし、
      Stack の中の Badge などは、Stack の外と同じく起点として文字組みを始める。
      Link も同じ扱い。文の中に置くので、書体と行間を変えると、そこだけ字が変わり行も広がる */
-  :where(:is([data-kh], [data-scope]):not([data-scope="stack"], [data-scope="actions"], [data-scope="group"], [data-scope="link"])):where(
-      :not(:is([data-kh], [data-scope]):not([data-scope="stack"], [data-scope="actions"], [data-scope="group"], [data-scope="link"]) *)
+  :where([data-scope]:not([data-scope="stack"], [data-scope="actions"], [data-scope="group"], [data-scope="link"])):where(
+      :not([data-scope]:not([data-scope="stack"], [data-scope="actions"], [data-scope="group"], [data-scope="link"]) *)
     ) {
     font-family: var(--kh-font-sans);
     font-feature-settings: var(--kh-font-feature);
@@ -51,7 +51,7 @@
      - mask で描く絵柄（background: currentColor）と、影で描く輪が消える
      - 透明な枠線が見えるようになる */
   @media (forced-colors: active) {
-    :where([data-kh], [data-scope]) {
+    :where([data-scope]) {
       forced-color-adjust: none;
     }
     /* 利用側の中身を入れる部品では、直下の利用側の要素から先を自動の置き換えに戻す。
@@ -67,12 +67,12 @@
         [data-scope="timeline"][data-part="body"],
         [data-scope="table"]:is([data-part="head"], [data-part="cell"]),
         [data-scope="group"]
-      ) > :where(:not([data-kh], [data-scope], [data-part], svg)) {
+      ) > :where(:not([data-scope], [data-part], svg)) {
       forced-color-adjust: auto;
     }
 
     /* 押せないもの。薄くする（opacity）代わりに GrayText で描く */
-    :where([data-kh], [data-scope]):is(:disabled, [data-disabled], [aria-disabled="true"]:not([data-loading])) {
+    :where([data-scope]):is(:disabled, [data-disabled], [aria-disabled="true"]:not([data-loading])) {
       opacity: 1 !important;
       --kh-color-fg:            GrayText;
       --kh-color-fg-body:       GrayText;
