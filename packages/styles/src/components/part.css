@@ -64,7 +64,8 @@
         [data-scope="tabs"][data-part="content"], [data-scope="steps"][data-part="content"],
         [data-scope="collapsible"][data-part="content"],
         [data-scope="description-list"]:is([data-part="term"], [data-part="details"]),
-        [data-kh="table"], [data-kh="timeline-item"], [data-kh="group"]
+        [data-scope="timeline"][data-part="body"],
+        [data-kh="table"], [data-kh="group"]
       ) > :where(:not([data-kh], [data-scope], [data-part], svg)) {
       forced-color-adjust: auto;
     }

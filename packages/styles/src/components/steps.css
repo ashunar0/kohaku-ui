@@ -1,7 +1,7 @@
 @layer kohaku {
   /* Ark の steps。入力を段階に分けて進める画面の、上に置く段階の表示（取り込み・初期設定など）。
      root / list / item / trigger / indicator / separator / content。list は tablist、trigger は tab。
-     表示するだけの経路（承認経路など）は kohaku の Timeline（[data-kh="timeline"]）を使う。
+     表示するだけの経路（承認経路など）は kohaku の Timeline（[data-scope="timeline"]）を使う。
 
      形は freee Vibes の Stepper（Ark の Steps と同じもの）にそろえた: 番号の丸の下に段階名、丸どうしを線でつなぐ。
      段階は同じ幅に割り、丸と名前はその真ん中に置く。済んだ段階・いまの段階は accent。

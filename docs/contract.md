@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner、v4 で Link / Breadcrumb、v5 で Tag / DescriptionList / Timeline を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -32,7 +32,8 @@ v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、
   例: `[data-scope="card"][data-divided] > [data-scope="card"][data-part="header"]`。
   root の属性を子に写すと、マークアップ層の仕事が増えるため
   root で CSS 変数を宣言し、子がそれを読む形（継承）でもよい。入れ子の部品で外側の状態が
-  漏れないよう、変数は root ごとに宣言し直す
+  漏れないよう、変数は root ごとに宣言し直す。
+  root でない part が状態を持つとき（Timeline の `item`）も同じ
 - **契約に入っている部品どうしなら、直下の結合子で指してよい。**
   例: `[data-scope="card"][data-part="footer"] > [data-scope="actions"]`。指す相手が契約にあれば、差し替えても両方に当たる
 - **Ark の部品に `asChild` で契約の部品を渡したときは、契約の部品の `data-scope` / `data-part` を残す。**
@@ -511,6 +512,49 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 - `center` は、値がアイコンと名前を横に並べた 1 行のときに使う。横に並べた箱の基準線はアイコンで決まるので、`baseline` だと項目名がずれる
 - 項目名を値の上に置くデザインシステムは、`data-align` を無視してよい
 
+### Timeline
+
+決まった順番で進む段階と、いまどこまで進んだか（承認経路など）。表示するだけで、操作は無い。
+
+```html
+<ol data-scope="timeline" data-part="root">
+  <li data-scope="timeline" data-part="item" data-state="done">
+    <span data-scope="timeline" data-part="indicator" aria-hidden="true"></span>
+    <div data-scope="timeline" data-part="body">申請（完了）</div>
+  </li>
+  <li data-scope="timeline" data-part="item" data-state="current" aria-current="step">
+    <span data-scope="timeline" data-part="indicator" aria-hidden="true"></span>
+    <div data-scope="timeline" data-part="body">部署承認（承認待ち）</div>
+  </li>
+</ol>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `ol` |
+| `item` | `li` |
+| `indicator` | `span`（状態を示す丸。中身は空にし、CSS が描く） |
+| `body` | `div`（何を置いてもよい） |
+
+使う軸: なし
+
+その部品だけの属性:
+
+| 属性 | 付ける part | 意味 | 値 |
+|---|---|---|---|
+| `data-state` | `item` | 段階の状態 | `done`（完了）/ `current`（いま）/ `rejected`（差し戻し）/ `waiting`（まだ）。指定しなければ `waiting` と同じ見た目 |
+
+- **`data-tone` は使わない。** tone は色の意味だけを表す。`data-state` は段階がどこまで進んだかを表し、色のほかに丸の形と線も決める。
+  どの状態を何色にするかは、デザインシステムが決める
+- **4 つの状態は、色だけでなく丸の形でも見分けられるようにする。** 色を見分けにくい人と、ハイコントラスト表示のため
+- 段階をつなぐ線は CSS が描く。最後の `item` の後ろには描かない
+- 入力を段階に分けて進める画面の部品（Ark UI の Steps）とは別のもの
+
+**読み上げ**
+
+- `indicator` には `aria-hidden="true"` を付け、読み上げない。**状態は、使う側が `body` の中に文字でも書く**（「完了」など）
+- マークアップ層は、`current` の `item` に `aria-current="step"` を付ける。ほかの状態には付けない
+
 ## 5. 今の API からの読み替え
 
 ### kohaku
@@ -590,6 +634,10 @@ v5 で足した部品:
 | Tag の `type` / `remove` | そのまま |
 | `data-kh="description-list"` / 子の `data-part` だけ | `data-scope="description-list" data-part="root"` / すべての要素に `data-scope="description-list"` |
 | DescriptionList の `item` / `term` / `details` と、`item` の `align` | そのまま |
+| `data-kh="timeline"` | `data-scope="timeline" data-part="root"` |
+| `data-kh="timeline-item"` | `data-scope="timeline" data-part="item"` |
+| Timeline の `indicator` / `body`（`data-part` だけ） | `data-scope="timeline"` を足す |
+| Timeline.Item の `state` / `aria-current` | そのまま |
 
 ### hisui
 
@@ -652,6 +700,7 @@ v5 で足した部品（「今」は hisui の手元の main、f76fd4b の時点
 | （Tag は無い） | `data-scope="tag"` の `root` / `type` / `remove` を足す |
 | TagsInput（`data-scope="tags-input"`） | そのまま。Tag とは別のもの |
 | （DescriptionList は無い） | `data-scope="description-list"` の `root` / `item` / `term` / `details` と、`item` の `data-align` を足す |
+| （Timeline は無い） | `data-scope="timeline"` の `root` / `item` / `indicator` / `body` と、`item` の `data-state` を足す |
 
 ## 6. まだ決めていないこと
 

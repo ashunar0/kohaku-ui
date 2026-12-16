@@ -44,6 +44,7 @@ kohaku が見た目を用意している値は次のとおり。ほかの値は�
 | Stack | 契約の値をすべて。`data-gap` は none 0 / 2xs 4 / xs 8 / sm 12 / md 16 / lg 24 / xl 32 / 2xl 48px |
 | Icon `data-size` | `sm` / `lg` / `xl`。指定がどこにも無ければ 1em |
 | DescriptionList | `item` の `data-align`（`center`）。既定は baseline |
+| Timeline | `item` の `data-state`（`done` / `current` / `rejected` / `waiting`）。既定は waiting |
 
 `@kohaku/react` / `@kohaku/vue` は、CSS が用意していない値も含めて契約の値をすべて受けて属性に出す。
 

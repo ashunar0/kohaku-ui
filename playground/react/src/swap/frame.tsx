@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, HStack, Icon, IconButton, Link, Spinner, Stack, Tag, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Breadcrumbs, Button, Card, DescriptionList, HStack, Icon, IconButton, Link, Spinner, Stack, Tag, Timeline, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -487,6 +487,27 @@ function Page() {
               </DescriptionList>
             </Card.Body>
           </Card.Root>
+        </div>
+      </Section>
+
+      <Section title="Timeline — 4 つの状態 / 中身が 2 行（右端に Badge）">
+        <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: "20rem" }}>
+          <Timeline>
+            <Timeline.Item state="done">申請（完了）</Timeline.Item>
+            <Timeline.Item state="rejected">部署承認（差し戻し）</Timeline.Item>
+            <Timeline.Item state="current">経理承認（承認待ち）</Timeline.Item>
+            <Timeline.Item>支払（未着手）</Timeline.Item>
+          </Timeline>
+          <Timeline>
+            <Timeline.Item state="done">
+              <HStack justify="between"><span>申請</span><Badge tone="success">完了</Badge></HStack>
+              <span>山田 太郎・2026/11/10</span>
+            </Timeline.Item>
+            <Timeline.Item state="current">
+              <HStack justify="between"><span>経理承認</span><Badge tone="warning">承認待ち</Badge></HStack>
+              <span>中村 ひかり</span>
+            </Timeline.Item>
+          </Timeline>
         </div>
       </Section>
     </div>
