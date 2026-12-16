@@ -63,7 +63,7 @@ export { default as Stack } from "./Stack.vue"
 export { default as VStack } from "./VStack.vue"
 export { default as HStack } from "./HStack.vue"
 export { Card } from "./card"
-export { default as Table } from "./Table.vue"
+export { Table } from "./table"
 export { default as Link } from "./Link.vue"
 export { default as Spinner } from "./Spinner.vue"
 export const Breadcrumbs = Object.assign(BreadcrumbsVue, { Item: BreadcrumbsItem, Link: BreadcrumbsLink })

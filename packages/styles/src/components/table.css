@@ -2,8 +2,12 @@
    Table — Ark の守備範囲外（振る舞いを持たない）なので kohaku が持つ。
    並べ替え・ページ送りなどの振る舞いは TanStack Table などに任せ、ここは見た目だけ。
 
-   中身は素の <table>。div[data-kh="table"] で包む（角丸と横スクロールのため。
-   border-collapse の表に角丸は効かない）。
+   マークアップは docs/contract.md の Table。root の div で包む（角丸と横スクロールのため。
+   border-collapse の表に角丸は効かない）。行は row、列の見出しは head、ほかのセルは cell。
+   タグ名で当てないので、セルの中に別の表を置いても見た目が混ざらない。
+
+   用意していない指定（付けても見た目は変わらない）: data-emphasis / data-size / data-striped /
+   data-sticky-header / data-static と、並べ替えの sort-trigger。
 
    列の幅は表ごとに決める（既定は中身の長さに応じてブラウザが余りを配る）。
      data-fit            中身ぴったり。余りをもらわない（番号・日付・状態・操作）
@@ -13,7 +17,7 @@
    ========================================================================== */
 
 @layer kohaku {
-  [data-kh="table"] {
+  [data-scope="table"][data-part="root"] {
     overflow-x: auto;
     background: var(--kh-color-surface);
     border: 1px solid var(--kh-color-border);
@@ -21,7 +25,7 @@
     color: var(--kh-color-fg-body);
   }
 
-  [data-kh="table"] table {
+  [data-scope="table"][data-part="table"] {
     width: 100%;
     border-collapse: collapse;
     font-size: var(--kh-text-md);
@@ -31,7 +35,7 @@
 
   /* 行の高さは padding でなく高さで決める（td の height は min-height として効く）。
      ボタンやチェックボックスが入っても、2 段のセルが来ても、全行がそろう */
-  [data-kh="table"] :is(th, td) {
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]) {
     height: var(--kh-table-row-height, 3rem);
     padding: 0 var(--kh-table-cell-padding, var(--kh-space-3));
     text-align: left;
@@ -39,7 +43,7 @@
     border-bottom: 1px solid var(--kh-color-border);
   }
 
-  [data-kh="table"] thead th {
+  [data-scope="table"][data-part="head"] {
     height: var(--kh-table-head-height, 2.5rem);
     background: var(--kh-color-surface-muted);
     font-size: var(--kh-text-sm);
@@ -48,35 +52,35 @@
     white-space: nowrap;
   }
 
-  [data-kh="table"] tbody tr:last-child > :is(th, td) {
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:last-child > [data-scope="table"][data-part="cell"] {
     border-bottom: 0;
   }
 
   /* 行の見出し（<th scope="row">）。ブラウザの既定の太字を消し、ほかのセルと同じ文字にする。
      見出しであることは読み上げに任せる */
-  [data-kh="table"] :is(tbody, tfoot) th {
+  [data-scope="table"][data-part="cell"] {
     font-weight: inherit;
   }
 
   /* 合計の行。表頭と同じ地で、表の上と下を閉じる。太字にしない（列の幅が変わる） */
-  [data-kh="table"] tfoot :is(th, td) {
+  [data-scope="table"][data-part="footer"] > [data-scope="table"][data-part="row"] > [data-scope="table"][data-part="cell"] {
     background: var(--kh-color-surface-muted);
     border-top: 1px solid var(--kh-color-border);
     border-bottom: 0;
   }
 
-  [data-kh="table"] tbody tr:not([data-empty]):hover {
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:not([data-empty]):hover {
     background: var(--kh-color-surface-muted);
   }
-  [data-kh="table"] tbody tr[data-selected] {
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-selected] {
     background: var(--kh-color-accent-subtle);
     /* 選んだ行の中の補助文字（部署名など）を、青い地の上でも読める濃さにする */
     --kh-color-fg-muted: var(--kh-color-fg-muted-on-subtle);
   }
 
-  /* 空の表。1 つのセルで全列をまたぐ（<tr data-empty><td colSpan={列数}>…）。
+  /* 空の表。1 つのセルで全列をまたぐ（row に data-empty、cell に colspan）。
      押せない行なので hover を付けない。高さは普段の行より取って、空だと分かるようにする */
-  [data-kh="table"] tbody tr[data-empty] > td {
+  [data-scope="table"][data-part="row"][data-empty] > [data-scope="table"][data-part="cell"] {
     height: var(--kh-table-empty-height, 8rem);
     text-align: center;
     font-size: var(--kh-text-sm);
@@ -84,33 +88,33 @@
   }
 
   /* 金額・件数。桁をそろえて右に寄せる */
-  [data-kh="table"] [data-numeric] {
+  [data-scope="table"][data-numeric] {
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
 
   /* 中身の幅まで縮める（番号・日付・状態・操作の列） */
-  [data-kh="table"] [data-fit] {
+  [data-scope="table"][data-fit] {
     width: 1px;
     white-space: nowrap;
   }
 
   /* 揃え。data-numeric（右・等幅数字）のほかに、中央（スイッチ・バッジ・アイコンの列）と右（数字でない右寄せ）。
      セルの中の箱（ラベルなしの Switch など、幅が中身だけのブロック）も同じ側に寄せる */
-  [data-kh="table"] [data-align="center"] { text-align: center; }
-  [data-kh="table"] [data-align="end"]    { text-align: right; }
-  [data-kh="table"] [data-align="center"] > :not([data-scope="stack"][data-direction="row"]) { margin-inline: auto; }
-  [data-kh="table"] :is([data-align="end"], [data-numeric]) > :not([data-scope="stack"][data-direction="row"]) { margin-inline-start: auto; }
+  [data-scope="table"][data-align="center"] { text-align: center; }
+  [data-scope="table"][data-align="end"]    { text-align: right; }
+  [data-scope="table"][data-align="center"] > :not([data-scope="stack"][data-direction="row"]) { margin-inline: auto; }
+  [data-scope="table"]:is([data-align="end"], [data-numeric]) > :not([data-scope="stack"][data-direction="row"]) { margin-inline-start: auto; }
 
   /* セルの中で文字とアイコンを並べる（見出しの横の「?」など）。HStack をセルの中では行内の箱にして、
      セルの揃え（左・中央・右）にそのまま従わせる。文字を行の中にじかに置くと、アイコンの高さで行が
      広がり、文字が上に寄る（実測 1.3px） */
-  [data-kh="table"] :is(th, td) > [data-scope="stack"][data-direction="row"] {
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]) > [data-scope="stack"][data-direction="row"] {
     display: inline-flex;
   }
 
   /* 選択用のチェックボックスだけのセル。隣の列に寄せる */
-  [data-kh="table"] :is(th, td):has(> [data-scope="checkbox"][data-part="root"]:only-child) {
+  [data-scope="table"]:is([data-part="head"], [data-part="cell"]):has(> [data-scope="checkbox"][data-part="root"]:only-child) {
     width: 1px;
     padding-right: 0;
   }
@@ -118,7 +122,7 @@
   /* ハイコントラスト表示の色は tokens.css が替える。ここは色だけでは足りないもの */
   @media (forced-colors: active) {
     /* 選んだ行の淡い青が消えるので、枠で囲む。塗ると、中のバッジやボタンの色まで全部替えることになる */
-    [data-kh="table"] tbody tr[data-selected] {
+    [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-selected] {
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
