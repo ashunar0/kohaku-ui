@@ -158,7 +158,7 @@ const h2 = {
     <div style="display: flex; align-items: center; gap: 1.5rem; font-size: .875rem">
       <Spinner size="sm" /><Spinner /><Spinner size="lg" />
       <span style="display: flex; align-items: center; gap: .5rem; color: var(--kh-color-fg-muted)">
-        <Spinner size="sm" label="申請の一覧を読み込み中" />読み込み中…
+        <Spinner size="sm" aria-hidden="true" />読み込み中…
       </span>
     </div>
 

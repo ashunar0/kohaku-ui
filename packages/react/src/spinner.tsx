@@ -1,18 +1,22 @@
 import type { ComponentPropsWithoutRef } from "react"
+import type { Size } from "./types"
 import { VisuallyHidden } from "./visually-hidden"
 
 export type SpinnerProps = ComponentPropsWithoutRef<"span"> & {
   /** sm 16 / md 24（既定）/ lg 32px */
-  size?: "sm" | "md" | "lg"
+  size?: Size
   /** 読み上げる文言。画面には出ない */
   label?: string
 }
 
-/** 読み込み中を示す。role="status" で、label を読み上げる */
+/**
+ * 読み込み中を示す。role="status" で、label を読み上げる。絵柄は CSS が描く。
+ * 隣に「読み込み中」などの文字があるときは、二重に読まれないよう aria-hidden="true" を渡す（docs/contract.md の Spinner）
+ */
 export function Spinner({ size, label = "読み込み中", ...props }: SpinnerProps) {
   return (
-    <span data-kh="spinner" data-size={size} role="status" {...props}>
-      <svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20" /></svg>
+    /* 契約の data-scope / data-part は props より後ろ（docs/contract.md の 1 章） */
+    <span data-size={size} role="status" {...props} data-scope="spinner" data-part="root">
       <VisuallyHidden>{label}</VisuallyHidden>
     </span>
   )

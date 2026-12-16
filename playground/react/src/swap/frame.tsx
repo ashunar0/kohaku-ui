@@ -2,7 +2,7 @@
  * 差し替えの確認ページ（swap.html）の片側。?ds=kohaku か ?ds=hisui で、どちらの CSS を読むかを決める。
  * 1 つの文書には片方の CSS しか入らない。マークアップは両側とも @kohaku/react のまま
  */
-import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
+import { Actions, Alert, Badge, Button, Card, HStack, Icon, IconButton, Spinner, Stack, VisuallyHidden, type Emphasis, type Gap, type Size, type Tone } from "@kohaku/react"
 import { StrictMode, type CSSProperties, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
@@ -319,6 +319,15 @@ function Page() {
               <Button size="sm">入力する</Button>
             </Alert.Actions>
           </Alert.Root>
+        </div>
+      </Section>
+
+      <Section title="Spinner — size と、文字の横（飾り）">
+        <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+          {sizes.map((s) => (
+            <Cell key={s ?? "none"}><span style={label}>{s ?? none}</span><Spinner size={s} /></Cell>
+          ))}
+          <span style={{ display: "inline-flex", gap: 8, alignItems: "center", fontSize: 14 }}><Spinner size="sm" aria-hidden="true" />読み込み中…</span>
         </div>
       </Section>
 

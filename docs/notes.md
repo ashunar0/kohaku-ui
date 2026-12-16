@@ -2556,3 +2556,20 @@ hisui は `@media (forced-colors: active)` で色を指定している。kohaku 
   Label だけの属性（`data-hidden` など）を足す案は、隠す CSS が 2 か所に増えるのでやめた。
   包むと Label が root の直下から外れるので、「ラベルを出さない Switch」を見分ける `:has()` の条件も短くなった。
   入力の名前は Label の id で結ばれているので、包んでも変わらない
+
+### Spinner を契約に入れた（2026-12-16、契約 v3）
+
+- **中の svg をやめ、`::before` に mask で描く。** Button の処理中のために作った絵柄（`--kh-glyph-spinner`）をそのまま使う。
+  止めた状態で前の svg と画素を比べ、16 / 24 / 32px とも差は 255 段階で 1 以下（Chromium・Firefox・WebKit）。3 つとも弧が伸び縮みする
+- **root でなく `::before` に描く。** root に mask を掛けると、中の読み上げの文も切り抜かれて一緒に回る。
+  ハイコントラスト表示に対応するときも、Button と同じく `::before` の `background-color` を替えるだけで済む
+- **Toaster は Spinner を置かなくした。** 「::before では Spinner の動きが描けない」（2026-11-12）は、動く SVG を mask に使えば描けるので解消した。
+  Toast の CSS が同じ絵柄を描く。素の Ark で組んだ Toast も同じ絵になり、代わりに回していた border の弧は無くした
+- **role="status" は部品が付ける。** Alert と違い、Spinner はいつも処理中の状態を示し、場面で変わらないため。前からの動きのまま
+- **読み上げの文は aria-label でなく、中に VisuallyHidden で置く。** 前からの形。あとから追加されたときに読まれるのは中の文のため
+- **size は契約の値をすべて受ける。** xs と xl は用意していない（md になる）。sm / md / lg は変えていない
+- Storybook の WithText と playground の「読み込み中…」の横の Spinner は、文言が重なるので `aria-hidden="true"` にした
+- Button の中の Spinner は、直下に置いたときだけ文字の色になる（契約の 1 章。今まではどの深さでも当たっていた）
+- Firefox では、Toast の読み込み中の絵が前より 0.5px 上に出る。mask が px 単位に丸められるため。success などのアイコンも mask で描いているので、種類の間ではそろう
+- 確認ページで見た hisui 側（afff209 の写し。手元の main の f76fd4b でも同じ CSS）: Spinner は当たるが `data-size` が無く、全部 16px になる。
+  VisuallyHidden と Alert の list は CSS が無く、隠すはずの文が見え、箇条書きに点と 40px の字下げが出る。どれも契約に足したばかりで、hisui がまだ対応していないもの

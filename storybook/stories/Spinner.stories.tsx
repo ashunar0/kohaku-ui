@@ -28,11 +28,14 @@ export const States: Story = {
   ),
 }
 
-/** 文字の横。読み上げの文言は label で変えられる */
+/** 読み上げの文言は label で変えられる。画面には出ない */
+export const Label: Story = { args: { label: "申請の一覧を読み込み中" } }
+
+/** 文字の横。文字が読み上げられるので、Spinner は aria-hidden で飾りにする */
 export const WithText: Story = {
   render: () => (
     <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--kh-color-fg-muted)" }}>
-      <Spinner size="sm" label="申請の一覧を読み込み中" />読み込み中…
+      <Spinner size="sm" aria-hidden="true" />読み込み中…
     </span>
   ),
 }

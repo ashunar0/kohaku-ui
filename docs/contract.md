@@ -10,7 +10,7 @@ kohaku と hisui の CSS を、同じマークアップに当てるための取�
 CSS 層           kohaku の CSS  |  hisui の CSS   ← 差し替える
 ```
 
-v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden を足した。どれも振る舞いを持たない部品。
+v0 は Badge と Card。v1 で Button / Actions / Stack / Icon、v2 で Alert、v3 で Alert の `list` / VisuallyHidden / Spinner を足した。どれも振る舞いを持たない部品。
 
 ## 1. 部品の見分け方
 
@@ -314,6 +314,40 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
 
 - CSS は `role` を見ない
 
+### Spinner
+
+読み込み中を示す、くるくる回る絵。
+
+```html
+<span data-scope="spinner" data-part="root" data-size="sm" role="status">
+  <span data-scope="visually-hidden" data-part="root">読み込み中</span>
+</span>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `span` |
+
+使う軸: `data-size`
+
+- 絵はマークアップに置かず、CSS が描く（Button の処理中と同じ）。形・動き・色・大きさはデザインシステムが決める
+- 動きを減らす設定（`prefers-reduced-motion`）でも、絵を消したり完全に止めたりしない。読み込み中だと分からなくなるため
+- 文の中に置く部品なので、3 章の「文字サイズを自分で持つ」は当てない
+
+**読み上げ**
+
+- 読み上げる文は、中に VisuallyHidden で置く。マークアップ層の既定は「読み込み中」で、使う側が替えられるようにする。
+  `aria-label` にしないのは、あとから追加されたときに読み上げられるのは中の文で、`aria-label` は読まれないことがあるため
+- **マークアップ層が `role="status"` を付ける。** Alert の role は使う側が付けるが、Spinner は分ける。
+  Alert は最初から画面にあるお知らせにも使うので、場面によって要る role が変わる。Spinner はいつも「処理が進んでいる」という状態を示すので、変わらない。
+  使う側が `role` を渡したら、そちらにする
+
+| 場面 | 付けるもの |
+|---|---|
+| Spinner だけを置く | 既定のまま |
+| 隣に「読み込み中」などの文字がある、または置いた部品が読み上げる | `aria-hidden="true"`（飾りになる。中の文は省いてよい） |
+| 表示されたことを確実に知らせたい | `role="status"` を付けた空の要素を先に置き、その中に表示する（Alert と同じ） |
+
 ### VisuallyHidden
 
 画面には出さず、読み上げにだけ出す文。
@@ -395,6 +429,9 @@ v3 で足したもの:
 |---|---|
 | Alert の `description` の直下の `ul` | `data-scope="alert" data-part="list"` |
 | `data-kh="visually-hidden"` | `data-scope="visually-hidden" data-part="root"` |
+| `data-kh="spinner"` / `size` | `data-scope="spinner" data-part="root"` / そのまま |
+| Spinner の中の `svg` | 無くす（CSS が描く） |
+| Toaster が読み込み中の Toast に置いていた Spinner | 無くす（Toast の CSS が同じ絵を描く） |
 | Switch の Label に重ねた `data-kh="visually-hidden"` | VisuallyHidden で Label を包む |
 
 ### hisui
@@ -438,6 +475,9 @@ v3 で足したもの（「今」は hisui の手元の main、f76fd4b の時点
 |---|---|
 | （なし。`ul` を置くと、点・字下げ・上下の余白が出る） | `data-scope="alert" data-part="list"` |
 | （VisuallyHidden は無い） | `data-scope="visually-hidden" data-part="root"` を足す |
+| Spinner の `role="status"` | そのまま |
+| Spinner の `aria-label="Loading"` | 中に VisuallyHidden で「読み込み中」を置く |
+| Spinner の大きさ（`className="size-6"` など） | `data-size` |
 
 ## 6. まだ決めていないこと
 
