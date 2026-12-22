@@ -56,3 +56,7 @@
   flex: 1;
   min-width: 0;
 }
+
+.invite-actions {
+  margin-top: var(--kh-space-6);
+}

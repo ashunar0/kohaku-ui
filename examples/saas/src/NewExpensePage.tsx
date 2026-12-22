@@ -4,6 +4,7 @@ import {
   Affix,
   Alert,
   Button,
+  Combobox,
   DatePicker,
   Field,
   FileUpload,
@@ -13,6 +14,7 @@ import {
   Select,
   VStack,
   createListCollection,
+  useComboboxCollection,
 } from "@kohaku/react"
 import type { DateValue } from "@ark-ui/react"
 import { toaster } from "./App"
@@ -25,9 +27,19 @@ const categories = createListCollection({
     .map((c) => ({ label: c, value: c })),
 })
 
-const approvers = createListCollection({
-  items: ["田中 彩（コーポレート）", "高橋 健（開発部）", "中村 ひかり（営業部）"].map((a) => ({ label: a, value: a })),
-})
+/* よみがなでも探せるようにする。表示はしない */
+const approvers = [
+  { label: "田中 彩（コーポレート）", kana: "たなか あや" },
+  { label: "高橋 健（開発部）", kana: "たかはし けん" },
+  { label: "中村 ひかり（営業部）", kana: "なかむら ひかり" },
+  { label: "小林 誠（開発部）", kana: "こばやし まこと" },
+  { label: "加藤 由美（人事部）", kana: "かとう ゆみ" },
+  { label: "吉田 拓也（営業部）", kana: "よしだ たくや" },
+  { label: "山田 花子（コーポレート）", kana: "やまだ はなこ" },
+  { label: "佐々木 亮（開発部）", kana: "ささき りょう" },
+  { label: "松本 さくら（営業部）", kana: "まつもと さくら" },
+  { label: "井上 直樹（情報システム部）", kana: "いのうえ なおき" },
+].map((a) => ({ ...a, value: a.label }))
 
 const order = ["date", "category", "amount", "payee", "purpose"]
 
@@ -39,6 +51,7 @@ function focusField(id: string) {
 }
 
 export function NewExpensePage() {
+  const approver = useComboboxCollection({ items: approvers, keywords: (a) => a.kana })
   const [date, setDate] = useState<DateValue[]>([])
   const [amount, setAmount] = useState("")
   const [payee, setPayee] = useState("")
@@ -152,22 +165,18 @@ export function NewExpensePage() {
 
           <FileUpload label="領収書" accept="image/*,application/pdf" maxFiles={5} maxFileSize={10 * 1024 * 1024} />
 
-          <Select.Root collection={approvers}>
-            <Select.Label data-optional>承認者</Select.Label>
-            <Select.Trigger>
-              <Select.ValueText placeholder="選択してください" />
-              <Select.Indicator />
-            </Select.Trigger>
-            <Select.Content>
-              {approvers.items.map((a) => (
-                <Select.Item key={a.value} item={a}>
-                  <Select.ItemText>{a.label}</Select.ItemText>
-                  <Select.ItemIndicator />
-                </Select.Item>
+          <Combobox.Root {...approver}>
+            <Combobox.Label data-optional>承認者</Combobox.Label>
+            <Combobox.Input placeholder="氏名・部署で検索" />
+            <Combobox.Content>
+              {approver.collection.items.map((a) => (
+                <Combobox.Item key={a.value} item={a}>
+                  <Combobox.ItemText>{a.label}</Combobox.ItemText>
+                  <Combobox.ItemIndicator />
+                </Combobox.Item>
               ))}
-            </Select.Content>
-            <Select.HiddenSelect />
-          </Select.Root>
+            </Combobox.Content>
+          </Combobox.Root>
 
           <Actions align="start">
             <Button type="submit" loading={busy}>申請する</Button>

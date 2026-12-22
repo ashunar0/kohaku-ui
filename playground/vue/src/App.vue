@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  Actions, Affix, Alert, AppShell, Sidebar, Avatar, DescriptionList, Timeline, Steps, PasswordInput, Badge, Breadcrumbs, Button, HStack, IconButton, Link, Spinner, Tag, VisuallyHidden, VStack, Card, Checkbox, Collapsible, DatePicker, Dialog, Field, FileUpload, Group,
+  Actions, Affix, Alert, AppShell, Combobox, useComboboxCollection, Sidebar, Avatar, DescriptionList, Timeline, Steps, PasswordInput, Badge, Breadcrumbs, Button, HStack, IconButton, Link, Spinner, Tag, VisuallyHidden, VStack, Card, Checkbox, Collapsible, DatePicker, Dialog, Field, FileUpload, Group,
   Icon, Input, Menu, Pagination, Popover, Progress, RadioGroup, Select, Switch, Table, Tabs, Toaster, Tooltip,
   createListCollection, createToaster, parseDate,
 } from "@kohaku/vue"
@@ -38,6 +38,11 @@ const h2 = {
   fontSize: ".75rem", textTransform: "uppercase", letterSpacing: ".08em",
   color: "var(--kh-color-fg-muted)", margin: "2.5rem 0 .75rem", fontWeight: 600,
 } as const
+
+const comboboxItems = ["佐藤 美咲", "鈴木 健太", "高橋 直子"].map((label) => ({ label, value: label }))
+const comboOne = useComboboxCollection({ items: comboboxItems })
+const comboMany = useComboboxCollection({ items: comboboxItems })
+const comboValue = ref(["佐藤 美咲"])
 </script>
 
 <template>
@@ -170,6 +175,24 @@ const h2 = {
       <p style="margin: 0">
         <Link as-child><button type="button" @click="toaster.create({ title: 'EX-1042 を開きました' })">EX-1042</button></Link>
       </p>
+    </div>
+
+    <h2 :style="h2">Combobox — 1 つ選ぶ / 複数選ぶ（Tag を中に並べる）</h2>
+    <div data-demo="combobox" style="display: grid; gap: 1rem; max-width: 24rem">
+      <Combobox.Root v-bind="comboOne">
+        <Combobox.Label>承認者</Combobox.Label>
+        <Combobox.Input placeholder="氏名で検索" />
+        <Combobox.Content>
+          <Combobox.Item v-for="p in comboOne.collection.items" :key="p.value" :item="p"><Combobox.ItemText>{{ p.label }}</Combobox.ItemText><Combobox.ItemIndicator /></Combobox.Item>
+        </Combobox.Content>
+      </Combobox.Root>
+      <Combobox.Root v-bind="comboMany" v-model="comboValue" multiple>
+        <Combobox.Label>メンバー</Combobox.Label>
+        <Combobox.Input><Tag v-for="v in comboValue" :key="v" @remove="comboValue = comboValue.filter((x) => x !== v)">{{ v }}</Tag></Combobox.Input>
+        <Combobox.Content>
+          <Combobox.Item v-for="p in comboMany.collection.items" :key="p.value" :item="p"><Combobox.ItemText>{{ p.label }}</Combobox.ItemText><Combobox.ItemIndicator /></Combobox.Item>
+        </Combobox.Content>
+      </Combobox.Root>
     </div>
 
     <h2 :style="h2">AppShell / Sidebar — 3 列の枠と、中のメニュー</h2>

@@ -11,7 +11,7 @@
  * kohaku が足す props 以外は、Vue の attrs のフォールスルーで Ark の部品にそのまま流れる。
  */
 import {
-  Avatar as ArkAvatar, Checkbox as ArkCheckbox, DatePicker as ArkDatePicker, Dialog as ArkDialog, FileUpload as ArkFileUpload,
+  Avatar as ArkAvatar, Checkbox as ArkCheckbox, Combobox as ArkCombobox, DatePicker as ArkDatePicker, Dialog as ArkDialog, FileUpload as ArkFileUpload,
   Menu as ArkMenu, Pagination as ArkPagination, PasswordInput as ArkPasswordInput, Popover as ArkPopover, Progress as ArkProgress,
   RadioGroup as ArkRadioGroup, Select as ArkSelect, Steps as ArkSteps, Switch as ArkSwitch,
   Toast as ArkToast, Tooltip as ArkTooltip,
@@ -21,6 +21,9 @@ import BreadcrumbsVue from "./Breadcrumbs.vue"
 import BreadcrumbsItem from "./BreadcrumbsItem.vue"
 import BreadcrumbsLink from "./BreadcrumbsLink.vue"
 import CheckboxVue from "./Checkbox.vue"
+import ComboboxContent from "./ComboboxContent.vue"
+import ComboboxInput from "./ComboboxInput.vue"
+import ComboboxRoot from "./ComboboxRoot.vue"
 import DatePickerVue from "./DatePicker.vue"
 import DatePickerCalendar from "./DatePickerCalendar.vue"
 import { translations as datePickerTranslations } from "./date-picker-text"
@@ -93,6 +96,11 @@ export const Select = {
   ...ArkSelect, Trigger: SelectTrigger, Content: SelectContent,
   RawTrigger: ArkSelect.Trigger, RawContent: ArkSelect.Content,
 }
+export const Combobox = {
+  ...ArkCombobox, Root: ComboboxRoot, Input: ComboboxInput, Content: ComboboxContent,
+  RawRoot: ArkCombobox.Root, RawInput: ArkCombobox.Input, RawContent: ArkCombobox.Content,
+}
+export { useComboboxCollection } from "./use-combobox-collection"
 export const Tooltip = {
   ...ArkTooltip, Root: TooltipRoot, Content: TooltipContent,
   RawRoot: ArkTooltip.Root, RawContent: ArkTooltip.Content,

@@ -1,5 +1,5 @@
 import {
-  Actions, Affix, Alert, AppShell, Sidebar, Avatar, Badge, DescriptionList, Timeline, Steps, Breadcrumbs, Button, HStack, Link, Spinner, Tag, VisuallyHidden, VStack, Card, Checkbox, Collapsible, DatePicker, Dialog, Field, Group,
+  Actions, Affix, Alert, AppShell, Combobox, useComboboxCollection, Sidebar, Avatar, Badge, DescriptionList, Timeline, Steps, Breadcrumbs, Button, HStack, Link, Spinner, Tag, VisuallyHidden, VStack, Card, Checkbox, Collapsible, DatePicker, Dialog, Field, Group,
   FileUpload, Icon, IconButton, Input, PasswordInput, Menu, Pagination, RadioGroup, Popover, Progress, Select, Switch, Table, Tabs, Toaster, Tooltip,
   createListCollection, createToaster, parseDate,
 } from "@kohaku/react"
@@ -186,6 +186,9 @@ export function App() {
           <Link asChild><button type="button" onClick={() => toaster.create({ title: "EX-1042 を開きました" })}>EX-1042</button></Link>
         </p>
       </div>
+
+      <h2 style={h2}>Combobox — 1 つ選ぶ / 複数選ぶ（Tag を中に並べる）</h2>
+      <ComboboxDemo />
 
       <h2 style={h2}>AppShell / Sidebar — 3 列の枠と、中のメニュー</h2>
       <AppShell.Root style={{ "--kh-app-shell-height": "14rem", "--kh-app-shell-panel-width": "12rem" } as CSSProperties}>
@@ -571,6 +574,31 @@ export function App() {
           ))}
         </Select.Content>
       </Select.Root>
+    </div>
+  )
+}
+
+const comboboxItems = ["佐藤 美咲", "鈴木 健太", "高橋 直子"].map((label) => ({ label, value: label }))
+function ComboboxDemo() {
+  const one = useComboboxCollection({ items: comboboxItems })
+  const many = useComboboxCollection({ items: comboboxItems })
+  const [value, setValue] = useState(["佐藤 美咲"])
+  return (
+    <div data-demo="combobox" style={{ display: "grid", gap: "1rem", maxWidth: "24rem" }}>
+      <Combobox.Root {...one}>
+        <Combobox.Label>承認者</Combobox.Label>
+        <Combobox.Input placeholder="氏名で検索" />
+        <Combobox.Content>
+          {one.collection.items.map((p) => <Combobox.Item key={p.value} item={p}><Combobox.ItemText>{p.label}</Combobox.ItemText><Combobox.ItemIndicator /></Combobox.Item>)}
+        </Combobox.Content>
+      </Combobox.Root>
+      <Combobox.Root {...many} multiple value={value} onValueChange={(d) => setValue(d.value)}>
+        <Combobox.Label>メンバー</Combobox.Label>
+        <Combobox.Input>{value.map((v) => <Tag key={v} onRemove={() => setValue(value.filter((x) => x !== v))}>{v}</Tag>)}</Combobox.Input>
+        <Combobox.Content>
+          {many.collection.items.map((p) => <Combobox.Item key={p.value} item={p}><Combobox.ItemText>{p.label}</Combobox.ItemText><Combobox.ItemIndicator /></Combobox.Item>)}
+        </Combobox.Content>
+      </Combobox.Root>
     </div>
   )
 }

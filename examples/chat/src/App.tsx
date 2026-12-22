@@ -1,7 +1,10 @@
-import { AppShell, Avatar, HStack, Icon, IconButton, Input, Link, Sidebar } from "@kohaku/react"
-import { Hash, SendHorizontal, Users, X } from "lucide-react"
+import { AppShell, Avatar, HStack, Icon, IconButton, Input, Link, Sidebar, Toaster, createToaster } from "@kohaku/react"
+import { Hash, SendHorizontal, X } from "lucide-react"
 import { useEffect, useRef, useState, type FormEvent } from "react"
+import { InviteDialog } from "./InviteDialog"
 import { channels, initialMessages, members, type Message, type Room } from "./data"
+
+const toaster = createToaster({ placement: "bottom-end", gap: 12 })
 
 function useHash() {
   const [hash, setHash] = useState(location.hash)
@@ -18,7 +21,10 @@ export function App() {
   const id = hash.startsWith("#/rooms/") ? decodeURIComponent(hash.slice("#/rooms/".length)) : "dev"
   const room = [...channels, ...members].find((r) => r.id === id) ?? channels[2]
   return (
-    <Chat key={room.id} room={room} />
+    <>
+      <Chat key={room.id} room={room} />
+      <Toaster toaster={toaster} />
+    </>
   )
 }
 
@@ -58,11 +64,7 @@ function Chat({ room }: { room: Room }) {
         <AppShell.Header>
           <h1 className="title">{isChannel ? `# ${room.name}` : room.name}</h1>
           {room.topic ? <span className="topic">{room.topic}</span> : null}
-          {isChannel ? (
-            <IconButton className="push" emphasis="ghost" size="sm" label="メンバーを表示">
-              <Icon asChild><Users /></Icon>
-            </IconButton>
-          ) : null}
+          {isChannel ? <InviteDialog room={room.name} onInvite={(n) => toaster.create({ title: `${n} 人を招待しました` })} /> : null}
         </AppShell.Header>
         <Messages
           label={`${room.name}のメッセージ`}

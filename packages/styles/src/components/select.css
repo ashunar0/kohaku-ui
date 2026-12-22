@@ -65,11 +65,11 @@
   }
   [data-scope="select"][data-part="indicator"][data-state="open"] { transform: rotate(180deg); }
 
-  /* ---- ドロップダウン ----------------------------------------------------- */
+  /* ---- ドロップダウン。Combobox の候補も同じ見た目 ------------------------- */
   /* z-index は content に書く。Ark は content の z-index を読んで positioner の
      インライン style（z-index: var(--z-index)）に写すので、positioner に書いても負ける */
 
-  [data-scope="select"][data-part="content"] {
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="content"] {
     z-index: var(--kh-z-popover, 60);
     min-width: var(--reference-width, 10rem);
     max-height: 18rem;
@@ -80,9 +80,9 @@
     border-radius: var(--kh-radius);
     box-shadow: var(--kh-shadow-lg);
   }
-  [data-scope="select"][data-part="content"]:focus-visible { outline: none; }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="content"]:focus-visible { outline: none; }
 
-  [data-scope="select"][data-part="item"] {
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"] {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -93,18 +93,18 @@
     border-radius: var(--kh-radius-sm);
     cursor: pointer;
   }
-  [data-scope="select"][data-part="item"][data-highlighted] {
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"][data-highlighted] {
     background: var(--kh-color-highlight);
     color: var(--kh-color-highlight-fg);
   }
-  [data-scope="select"][data-part="item"][data-state="checked"] { font-weight: 500; }
-  [data-scope="select"][data-part="item"][data-state="checked"]:where(:not([data-highlighted])) { color: var(--kh-color-fg); }
-  [data-scope="select"][data-part="item"][data-disabled] { color: var(--kh-color-fg-faint); cursor: not-allowed; }
-  [data-scope="select"][data-part="item-indicator"] { color: var(--kh-color-accent); }
-  [data-scope="select"][data-part="item"][data-highlighted] > [data-part="item-indicator"] { color: var(--kh-color-highlight-accent-fg); }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"][data-state="checked"] { font-weight: 500; }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"][data-state="checked"]:where(:not([data-highlighted])) { color: var(--kh-color-fg); }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"][data-disabled] { color: var(--kh-color-fg-faint); cursor: not-allowed; }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item-indicator"] { color: var(--kh-color-accent); }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item"][data-highlighted] > [data-part="item-indicator"] { color: var(--kh-color-highlight-accent-fg); }
   /* Ark が hidden を付ける part なので :not([hidden]) で囲う。
      外すと未選択の行にもチェックが出る（dialog の content と同じ罠） */
-  [data-scope="select"][data-part="item-indicator"]:not([hidden]):empty {
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="item-indicator"]:not([hidden]):empty {
     display: block;
     flex: none;
     width:  var(--kh-icon-size, 1rem);
@@ -116,8 +116,8 @@
 
   @keyframes kh-pop-in  { from { opacity: 0; transform: translateY(-2px) } }
   @keyframes kh-pop-out { to   { opacity: 0; transform: translateY(-2px) } }
-  [data-scope="select"][data-part="content"][data-state="open"]   { animation: kh-pop-in  var(--kh-duration-fast) var(--kh-ease); }
-  [data-scope="select"][data-part="content"][data-state="closed"] { animation: kh-pop-out var(--kh-duration-fast) var(--kh-ease); }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="content"][data-state="open"]   { animation: kh-pop-in  var(--kh-duration-fast) var(--kh-ease); }
+  :is([data-scope="select"], [data-scope="combobox"])[data-part="content"][data-state="closed"] { animation: kh-pop-out var(--kh-duration-fast) var(--kh-ease); }
 
   /* 大きさ。Input の size と同じ値（並べたときに高さがそろう）。表の中は sm（行 48px に 36px） */
   [data-scope="select"][data-part="trigger"][data-size="sm"] {

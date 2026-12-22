@@ -13,6 +13,7 @@
   [data-scope="field"][data-part="label"],
   [data-scope="file-upload"][data-part="label"],
   [data-scope="select"][data-part="label"],
+  [data-scope="combobox"][data-part="label"],
   [data-scope="date-picker"][data-part="label"] {
     display: flex;
     align-items: center;
@@ -158,6 +159,7 @@
         [data-scope="password-input"][data-part="input"]
       )[aria-invalid="true"]:not(:focus-visible),
     [data-scope="select"][data-part="trigger"][data-invalid]:not(:focus-visible),
+    [data-scope="combobox"][data-part="control"][data-invalid]:not(:has(> [data-part="input"]:focus-visible)),
     [data-scope="date-picker"][data-part="control"]:has([data-part="input"][data-invalid]):not(:focus-within),
     :is(
         [data-scope="checkbox"][data-part="control"], [data-scope="radio-group"][data-part="item-control"],

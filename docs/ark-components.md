@@ -45,6 +45,7 @@ tree-view
 | date-picker | ✅ 対応済み・実機検証済み（React / Vue で DOM・動作一致。日・月・年の表） |
 | avatar | ✅ 対応済み・実機検証済み（React / Vue で DOM 一致。画像が読めないときは 1 文字目） |
 | steps | ✅ 対応済み・実機検証済み（入力を段階に分ける画面。React / Vue で DOM 一致。表示だけの経路は kohaku の Timeline） |
+| combobox | ✅ 対応済み・実機検証済み（1 つ選ぶ・複数選ぶ。React / Vue で DOM・動作一致。日本語入力の変換中の動きは手で確認が要る） |
 | それ以外 | ⬜ 未対応 |
 
 これから作る順番は [`roadmap.md`](roadmap.md)。
@@ -67,6 +68,10 @@ dialog : trigger / backdrop / positioner / content / title / description
 select : root / label / control / trigger / value-text / indicator
          / positioner / content / item / item-text / item-indicator
          （trigger・content・item に data-state、item に data-highlighted）
+combobox : root / label / control / input / trigger / clear-trigger / positioner / content
+         / list / item-group / item-group-label / item / item-text / item-indicator / empty
+         （読み取り専用は root と label にだけ付く。control には付かない。候補から選んだときも
+           onInputValueChange が呼ばれるので、reason を見ずに絞り込むと、開き直したとき 1 件しか出ない）
 checkbox    : root / label / control / indicator      （+ group）
 switch      : root / label / control / thumb
 progress    : root / label / value-text / track / range（/ view / circle 系）

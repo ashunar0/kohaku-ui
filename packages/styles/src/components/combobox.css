@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Combobox — 入力した文字で候補を絞り込んで選ぶ欄。Ark の combobox
+   root / label / control / input / trigger / clear-trigger /
+   positioner / content / item / item-text / item-indicator / empty
+
+   候補の面と項目は Select と同じ（select.css が両方に当てる）。ここは入力欄と、候補が無いときの文言。
+   枠は input ではなく control が持つ（右端のボタンも枠の中に入れるため）。
+   値は Input と同じ --kh-field-* を見るので、並べたときに高さがそろう。
+   ========================================================================== */
+
+@layer kohaku {
+  [data-scope="combobox"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-scope="combobox"][data-part="control"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    min-height: var(--kh-field-height, 2.5rem);
+    background: var(--kh-color-surface);
+    border: 1px solid var(--kh-color-border-strong);
+    border-radius: var(--kh-radius);
+    transition: border-color var(--kh-duration-fast) var(--kh-ease);
+  }
+  [data-scope="combobox"][data-part="control"]:has(> [data-part="input"]:focus-visible) {
+    border-color: var(--kh-color-ring);
+    box-shadow: inset 0 0 0 var(--kh-ring-inset) var(--kh-color-ring);
+  }
+  [data-scope="combobox"][data-part="control"][data-invalid] {
+    border-color: var(--kh-color-invalid);
+    --kh-color-ring: var(--kh-color-ring-invalid);
+  }
+  [data-scope="combobox"][data-part="control"][data-disabled] {
+    background: var(--kh-color-surface-muted);
+  }
+  /* 読み取り専用は Input と同じく枠だけ点線（input.css）。状態は root にだけ付く */
+  [data-scope="combobox"][data-part="root"][data-readonly]
+    > [data-scope="combobox"][data-part="control"]:not([data-disabled]) {
+    border-style: dashed;
+  }
+
+  [data-scope="combobox"][data-part="input"] {
+    flex: 1;
+    min-width: 6rem;
+    /* 枠の上下 1px を引く */
+    height: calc(var(--kh-field-height, 2.5rem) - 2px);
+    margin: 0;
+    /* 右はボタンの分を空ける。文字の縦位置は Input と同じ補正（input.css） */
+    padding-block: calc(var(--kh-field-optical-shift, 0.5px) * 2) 0;
+    padding-inline: var(--kh-field-padding-x, var(--kh-space-4))
+      calc(var(--kh-field-padding-x, var(--kh-space-4)) + var(--kh-icon-size, 1rem) + var(--kh-space-2));
+    font-size: var(--kh-field-font-size, var(--kh-text-md));
+    color: var(--kh-color-fg);
+    background: none;
+    border: 0;
+    outline: none;
+    text-overflow: ellipsis;
+  }
+  [data-scope="combobox"][data-part="input"]::placeholder {
+    color: var(--kh-color-fg-muted);
+  }
+  [data-scope="combobox"][data-part="input"]:disabled {
+    color: var(--kh-color-fg-faint);
+    cursor: not-allowed;
+  }
+
+  /* 矢印の位置は Select と同じ。当たり判定は枠の右端まで広げる */
+  [data-scope="combobox"][data-part="trigger"] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--kh-field-padding-x, var(--kh-space-4)) 0 var(--kh-space-2);
+    color: var(--kh-color-fg-muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  [data-scope="combobox"][data-part="trigger"]:disabled {
+    cursor: not-allowed;
+  }
+  [data-scope="combobox"][data-part="trigger"]:empty::before {
+    content: "";
+    width:  var(--kh-icon-size, 1rem);
+    height: var(--kh-icon-size, 1rem);
+    background: currentColor;
+    -webkit-mask: var(--kh-glyph-chevron-down) center / contain no-repeat;
+            mask: var(--kh-glyph-chevron-down) center / contain no-repeat;
+    transition: transform var(--kh-duration-fast) var(--kh-ease);
+  }
+  [data-scope="combobox"][data-part="trigger"][data-state="open"]:empty::before {
+    transform: rotate(180deg);
+  }
+
+  /* ---- 複数選ぶとき。選んだものを Tag で枠の中に並べる ----------------------
+     Combobox.Input の children に Tag を置く。1 行のときの高さは Input と同じ */
+  [data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]) {
+    --_tag-height: var(--kh-tag-height, 1.5rem);
+    gap: var(--kh-space-1);
+    padding-block: calc((var(--kh-field-height, 2.5rem) - 2px - var(--_tag-height)) / 2);
+    padding-inline: var(--kh-space-2) calc(var(--kh-field-padding-x, var(--kh-space-4)) + var(--kh-icon-size, 1rem) + var(--kh-space-1));
+  }
+  /* 打つまでは 1 文字分だけ取り、最後の札と同じ行に入れる（入力欄だけの空の行を作らない）。
+     打つと伸び、入らなければ次の行へ。field-sizing の無いブラウザでは、既定の幅のまま次の行に回る */
+  [data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]) > [data-part="input"] {
+    field-sizing: content;
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    max-width: 100%;
+    height: var(--_tag-height);
+    padding-inline: var(--kh-space-1) 0;
+  }
+  /* 何行になっても、矢印は 1 行目にそろえる */
+  [data-scope="combobox"][data-part="control"]:has(> [data-scope="tag"]) > [data-part="trigger"] {
+    inset-block-end: auto;
+    height: calc(var(--kh-field-height, 2.5rem) - 2px);
+  }
+
+  [data-scope="combobox"][data-part="empty"] {
+    padding: var(--kh-space-2) var(--kh-space-3);
+    font-size: var(--kh-text-md);
+    color: var(--kh-color-fg-muted);
+  }
+
+  [data-scope="combobox"][data-part="control"][data-size="sm"] {
+    --kh-field-height:    2.25rem;
+    --kh-field-padding-x: var(--kh-space-3);
+    --kh-field-font-size: var(--kh-text-md);
+  }
+  [data-scope="combobox"][data-part="control"][data-size="lg"] {
+    --kh-field-height:    2.75rem;
+    --kh-field-padding-x: var(--kh-space-4);
+    --kh-field-font-size: var(--kh-text-lg);
+    --kh-field-optical-shift: 0;
+  }
+}
