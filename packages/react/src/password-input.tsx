@@ -1,9 +1,9 @@
 import { PasswordInput as Ark, usePasswordInputContext } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef, MouseEvent } from "react"
+import type { ComponentProps, MouseEvent } from "react"
 import { useDescribedBy } from "./field-context"
 
-type RootProps = ComponentPropsWithoutRef<typeof Ark.Root>
-type InputProps = ComponentPropsWithoutRef<typeof Ark.Input>
+type RootProps = ComponentProps<typeof Ark.Root>
+type InputProps = ComponentProps<typeof Ark.Input>
 
 /** 入力欄の属性（value / onChange / placeholder など）はそのまま <input> に流す。表示の状態と文言は Root へ */
 export type PasswordInputProps = Omit<InputProps, "autoComplete"> &

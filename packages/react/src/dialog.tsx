@@ -1,12 +1,12 @@
 import { Dialog as Ark, Portal } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
 /**
  * Ark の Dialog に kohaku の組み立て規約を被せる。
  * Portal / Backdrop / Positioner は Content の内側に隠す。
  * 素の構造で組みたいときは @ark-ui/react を直接使う。
  */
-export type DialogContentProps = ComponentPropsWithoutRef<typeof Ark.Content> & {
+export type DialogContentProps = ComponentProps<typeof Ark.Content> & {
   /** backdrop を出さない（非モーダルな表示など） */
   withoutBackdrop?: boolean
   /** 右上の × を出さない（どちらかを必ず選ばせたいときなど） */

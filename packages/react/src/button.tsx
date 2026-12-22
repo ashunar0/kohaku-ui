@@ -1,11 +1,11 @@
-import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from "react"
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement } from "react"
 import type { Emphasis, Size, Tone } from "./types"
 
 /**
  * docs/contract.md の Button。tone / emphasis / size を属性に出すだけで、見た目は button.css が持つ。
  * 既定（何も指定しない）は主な操作のボタン。
  */
-export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+export type ButtonProps = ComponentProps<"button"> & {
   tone?: Tone
   emphasis?: Emphasis
   size?: Size

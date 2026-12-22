@@ -1,7 +1,7 @@
-import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from "react"
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement } from "react"
 import type { Emphasis, Size } from "./types"
 
-type Div = ComponentPropsWithoutRef<"div">
+type Div = ComponentProps<"div">
 
 export type CardRootProps = Div & {
   emphasis?: Emphasis
@@ -33,7 +33,7 @@ const part = (name: string, tag: "div" | "p" = "div") =>
     return <Tag {...props} data-scope="card" data-part={name} />
   }
 
-export type CardTitleProps = ComponentPropsWithoutRef<"h3"> & {
+export type CardTitleProps = ComponentProps<"h3"> & {
   /**
    * 子の要素に属性だけ渡す。見出しのレベルを画面に合わせるときに使う（既定は h3）
    *   <Card.Title asChild><h2>経費の内訳</h2></Card.Title>

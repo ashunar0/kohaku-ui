@@ -1,6 +1,6 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type TagProps = ComponentPropsWithoutRef<"span"> & {
+export type TagProps = ComponentProps<"span"> & {
   /** 値の種別（「状態」「取引先」など）。前に小さく出す */
   type?: string
   /** 渡すと外すボタンを出す */

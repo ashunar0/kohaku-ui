@@ -1,7 +1,7 @@
 import { Popover as Ark, Portal } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type PopoverContentProps = ComponentPropsWithoutRef<typeof Ark.Content>
+export type PopoverContentProps = ComponentProps<typeof Ark.Content>
 
 /** Portal / Positioner を内側に隠す */
 function Content({ children, ...props }: PopoverContentProps) {

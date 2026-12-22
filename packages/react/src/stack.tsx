@@ -1,11 +1,11 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 import type { Gap } from "./types"
 
 /**
  * docs/contract.md の Stack。縦に積む・横に並べる箱。
  * 既定は契約が決める: 縦 / 折り返さない / gap は md / align は stretch（縦）・center（横）
  */
-export type StackProps = ComponentPropsWithoutRef<"div"> & {
+export type StackProps = ComponentProps<"div"> & {
   /** row で横に並べる */
   direction?: "row"
   gap?: Gap

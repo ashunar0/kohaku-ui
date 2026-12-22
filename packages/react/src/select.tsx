@@ -1,13 +1,13 @@
 import { Select as Ark, Portal } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 import { useDescribedBy } from "./field-context"
 import type { FieldSize } from "./types"
 
-export type SelectTriggerProps = ComponentPropsWithoutRef<typeof Ark.Trigger> & {
+export type SelectTriggerProps = ComponentProps<typeof Ark.Trigger> & {
   /** Input の size と同じ高さ。表の中は sm */
   size?: FieldSize
 }
-export type SelectContentProps = ComponentPropsWithoutRef<typeof Ark.Content>
+export type SelectContentProps = ComponentProps<typeof Ark.Content>
 
 /** Control を内側に隠す。Field の補足文とエラー文は、操作するボタンの説明にする（Ark は送信用の隠れた select にだけ付ける） */
 function Trigger({ size, children, ...props }: SelectTriggerProps) {

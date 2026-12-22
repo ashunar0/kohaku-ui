@@ -1,6 +1,6 @@
-import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from "react"
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement } from "react"
 
-export type BreadcrumbsProps = ComponentPropsWithoutRef<"nav">
+export type BreadcrumbsProps = ComponentProps<"nav">
 
 /* data-scope は契約の名前（breadcrumb）。props より後ろに置いて残す（docs/contract.md の 1 章） */
 const attrs = (part: string) => ({ "data-scope": "breadcrumb", "data-part": part })
@@ -17,7 +17,7 @@ function Root({ children, "aria-label": label = "現在の位置", ...props }: B
   )
 }
 
-export type BreadcrumbsItemProps = ComponentPropsWithoutRef<"li"> & {
+export type BreadcrumbsItemProps = ComponentProps<"li"> & {
   /** 渡すとリンクを出す。ルーターの Link を使うときは渡さず、children に Breadcrumbs.Link を書く */
   href?: string
   /** 現在のページ。リンクにせず aria-current="page" を付ける */
@@ -34,7 +34,7 @@ function Item({ href, current, children, ...props }: BreadcrumbsItemProps) {
   )
 }
 
-export type BreadcrumbsLinkProps = ComponentPropsWithoutRef<"a"> & {
+export type BreadcrumbsLinkProps = ComponentProps<"a"> & {
   /**
    * 子の要素に属性だけ渡す。ルーターの Link を使うとき
    *   <Breadcrumbs.Item><Breadcrumbs.Link asChild><RouterLink to="/">ホーム</RouterLink></Breadcrumbs.Link></Breadcrumbs.Item>

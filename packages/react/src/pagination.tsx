@@ -1,7 +1,7 @@
 import { Pagination as Ark } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type PaginationProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type PaginationProps = ComponentProps<typeof Ark.Root> & {
   /** 最初・最後のページへ飛ぶボタンを出す */
   showEdges?: boolean
 }

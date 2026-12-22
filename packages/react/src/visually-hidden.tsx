@@ -1,6 +1,6 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type VisuallyHiddenProps = ComponentPropsWithoutRef<"span">
+export type VisuallyHiddenProps = ComponentProps<"span">
 
 /** 画面には出さず、読み上げにだけ出す（アイコンだけの列の見出しなど） */
 export function VisuallyHidden(props: VisuallyHiddenProps) {

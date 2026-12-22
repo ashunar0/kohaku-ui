@@ -1,8 +1,8 @@
 import { Menu as Ark, Portal } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type MenuContentProps = ComponentPropsWithoutRef<typeof Ark.Content>
-export type MenuItemProps = ComponentPropsWithoutRef<typeof Ark.Item> & {
+export type MenuContentProps = ComponentProps<typeof Ark.Content>
+export type MenuItemProps = ComponentProps<typeof Ark.Item> & {
   /** 削除など危険な操作。文字が赤くなる */
   variant?: "danger"
 }

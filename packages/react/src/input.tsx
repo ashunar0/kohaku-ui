@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import type { FieldSize } from "./types"
 
 /**
@@ -14,7 +14,7 @@ import type { FieldSize } from "./types"
  */
 /* HTML の input には size 属性（表示幅・数値）がある。そのまま交差させると
    number & FieldSize = never になって size を渡せなくなるので、先に落とす。 */
-export type InputProps = Omit<ComponentPropsWithoutRef<"input">, "size"> & {
+export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   size?: FieldSize
   icon?: ReactNode
   numeric?: boolean

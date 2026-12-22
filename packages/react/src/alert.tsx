@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import type { Emphasis, Tone } from "./types"
 
-type Div = ComponentPropsWithoutRef<"div">
+type Div = ComponentProps<"div">
 
 export type AlertRootProps = Div & {
   tone?: Tone
@@ -37,7 +37,7 @@ const part = (name: string) =>
   }
 
 /** 空なら tone ごとの絵柄を CSS が描く。svg を入れるとそちらを表示する */
-function AlertIcon(props: ComponentPropsWithoutRef<"span">) {
+function AlertIcon(props: ComponentProps<"span">) {
   return <span {...props} data-scope="alert" data-part="icon" />
 }
 
@@ -46,7 +46,7 @@ const Title = part("title")
 const Description = part("description")
 
 /** Description の中に置く箇条書き。中は <li> をそのまま書く。点は付けない */
-function List(props: ComponentPropsWithoutRef<"ul">) {
+function List(props: ComponentProps<"ul">) {
   return <ul {...props} data-scope="alert" data-part="list" />
 }
 

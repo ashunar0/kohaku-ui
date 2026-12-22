@@ -1,7 +1,7 @@
 import { Steps as Ark } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 
-export type StepsProps = Omit<ComponentPropsWithoutRef<typeof Ark.Root>, "count"> & {
+export type StepsProps = Omit<ComponentProps<typeof Ark.Root>, "count"> & {
   /** 段階の名前。数がそのまま段階の数になる */
   steps: ReactNode[]
 }

@@ -1,8 +1,8 @@
 import { Tooltip as Ark, Portal } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type TooltipRootProps = ComponentPropsWithoutRef<typeof Ark.Root>
-export type TooltipContentProps = ComponentPropsWithoutRef<typeof Ark.Content>
+export type TooltipRootProps = ComponentProps<typeof Ark.Root>
+export type TooltipContentProps = ComponentProps<typeof Ark.Content>
 
 /**
  * interactive の既定を true にする。Ark の既定（false）だと Tooltip の上に

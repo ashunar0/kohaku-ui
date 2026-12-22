@@ -1,12 +1,12 @@
 import { RadioGroup as Ark } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 
-export type RadioGroupProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type RadioGroupProps = ComponentProps<typeof Ark.Root> & {
   /** グループ全体の見出し。省略すると label を出さない */
   label?: ReactNode
   children?: ReactNode
 }
-export type RadioGroupItemProps = ComponentPropsWithoutRef<typeof Ark.Item> & {
+export type RadioGroupItemProps = ComponentProps<typeof Ark.Item> & {
   children?: ReactNode
 }
 

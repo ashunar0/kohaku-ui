@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 import type { Emphasis, Size, Tone } from "./types"
 
-export type BadgeProps = ComponentPropsWithoutRef<"span"> & {
+export type BadgeProps = ComponentProps<"span"> & {
   tone?: Tone
   emphasis?: Emphasis
   size?: Size

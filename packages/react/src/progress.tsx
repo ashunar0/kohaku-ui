@@ -1,7 +1,7 @@
 import { Progress as Ark } from "@ark-ui/react"
-import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { useId, type ComponentProps, type ReactNode } from "react"
 
-export type ProgressProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type ProgressProps = ComponentProps<typeof Ark.Root> & {
   /** 何の進み具合か。省略するときは aria-label を付ける */
   label?: ReactNode
   /** 右上に「40%」のような値を出す */

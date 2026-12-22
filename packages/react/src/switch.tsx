@@ -1,9 +1,9 @@
 import { Switch as Ark } from "@ark-ui/react"
-import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { useId, type ComponentProps, type ReactNode } from "react"
 import { useDescribedBy } from "./field-context"
 import { VisuallyHidden } from "./visually-hidden"
 
-export type SwitchProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type SwitchProps = ComponentProps<typeof Ark.Root> & {
   children?: ReactNode
   /** ラベルの下に出す補足。読み上げではラベルとは別に、補足として読まれる */
   description?: ReactNode

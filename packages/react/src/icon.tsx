@@ -1,5 +1,5 @@
 import type { Size } from "./types"
-import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from "react"
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react"
 
 /**
  * docs/contract.md の Icon。Lucide 等の SVG に大きさの規約を与える。
@@ -15,7 +15,7 @@ import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, 
  *    aria-hidden を足すだけで、幾何には触らない（ライブラリ側が持っている）
  *      <Icon asChild><Search /></Icon>
  */
-export type IconProps = ComponentPropsWithoutRef<"svg"> & {
+export type IconProps = ComponentProps<"svg"> & {
   /** kohaku は sm / md（既定）/ lg / xl を用意している */
   size?: Size
   /** children の <svg> に data-* を付けるだけにする。kohaku は <svg> を出さない */

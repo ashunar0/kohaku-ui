@@ -1,8 +1,8 @@
 import { DatePicker as Ark, Portal, useFieldContext } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { useDescribedBy } from "./field-context"
 
-type RootProps = ComponentPropsWithoutRef<typeof Ark.Root>
+type RootProps = ComponentProps<typeof Ark.Root>
 
 export type DatePickerProps = RootProps & {
   /**

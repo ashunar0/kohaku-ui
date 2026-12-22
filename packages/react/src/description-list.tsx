@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 
-export type DescriptionListProps = ComponentPropsWithoutRef<"dl">
-export type DescriptionListItemProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
+export type DescriptionListProps = ComponentProps<"dl">
+export type DescriptionListItemProps = Omit<ComponentProps<"div">, "children"> & {
   /** 項目名 */
   term: ReactNode
   /** 値 */

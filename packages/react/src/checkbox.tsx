@@ -1,8 +1,8 @@
 import { Checkbox as Ark } from "@ark-ui/react"
-import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { useId, type ComponentProps, type ReactNode } from "react"
 import { useDescribedBy } from "./field-context"
 
-export type CheckboxProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type CheckboxProps = ComponentProps<typeof Ark.Root> & {
   /** チェックマークを差し替える。省略すると CSS が --kh-glyph-check を描く */
   indicator?: ReactNode
   /** indeterminate の絵柄を差し替える。省略すると --kh-glyph-minus */

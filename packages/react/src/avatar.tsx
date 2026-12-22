@@ -1,7 +1,7 @@
 import { Avatar as Ark } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type AvatarProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type AvatarProps = ComponentProps<typeof Ark.Root> & {
   /** 利用者の名前。画像が無い・読み込めないときは 1 文字目を出す。画像の代わりの文字（alt）にもなる */
   name: string
   /** 画像の URL */

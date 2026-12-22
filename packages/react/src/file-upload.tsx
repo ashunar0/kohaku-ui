@@ -1,8 +1,8 @@
 import { FileUpload as Ark, type FileUploadFileError } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { useDescribedBy } from "./field-context"
 
-export type FileUploadProps = ComponentPropsWithoutRef<typeof Ark.Root> & {
+export type FileUploadProps = ComponentProps<typeof Ark.Root> & {
   label?: ReactNode
   /** ドロップ領域の文言。既定は「ここにファイルをドロップ」 */
   dropzoneText?: ReactNode

@@ -1,8 +1,8 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 import type { Size } from "./types"
 import { VisuallyHidden } from "./visually-hidden"
 
-export type SpinnerProps = ComponentPropsWithoutRef<"span"> & {
+export type SpinnerProps = ComponentProps<"span"> & {
   /** sm 16 / md 24（既定）/ lg 32px */
   size?: Size
   /** 読み上げる文言。画面には出ない */

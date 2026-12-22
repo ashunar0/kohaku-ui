@@ -1,10 +1,10 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
 /* data-scope / data-part は props より後ろに置いて残す（docs/contract.md の 1 章） */
 const attrs = (part: string) => ({ "data-scope": "table", "data-part": part })
 const flag = (on: boolean | undefined) => (on ? "" : undefined)
 
-export type TableRootProps = ComponentPropsWithoutRef<"table">
+export type TableRootProps = ComponentProps<"table">
 
 function Root(props: TableRootProps) {
   return (
@@ -14,20 +14,20 @@ function Root(props: TableRootProps) {
   )
 }
 
-function Header(props: ComponentPropsWithoutRef<"thead">) {
+function Header(props: ComponentProps<"thead">) {
   return <thead {...props} {...attrs("header")} />
 }
 
-function Body(props: ComponentPropsWithoutRef<"tbody">) {
+function Body(props: ComponentProps<"tbody">) {
   return <tbody {...props} {...attrs("body")} />
 }
 
 /** 合計の行など */
-function Footer(props: ComponentPropsWithoutRef<"tfoot">) {
+function Footer(props: ComponentProps<"tfoot">) {
   return <tfoot {...props} {...attrs("footer")} />
 }
 
-export type TableRowProps = ComponentPropsWithoutRef<"tr"> & {
+export type TableRowProps = ComponentProps<"tr"> & {
   /** 選択中の行。見た目だけなので、選択中であることは行の中のチェックボックスなどで伝える */
   selected?: boolean
   /** 該当なしの行。中の Cell は 1 つだけにし、colSpan で全列をまたぐ */
@@ -48,8 +48,8 @@ type CellOptions = {
 }
 const cell = ({ numeric, fit, align }: CellOptions) => ({ "data-numeric": flag(numeric), "data-fit": flag(fit), "data-align": align })
 
-export type TableHeadProps = Omit<ComponentPropsWithoutRef<"th">, "align"> & CellOptions
-export type TableCellProps = Omit<ComponentPropsWithoutRef<"td">, "align"> & CellOptions
+export type TableHeadProps = Omit<ComponentProps<"th">, "align"> & CellOptions
+export type TableCellProps = Omit<ComponentProps<"td">, "align"> & CellOptions
 
 /** 列の見出し */
 function Head({ numeric, fit, align, ...props }: TableHeadProps) {

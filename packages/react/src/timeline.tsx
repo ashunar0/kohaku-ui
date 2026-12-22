@@ -1,9 +1,9 @@
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
 export type TimelineState = "done" | "current" | "rejected" | "waiting"
 
-export type TimelineProps = ComponentPropsWithoutRef<"ol">
-export type TimelineItemProps = ComponentPropsWithoutRef<"li"> & {
+export type TimelineProps = ComponentProps<"ol">
+export type TimelineItemProps = ComponentProps<"li"> & {
   /** 完了 / いま / 差し戻し / まだ。丸の形と色が変わる。既定は waiting */
   state?: TimelineState
 }

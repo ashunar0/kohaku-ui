@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from "react"
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement } from "react"
 
 /**
  * 常に下線のあるリンク。hover で色が濃くなる。
@@ -10,7 +10,7 @@ import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, 
  *    ルーターの Link（自分で <a> を出すもの）はこちら
  *      <Link asChild><button type="button" onClick={open}>EX-1042</button></Link>
  */
-export type LinkProps = ComponentPropsWithoutRef<"a"> & {
+export type LinkProps = ComponentProps<"a"> & {
   /** children の要素に属性を渡すだけにする。kohaku は <a> を出さない */
   asChild?: boolean
 }

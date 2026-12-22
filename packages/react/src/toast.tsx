@@ -1,9 +1,9 @@
 import { Toast as Ark, Toaster as ArkToaster } from "@ark-ui/react"
-import type { ComponentPropsWithoutRef } from "react"
+import type { ComponentProps } from "react"
 
-export type ToasterProps = Omit<ComponentPropsWithoutRef<typeof ArkToaster>, "children"> & {
+export type ToasterProps = Omit<ComponentProps<typeof ArkToaster>, "children"> & {
   /** 中身を自分で組みたいときだけ渡す。省略すると title / description / action / 閉じるボタンを並べる */
-  children?: ComponentPropsWithoutRef<typeof ArkToaster>["children"]
+  children?: ComponentProps<typeof ArkToaster>["children"]
 }
 
 /**
