@@ -27,95 +27,31 @@
 /* VStack / HStack — kohaku に入った。ページ・見出しの行・絞り込み・一括操作・表の下・ヘッダーで
    flex を直書きしていた。header など意味のある要素には data-scope="stack" data-part="root" data-direction="row" を直接書く */
 
+/* アプリの枠とサイドバー — kohaku に入った（AppShell / Sidebar）。ここで書いていたのは
+   2 列の grid・サイドバーの固定・ヘッダーの高さ・ナビの項目 */
+
 /* ===========================================================
    B. この画面固有のレイアウト（kohaku に入れるものではない）
    =========================================================== */
 
 .app {
-  display: grid;
-  grid-template-columns: 15rem 1fr;
-  min-height: 100vh;
-  background: var(--kh-color-canvas);
+  --kh-app-shell-sidebar-width: 15rem;
 }
-
-.app-side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--kh-space-6);
-  /* 左右は詰める。項目側が内側 padding を持つので、ここで二重に空けると
-     文字の左端が中に入りすぎる */
-  padding: var(--kh-space-5) var(--kh-space-2);
-  /* ロゴの行（32px）の中心をヘッダー（56px）の中心にそろえる: (56 - 32) / 2 = 12px */
-  padding-block-start: var(--kh-space-3);
-  /* 画面の高さに固定し、本文だけスクロールさせる。
-     grid の既定（stretch）だと本文の長さに合わせて伸びてしまう */
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: 100dvh;
-  overflow-y: auto;
-  background: var(--kh-color-surface);
-  border-right: 1px solid var(--kh-color-border);
-}
-/* ブランド・ナビ・自分の 3 行は同じ内側 padding を持つ。
-   これで アイコンの左端 / 文字の左端 がそれぞれ 1 本の線に乗る */
-.app-brand,
-.app-nav a,
-.app-me {
-  padding-inline: var(--kh-space-2);
+.app-main {
+  --kh-app-shell-header-padding: var(--kh-space-8);
 }
 .app-brand {
-  display: flex;
-  align-items: center;
-  gap: var(--kh-space-3);
-  height: 2rem;
   font-size: var(--kh-text-lg);
   font-weight: 600;
   letter-spacing: var(--kh-tracking-tight);
 }
-.app-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.app-nav a {
-  display: flex;
-  align-items: center;
-  gap: var(--kh-space-3);
-  /* 行間 1.75 が効くと 38.75px の端数になる。ナビは 1 行しか来ないので詰める */
-  height: 2rem;
-  line-height: var(--kh-leading-none);
-  border-radius: var(--kh-radius-md);
-  /* 13px（text-sm）だと和文では小さい。ナビは本文と同じ段を使う */
-  font-size: var(--kh-text-md);
-  color: var(--kh-color-fg-body);
-  text-decoration: none;
-}
-.app-nav a:hover {
-  background: var(--kh-color-surface-muted);
-}
-.app-nav a[aria-current="page"] {
-  background: var(--kh-color-accent-subtle);
-  /* 文字もアイコン（currentColor）も青。P2 の上で 5.03:1、dark は P10 の上で 4.87:1 */
-  color: var(--kh-color-accent);
-  font-weight: 500;
-}
-.app-nav a span {
-  flex: 1;
-}
 .app-me {
   display: flex;
   align-items: center;
   gap: var(--kh-space-3);
-  margin-top: auto;
-  padding-top: var(--kh-space-4);
+  padding: var(--kh-space-4);
   line-height: var(--kh-leading-tight);
   border-top: 1px solid var(--kh-color-border);
-  /* 名前はナビと同じ段。役職（small）だけ sm に落とす */
-  font-size: var(--kh-text-md);
 }
 .app-me span:last-child {
   display: flex;
@@ -125,25 +61,11 @@
    補助文字は段を明示する */
 .app-me small {
   font-size: var(--kh-text-sm);
-}
-.app-me small {
   color: var(--kh-color-fg-muted);
 }
 
-.app-main {
-  min-width: 0;
-}
-/* 本文の上に固定する。区切りは下の線 1 本（地はどちらも白なので線で分ける） */
-.app-head {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  /* 線より上を 56px にする（線を高さに含めると中身の中心が 0.5px 上がり、ロゴの行とずれる） */
-  box-sizing: content-box;
-  height: 3.5rem;
-  padding: 0 var(--kh-space-8);
-  background: var(--kh-color-canvas);
-  border-bottom: 1px solid var(--kh-color-border);
+.app-tools {
+  margin-inline-start: auto;
 }
 .app-search {
   width: 16rem;

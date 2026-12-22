@@ -1,4 +1,4 @@
-import { Avatar, Breadcrumbs, HStack, Icon, IconButton, Input, Toaster, createToaster } from "@kohaku/react"
+import { AppShell, Avatar, Breadcrumbs, HStack, Icon, IconButton, Input, Sidebar, Toaster, createToaster } from "@kohaku/react"
 import { BarChart3, Bell, BookOpen, CircleHelp, Receipt, Search, Settings, Users } from "lucide-react"
 import { useEffect, useState } from "react"
 import { CategoriesPage } from "./CategoriesPage"
@@ -52,25 +52,26 @@ export function App() {
   const isImport = hash === "#/import"
   const detailId = hash.startsWith("#/expenses/") ? decodeURIComponent(hash.slice("#/expenses/".length)) : null
   return (
-    <div className="app">
-      {/* ── サイドナビ: kohaku に無いので利用側で組む ───────────── */}
-      <aside className="app-side">
-        <div className="app-brand">
+    <AppShell.Root className="app">
+      <AppShell.Sidebar>
+        <AppShell.Header className="app-brand">
           <Icon asChild><Receipt /></Icon>
           <span>Keihi</span>
-        </div>
-        <nav aria-label="メインメニュー">
-          <ul className="app-nav">
-            {nav.map(({ label, Glyph, href }) => (
-              <li key={label}>
-                <a href={href} aria-current={label === page ? "page" : undefined}>
-                  <Icon asChild><Glyph /></Icon>
-                  <span>{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        </AppShell.Header>
+        <AppShell.Body>
+          <Sidebar.Content>
+            <Sidebar.Group>
+              {nav.map(({ label, Glyph, href }) => (
+                <Sidebar.MenuItem key={label}>
+                  <Sidebar.MenuButton href={href} current={label === page}>
+                    <Icon asChild><Glyph /></Icon>
+                    {label}
+                  </Sidebar.MenuButton>
+                </Sidebar.MenuItem>
+              ))}
+            </Sidebar.Group>
+          </Sidebar.Content>
+        </AppShell.Body>
         <div className="app-me">
           <Avatar name="あさひ" />
           <span>
@@ -78,11 +79,11 @@ export function App() {
             <small>経理担当</small>
           </span>
         </div>
-      </aside>
+      </AppShell.Sidebar>
 
-      <main className="app-main">
+      <AppShell.Main className="app-main">
         {/* ── ヘッダー: 左にパンくず、右に全体の検索とヘルプ ─────── */}
-        <header className="app-head" data-scope="stack" data-part="root" data-direction="row" data-justify="between" data-gap="md">
+        <AppShell.Header>
           <Breadcrumbs>
             <Breadcrumbs.Item href="#">ホーム</Breadcrumbs.Item>
             {isNew || isImport || detailId ? (
@@ -94,7 +95,7 @@ export function App() {
               <Breadcrumbs.Item current>{page}</Breadcrumbs.Item>
             )}
           </Breadcrumbs>
-          <HStack gap="xs">
+          <HStack gap="xs" className="app-tools">
             <Input type="search" size="sm" icon={<Search />} placeholder="申請・メンバーを検索" aria-label="検索" className="app-search" />
             <IconButton emphasis="ghost" size="sm" label={unread ? `通知（未読 ${unread} 件）` : "通知"} indicator={unread > 0} asChild>
               <a href="#/notifications"><Icon asChild><Bell /></Icon></a>
@@ -103,13 +104,14 @@ export function App() {
               <Icon asChild><CircleHelp /></Icon>
             </IconButton>
           </HStack>
-        </header>
-        <div className="app-body">
+        </AppShell.Header>
+        {/* 画面を移ったら先頭から表示する */}
+        <AppShell.Body key={hash} className="app-body">
           {page === "設定" ? <SettingsPage /> : page === "メンバー" ? <MembersPage /> : page === "レポート" ? <ReportPage /> : page === "勘定科目" ? <CategoriesPage /> : page === "通知" ? <NotificationsPage items={notices} setItems={setNotices} /> : isNew ? <NewExpensePage /> : isImport ? <ImportPage /> : detailId ? <ExpenseDetailPage key={detailId} id={detailId} /> : <ExpensesPage />}
-        </div>
-      </main>
+        </AppShell.Body>
+      </AppShell.Main>
 
       <Toaster toaster={toaster} />
-    </div>
+    </AppShell.Root>
   )
 }

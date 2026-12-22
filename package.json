@@ -8,6 +8,7 @@
     "dev:react": "pnpm --filter kohaku-playground-react dev",
     "dev:vue": "pnpm --filter kohaku-playground-vue dev",
     "dev:saas": "pnpm --filter kohaku-example-saas dev",
+    "dev:chat": "pnpm --filter kohaku-example-chat dev",
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "ink": "node scripts/ink.mjs"
   }

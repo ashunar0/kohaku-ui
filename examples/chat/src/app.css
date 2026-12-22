@@ -1,0 +1,58 @@
+/* チャット固有のもの。kohaku には入れない */
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--kh-text-lg);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-avatar {
+  --kh-avatar-size: 1.25rem;
+}
+
+.topic {
+  overflow: hidden;
+  font-size: var(--kh-text-sm);
+  color: var(--kh-color-fg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.push {
+  margin-inline-start: auto;
+}
+
+/* ---- メッセージ（仮の表示） ---------------------------------------------- */
+.messages {
+  display: grid;
+  gap: var(--kh-space-5);
+  margin: 0;
+  padding: var(--kh-space-5) var(--kh-space-4);
+  list-style: none;
+}
+.message {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--kh-space-3);
+}
+.message p {
+  margin: 0;
+}
+.message time {
+  font-size: var(--kh-text-sm);
+  font-weight: 400;
+  color: var(--kh-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.composer {
+  display: flex;
+  flex: none;
+  gap: var(--kh-space-2);
+  padding: 0 var(--kh-space-4) var(--kh-space-4);
+}
+.composer > :first-child {
+  flex: 1;
+  min-width: 0;
+}
