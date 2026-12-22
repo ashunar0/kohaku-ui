@@ -1,0 +1,93 @@
+/* ==========================================================================
+   AppShell — アプリの画面全体の枠。サイドバー・本文・右の欄を並べる
+
+   root > sidebar / main / panel。それぞれの中に header と body を置く。
+   画面の高さに固定し、body がそれぞれ中でスクロールする。header の高さは共通なので、
+   下の線が 3 つの欄でそろう。
+
+   body は余白を持たない（一覧を端まで敷く画面と、余白を取る画面の両方があるため）。
+   幅と高さは L3 で寄せる:
+     --kh-app-shell-sidebar-width / --kh-app-shell-panel-width / --kh-app-shell-height
+     --kh-app-shell-header-height / --kh-app-shell-header-padding（左右）
+   ========================================================================== */
+
+@layer kohaku {
+  [data-scope="app-shell"][data-part="root"] {
+    display: grid;
+    /* sidebar と panel は置いたときだけ列ができる */
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    height: var(--kh-app-shell-height, 100dvh);
+    background: var(--kh-color-canvas);
+  }
+
+  [data-scope="app-shell"]:is([data-part="sidebar"], [data-part="main"], [data-part="panel"]) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  [data-scope="app-shell"][data-part="sidebar"] {
+    grid-column: 1;
+    width: var(--kh-app-shell-sidebar-width, 16rem);
+    background: var(--kh-color-surface);
+    border-inline-end: 1px solid var(--kh-color-border);
+  }
+  [data-scope="app-shell"][data-part="main"] {
+    grid-column: 2;
+  }
+  [data-scope="app-shell"][data-part="panel"] {
+    grid-column: 3;
+    width: var(--kh-app-shell-panel-width, 24rem);
+    border-inline-start: 1px solid var(--kh-color-border);
+  }
+
+  [data-scope="app-shell"][data-part="header"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--kh-space-3);
+    /* 線を高さに含めない。含めると中身の中心が 0.5px 上がる */
+    box-sizing: content-box;
+    height: var(--kh-app-shell-header-height, 3.5rem);
+    padding-inline: var(--kh-app-shell-header-padding, var(--kh-space-4));
+    border-bottom: 1px solid var(--kh-color-border);
+  }
+
+  [data-scope="app-shell"][data-part="body"] {
+    flex: 1;
+    /* 中の position: absolute（Checkbox の隠れた input・VisuallyHidden など）の基準にする。
+       無いと枠の外を基準に置かれて、ページ全体にもスクロールが出る */
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  /* 端まで敷かれているので、輪は内側に描く */
+  [data-scope="app-shell"][data-part="body"]:focus-visible {
+    outline: var(--kh-ring-width) solid var(--kh-color-ring);
+    outline-offset: calc(var(--kh-ring-width) * -1);
+  }
+
+  /* 3 列が入らない幅では、右の欄を本文の場所に出す */
+  @media (max-width: 64rem) {
+    [data-scope="app-shell"][data-part="root"]:has(> [data-scope="app-shell"][data-part="panel"])
+      > [data-scope="app-shell"][data-part="main"] {
+      display: none;
+    }
+    [data-scope="app-shell"][data-part="panel"] {
+      grid-column: 2;
+      width: auto;
+      border-inline-start: 0;
+    }
+  }
+
+  /* 印刷では高さの固定を外す。外さないと、画面に見えている分しか印刷されない */
+  @media print {
+    [data-scope="app-shell"][data-part="root"] {
+      height: auto;
+    }
+    [data-scope="app-shell"][data-part="body"] {
+      overflow: visible;
+    }
+  }
+}

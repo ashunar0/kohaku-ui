@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Sidebar — サイドバーに置くメニュー
+
+   content（nav）> group > group-label / menu（ul）> menu-item（li）> menu-button（a）
+   part の名前は hisui の Sidebar に合わせている（docs/contract.md）。
+   列そのものの幅・線・スクロールは AppShell が持つ。
+
+   項目は 32px。何十個も並ぶときは content に data-size="sm"（28px）。
+   現在地は aria-current="page"、未読は data-unread で見る。
+   ========================================================================== */
+
+@layer kohaku {
+  [data-scope="sidebar"][data-part="content"] {
+    --_item-height: var(--kh-sidebar-item-height, 2rem);
+    --_item-gap: var(--kh-space-3);
+
+    display: grid;
+    /* 既定の auto だと、長い名前に合わせて列がサイドバーより広がる */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kh-space-5);
+    /* 左右は詰める。項目も内側に余白を持つので、合わせて 16px になる */
+    padding: var(--kh-space-3) var(--kh-space-2);
+    font-size: var(--kh-text-md);
+  }
+  [data-scope="sidebar"][data-part="content"][data-size="sm"] {
+    --_item-height: var(--kh-sidebar-item-height, 1.75rem);
+    --_item-gap: var(--kh-space-2);
+  }
+
+  [data-scope="sidebar"][data-part="group-label"] {
+    margin: 0 0 var(--kh-space-1);
+    padding-inline: var(--kh-space-2);
+    font-size: var(--kh-text-sm);
+    font-weight: 500;
+    color: var(--kh-color-fg-muted);
+  }
+  [data-scope="sidebar"][data-part="menu"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-scope="sidebar"][data-part="menu-button"] {
+    display: flex;
+    align-items: center;
+    gap: var(--_item-gap);
+    height: var(--_item-height);
+    padding-inline: var(--kh-space-2);
+    border-radius: var(--kh-radius-md);
+    color: var(--kh-color-fg-body);
+    line-height: var(--kh-leading-ui);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  [data-scope="sidebar"][data-part="menu-button"]:hover {
+    background: var(--kh-color-surface-muted);
+  }
+  [data-scope="sidebar"][data-part="menu-button"]:focus-visible {
+    outline: var(--kh-ring-width) solid var(--kh-color-ring);
+    /* 列がスクロールするので、外に描くと端で切れる */
+    outline-offset: calc(var(--kh-ring-width) * -1);
+  }
+  [data-scope="sidebar"][data-part="menu-button"][data-unread] {
+    color: var(--kh-color-fg);
+    font-weight: 600;
+  }
+  [data-scope="sidebar"][data-part="menu-button"][aria-current="page"] {
+    background: var(--kh-color-accent-subtle);
+    color: var(--kh-color-accent);
+    font-weight: 500;
+  }
+
+  [data-scope="sidebar"][data-part="menu-label"] {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ハイコントラスト表示では淡い地が消えるので、現在地は塗りで示す */
+  @media (forced-colors: active) {
+    [data-scope="sidebar"][data-part="menu-button"][aria-current="page"] {
+      background: var(--kh-color-accent);
+      color: var(--kh-color-accent-fg);
+    }
+  }
+}

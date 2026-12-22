@@ -25,6 +25,8 @@ export { PasswordInput, type PasswordInputProps } from "./password-input"
 export { Textarea, type TextareaProps } from "./textarea"
 export { Icon, type IconProps } from "./icon"
 export { Group, Actions, Affix, type GroupProps, type ActionsProps, type AffixProps } from "./layout"
+export { AppShell } from "./app-shell"
+export { Sidebar, type SidebarContentProps, type SidebarGroupProps, type SidebarMenuButtonProps } from "./sidebar"
 export { Stack, VStack, HStack, type StackProps, type VStackProps, type HStackProps } from "./stack"
 
 // Ark に組み立て規約を被せたもの

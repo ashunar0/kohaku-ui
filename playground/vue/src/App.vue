@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  Actions, Affix, Alert, Avatar, DescriptionList, Timeline, Steps, PasswordInput, Badge, Breadcrumbs, Button, HStack, IconButton, Link, Spinner, Tag, VisuallyHidden, VStack, Card, Checkbox, Collapsible, DatePicker, Dialog, Field, FileUpload, Group,
+  Actions, Affix, Alert, AppShell, Sidebar, Avatar, DescriptionList, Timeline, Steps, PasswordInput, Badge, Breadcrumbs, Button, HStack, IconButton, Link, Spinner, Tag, VisuallyHidden, VStack, Card, Checkbox, Collapsible, DatePicker, Dialog, Field, FileUpload, Group,
   Icon, Input, Menu, Pagination, Popover, Progress, RadioGroup, Select, Switch, Table, Tabs, Toaster, Tooltip,
   createListCollection, createToaster, parseDate,
 } from "@kohaku/vue"
@@ -171,6 +171,24 @@ const h2 = {
         <Link as-child><button type="button" @click="toaster.create({ title: 'EX-1042 を開きました' })">EX-1042</button></Link>
       </p>
     </div>
+
+    <h2 :style="h2">AppShell / Sidebar — 3 列の枠と、中のメニュー</h2>
+    <AppShell.Root style="--kh-app-shell-height: 14rem; --kh-app-shell-panel-width: 12rem">
+      <AppShell.Sidebar>
+        <AppShell.Header><strong>琥珀商事</strong></AppShell.Header>
+        <AppShell.Body>
+          <Sidebar.Content size="sm" aria-label="チャンネル">
+            <Sidebar.Group label="チャンネル">
+              <Sidebar.MenuItem><Sidebar.MenuButton href="#" unread>全体連絡</Sidebar.MenuButton></Sidebar.MenuItem>
+              <Sidebar.MenuItem><Sidebar.MenuButton as-child current><a href="#">開発</a></Sidebar.MenuButton></Sidebar.MenuItem>
+              <Sidebar.MenuItem><Sidebar.MenuButton href="#"><Sidebar.MenuLabel>カスタマーサポート-問い合わせ共有</Sidebar.MenuLabel></Sidebar.MenuButton></Sidebar.MenuItem>
+            </Sidebar.Group>
+          </Sidebar.Content>
+        </AppShell.Body>
+      </AppShell.Sidebar>
+      <AppShell.Main><AppShell.Header>本文</AppShell.Header><AppShell.Body>中身</AppShell.Body></AppShell.Main>
+      <AppShell.Panel aria-label="スレッド"><AppShell.Header>右の欄</AppShell.Header><AppShell.Body>中身</AppShell.Body></AppShell.Panel>
+    </AppShell.Root>
 
     <h2 :style="h2">Breadcrumbs — nav / ol と区切りは隠れている</h2>
     <div style="display: grid; gap: 1rem">

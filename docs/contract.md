@@ -88,7 +88,7 @@ Field と Fieldset は id と状態を中の入力欄に配る。ほかは振る
 
 - 文の中に置く部品（Icon、Link など）は、文字サイズを自分で持たない。周りの文字の大きさに合わせるため。
   Link は文字を持つので、書体と行間も持たない。持つと、文の途中で字が変わり、その行だけ高くなる
-- 並べるための箱（Stack、Actions、Group）は、文字組みを持たない。自分では文字を持たず、中身の大きさは中身か周りが決めるため。
+- 並べるための箱（Stack、Actions、Group、AppShell）は、文字組みを持たない。自分では文字を持たず、中身の大きさは中身か周りが決めるため。
   たとえば 12px の補足の中に置いた Stack が、16px に変わらないようにする
 
 - reset と base（ページ全体に効く CSS）は契約に含めない。入れるかどうかはページが決める
@@ -219,6 +219,58 @@ CSS は両方に当てる。ただし処理中は押せない見た目（薄く�
   変わると画面が崩れるため。既定: 縦、折り返さない、`gap` は `md`、`align` は `stretch`（縦）・`center`（横）、`justify` は `start`
 - `data-gap` の名前は段の順番だけを決める。実際の長さはデザインシステムが決める（小さい順に並んでいればよい）。
   差し替えたときに、詰まり具合もそのデザインシステムのものになる
+
+### AppShell（案）
+
+アプリの画面全体の枠。kohaku だけが用意している（2026-12-23）。hisui にはまだ無い。
+
+```html
+<div data-scope="app-shell" data-part="root">
+  <aside data-scope="app-shell" data-part="sidebar">
+    <header data-scope="app-shell" data-part="header">…</header>
+    <div data-scope="app-shell" data-part="body">…</div>
+  </aside>
+  <main data-scope="app-shell" data-part="main">…</main>
+  <aside data-scope="app-shell" data-part="panel" aria-label="スレッド">…</aside>
+</div>
+```
+
+| part | 要素 |
+|---|---|
+| `root` | `div` |
+| `sidebar` / `panel` | `aside`（省いてよい） |
+| `main` | `main` |
+| `header` | `header`（`sidebar` / `main` / `panel` の中） |
+| `body` | `div`（中でスクロールする） |
+
+使う軸: なし
+
+- `panel` は開いている間だけ置く。閉じていることを表す属性は持たない
+
+### Sidebar（案）
+
+サイドバーに置くメニュー。part の名前は hisui の Sidebar に合わせたが、マークアップはまだ同じではない。
+
+```html
+<nav data-scope="sidebar" data-part="content" data-size="sm" aria-label="チャンネル">
+  <div data-scope="sidebar" data-part="group">
+    <h2 data-scope="sidebar" data-part="group-label" id="g1">チャンネル</h2>
+    <ul data-scope="sidebar" data-part="menu" aria-labelledby="g1">
+      <li data-scope="sidebar" data-part="menu-item">
+        <a data-scope="sidebar" data-part="menu-button" href="/dev" aria-current="page">
+          <span data-scope="sidebar" data-part="menu-label">開発</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+```
+
+使う軸: `data-size`（`content` に付ける。kohaku は `sm`）
+
+- 現在のページは `menu-button` の `aria-current="page"`
+- 未読は `menu-button` の `data-unread`。色と太さだけでは読み上げに伝わらないので、`aria-description` も付ける
+- hisui との違い: hisui には `menu`（`ul`）・`menu-label`・`data-unread`・`data-size` が無く、`menu-item` は `div`
 
 ### Icon
 

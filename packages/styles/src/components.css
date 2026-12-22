@@ -17,6 +17,8 @@
 @import "./components/fieldset.css";
 @import "./components/group.css";
 @import "./components/stack.css";
+@import "./components/app-shell.css";
+@import "./components/sidebar.css";
 @import "./components/timeline.css";
 @import "./components/steps.css";
 @import "./components/affix.css";
