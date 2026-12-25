@@ -13,6 +13,9 @@
     font-size: var(--kh-text-md);
     line-height: var(--kh-leading-normal);
     letter-spacing: var(--kh-tracking-normal);
+    /* 文字を細く描く。macOS でだけ変わる。無いと、線が太くにじんで見える */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background: var(--kh-color-bg);
     color: var(--kh-color-fg);
     /* 和文の禁則・改行 */
