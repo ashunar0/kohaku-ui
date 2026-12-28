@@ -3,17 +3,21 @@
      backdrop / positioner / content / title / description / close-trigger
      content と backdrop には data-state="open|closed" が付く */
 
+  /* Ark が開いた順に振る番号（--layer-index。0 から）を足し、後から開いた Dialog を上に出す。
+     足さないと DOM の順で決まり、lazyMount が無いと後から開いたほうが後ろに隠れることがある。
+     閉じ始めると Ark は番号を先に消す。fallback を 0 にすると、閉じるアニメーションの間だけ下の Dialog の
+     後ろに回るので 9 にする。10 以上にすると、中で開く Popover や Select（60）に届いてしまう */
   [data-scope="dialog"][data-part="backdrop"] {
     position: fixed;
     inset: 0;
-    z-index: var(--kh-z-overlay, 50);
+    z-index: calc(var(--kh-z-overlay, 50) + var(--layer-index, 9));
     background: var(--kh-color-overlay);
   }
 
   [data-scope="dialog"][data-part="positioner"] {
     position: fixed;
     inset: 0;
-    z-index: var(--kh-z-overlay, 50);
+    z-index: calc(var(--kh-z-overlay, 50) + var(--layer-index, 9));
     display: flex;
     align-items: center;
     justify-content: center;

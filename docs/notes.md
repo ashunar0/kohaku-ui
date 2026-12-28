@@ -2809,3 +2809,17 @@ React 18 では関数の部品に ref が渡らないので、`@kohaku/react` �
   枠の幅が 0 になり、トーストが 34px につぶれる
 - 境界は `width < 40rem`。`max-width: 40rem` は 640px を含み、Tailwind の `sm`（640px 以上）と 1px 重なっていた
 - `offsets` の左右を 0 にしてずれを避けていた利用側は、その指定を外す。残すと、狭い画面でトーストが画面の端に付く
+
+### 重ねて開いた Dialog を、開いた順に上へ出す（2026-12-28）
+
+z-index がどの Dialog も 50 で、重なりは DOM の順で決まっていた。`lazyMount` が無いと閉じていても DOM にあるので、
+後から開いたほうが後ろに隠れることがあった。Ark が開いた順に振る `--layer-index` を足した。
+
+- **fallback は 9。** Ark は閉じ始めると番号を先に消す。0 にすると、閉じるアニメーションの間だけ下の Dialog の後ろに回る
+- **Popover・Menu・Select・Combobox・DatePicker には足さない。** Ark は content の z-index を開いた直後に 1 回だけ読む。
+  `lazyMount` があると番号が付く前に読むので、足すと重ねた Dialog の中の Select が隠れた（試して確認）
+- 上に重ねる Dialog には、これからも `lazyMount` と `unmountOnExit` を付ける。付けないと、下の Dialog を開いたときに
+  Ark が付けた `aria-hidden` が残り、読み上げソフトで読めない
+- **残っている問題（前から）。** Popover の中から開いた Dialog は Popover の後ろに出る。`lazyMount` の無い Popover の中の
+  Select は、Popover の後ろに隠れることがある。どちらも Ark が z-index を 1 回しか読まないため、CSS だけでは直せない。
+  Dialog を開くときに Popover を閉じる・中の Select に `lazyMount` を付ける、で避けられる

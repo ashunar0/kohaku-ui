@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Actions, Button, Dialog, Field } from "@kohaku/react"
+import { useState } from "react"
 
 /**
  * Portal / Backdrop / Positioner は `Dialog.Content` の内側に隠れている。
@@ -110,3 +111,47 @@ export const WithoutBackdrop: Story = {
     </Dialog.Root>
   ),
 }
+
+function NestedDialogs() {
+  const [editing, setEditing] = useState(false)
+  const [confirming, setConfirming] = useState(false)
+  return (
+    <>
+      <Button onClick={() => setEditing(true)}>プロフィールを編集</Button>
+      <Dialog.Root open={confirming} onOpenChange={(d) => setConfirming(d.open)} lazyMount unmountOnExit>
+        <Dialog.Content>
+          <Dialog.Title>変更を破棄しますか？</Dialog.Title>
+          <Dialog.Description>入力した内容は保存されません。</Dialog.Description>
+          <Actions>
+            <Dialog.CloseTrigger asChild><Button emphasis="outline">キャンセル</Button></Dialog.CloseTrigger>
+            <Button tone="danger" onClick={() => { setConfirming(false); setEditing(false) }}>破棄する</Button>
+          </Actions>
+        </Dialog.Content>
+      </Dialog.Root>
+      <Dialog.Root open={editing} onOpenChange={(d) => setEditing(d.open)}>
+        <Dialog.Content>
+          <Dialog.Title>プロフィールを編集</Dialog.Title>
+          <Field.Root>
+            <Field.Label>表示名</Field.Label>
+            <Field.Input defaultValue="あさひ" />
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>自己紹介</Field.Label>
+            <Field.Textarea rows={6} />
+          </Field.Root>
+          <Actions>
+            <Button emphasis="outline" onClick={() => setConfirming(true)}>変更を破棄</Button>
+            <Dialog.CloseTrigger asChild><Button>保存する</Button></Dialog.CloseTrigger>
+          </Actions>
+        </Dialog.Content>
+      </Dialog.Root>
+    </>
+  )
+}
+
+/**
+ * Dialog の上に Dialog を開く。後から開いたほうが上に出る。
+ * 上に重ねる Dialog には `lazyMount` と `unmountOnExit` を付ける。
+ * 付けないと、下の Dialog を開いたときに Ark が付けた `aria-hidden` が残り、読み上げソフトで読めない
+ */
+export const Nested: Story = { render: () => <NestedDialogs /> }
