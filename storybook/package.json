@@ -18,7 +18,7 @@
     "vite": "^8.3.0"
   },
   "dependencies": {
-    "@ark-ui/react": "^5.39.2",
+    "@ark-ui/react": "^5.40.3",
     "@kohaku/react": "workspace:*",
     "@kohaku/styles": "workspace:*"
   }

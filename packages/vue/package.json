@@ -14,11 +14,11 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "peerDependencies": {
-    "@ark-ui/vue": ">=5",
+    "@ark-ui/vue": ">=5.40.0",
     "vue": ">=3.5"
   },
   "devDependencies": {
-    "@ark-ui/vue": "^5.39.2",
+    "@ark-ui/vue": "^5.40.3",
     "typescript": "~5.9.3",
     "vue": "^3.5.43",
     "vue-tsc": "^3.3.11"
