@@ -118,7 +118,7 @@ function NestedDialogs() {
   return (
     <>
       <Button onClick={() => setEditing(true)}>プロフィールを編集</Button>
-      <Dialog.Root open={confirming} onOpenChange={(d) => setConfirming(d.open)} lazyMount unmountOnExit>
+      <Dialog.Root open={confirming} onOpenChange={(d) => setConfirming(d.open)}>
         <Dialog.Content>
           <Dialog.Title>変更を破棄しますか？</Dialog.Title>
           <Dialog.Description>入力した内容は保存されません。</Dialog.Description>
@@ -149,9 +149,5 @@ function NestedDialogs() {
   )
 }
 
-/**
- * Dialog の上に Dialog を開く。後から開いたほうが上に出る。
- * 上に重ねる Dialog には `lazyMount` と `unmountOnExit` を付ける。
- * 付けないと、下の Dialog を開いたときに Ark が付けた `aria-hidden` が残り、読み上げソフトで読めない
- */
+/** Dialog の上に Dialog を開く。書いた順に関係なく、後から開いたほうが上に出る */
 export const Nested: Story = { render: () => <NestedDialogs /> }

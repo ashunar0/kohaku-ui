@@ -123,7 +123,7 @@
   /* ---- カレンダー ---------------------------------------------------------
      面は Select / Menu のドロップダウンと同じ。中身が表なので padding だけ広い */
   [data-scope="date-picker"][data-part="content"] {
-    z-index: var(--kh-z-popover, 60);
+    z-index: calc(var(--kh-z-popover, 60) + var(--layer-index, 9));
     padding: var(--kh-space-3);
     font-size: var(--kh-text-md);
     line-height: var(--kh-leading-ui);

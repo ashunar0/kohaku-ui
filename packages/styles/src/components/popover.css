@@ -5,7 +5,7 @@
 
   [data-scope="popover"][data-part="content"] {
     /* positioner ではなく content に書く（select.css 参照） */
-    z-index: var(--kh-z-popover, 60);
+    z-index: calc(var(--kh-z-popover, 60) + var(--layer-index, 9));
     width: max-content;
     max-width: var(--kh-popover-max-width, 20rem);
     padding: var(--kh-popover-padding, var(--kh-space-4));

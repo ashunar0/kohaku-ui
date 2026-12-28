@@ -4,7 +4,7 @@
      面と項目は Select のドロップダウンにそろえる（並んで出てくる部品なので） */
 
   [data-scope="menu"][data-part="content"] {
-    z-index: var(--kh-z-popover, 60);
+    z-index: calc(var(--kh-z-popover, 60) + var(--layer-index, 9));
     min-width: 10rem;
     padding: var(--kh-space-1);
     background: var(--kh-color-surface);

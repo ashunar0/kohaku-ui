@@ -67,10 +67,11 @@
 
   /* ---- ドロップダウン。Combobox の候補も同じ見た目 ------------------------- */
   /* z-index は content に書く。Ark は content の z-index を読んで positioner の
-     インライン style（z-index: var(--z-index)）に写すので、positioner に書いても負ける */
+     インライン style（z-index: var(--z-index)）に写すので、positioner に書いても負ける。
+     --layer-index は開いた順の番号。60 は Dialog とそろえる（dialog.css 参照） */
 
   :is([data-scope="select"], [data-scope="combobox"])[data-part="content"] {
-    z-index: var(--kh-z-popover, 60);
+    z-index: calc(var(--kh-z-popover, 60) + var(--layer-index, 9));
     min-width: var(--reference-width, 10rem);
     max-height: 18rem;
     overflow-y: auto;

@@ -1894,6 +1894,7 @@ input と同じ枠は当たっていたが、エラー・フォーカス・無�
 
 `ids={{ control }}` は名前に反して Field の外側の箱（role=group）の id になる（Ark 5.39 の use-field.js）。
 入力欄と label の htmlFor は `Field.Root` の `id` で決まる。エラーの一覧から入力欄へ飛ばすなら `id` を使う。
+（Ark 5.40 で直り、`ids.control` は入力欄の id になった。`id` を使う書き方はそのままでよい）
 
 ## 2026-11-12 PasswordInput（Ark の password-input）
 
@@ -2816,10 +2817,35 @@ z-index がどの Dialog も 50 で、重なりは DOM の順で決まってい�
 後から開いたほうが後ろに隠れることがあった。Ark が開いた順に振る `--layer-index` を足した。
 
 - **fallback は 9。** Ark は閉じ始めると番号を先に消す。0 にすると、閉じるアニメーションの間だけ下の Dialog の後ろに回る
-- **Popover・Menu・Select・Combobox・DatePicker には足さない。** Ark は content の z-index を開いた直後に 1 回だけ読む。
-  `lazyMount` があると番号が付く前に読むので、足すと重ねた Dialog の中の Select が隠れた（試して確認）
-- 上に重ねる Dialog には、これからも `lazyMount` と `unmountOnExit` を付ける。付けないと、下の Dialog を開いたときに
-  Ark が付けた `aria-hidden` が残り、読み上げソフトで読めない
-- **残っている問題（前から）。** Popover の中から開いた Dialog は Popover の後ろに出る。`lazyMount` の無い Popover の中の
-  Select は、Popover の後ろに隠れることがある。どちらも Ark が z-index を 1 回しか読まないため、CSS だけでは直せない。
-  Dialog を開くときに Popover を閉じる・中の Select に `lazyMount` を付ける、で避けられる
+- このときは Dialog だけに足した。Popover などは Ark 5.39 では直せず、下の節で Ark を上げて直した
+
+### Popover・Menu・Select なども、開いた順に上へ出す（2026-12-28）
+
+Popover の中から開いた Dialog と、`lazyMount` の無い Select・Menu・Combobox・DatePicker・Popover が、Popover の後ろに隠れていた。
+原因は 2 つ。
+
+- **基準の値が違っていた。** Dialog は 50 に番号を足し、Popover などは 60 で固定だった。番号は種類をまたいだ通しなので、
+  Popover（60）の中の Dialog は 51 になって負ける
+- **Ark 5.39 は、Popover・Menu・Select・Combobox の z-index を開いた直後に 1 回だけ読む。** `lazyMount` があると、番号が付く前に読む。
+  Zag 1.46（Ark 5.40）で、番号が変わるたびに読み直すようになった（chakra-ui/zag の #3425 と #3426）
+
+直し方は、同じ確認（React、128 通り）に 3 つの案をかけて選んだ。問題が出たのは、直す前が 77、CSS だけが 52、Ark を上げるだけが 67、両方が 18。
+残った 18 は重なりの不具合ではない（確認のしかたの誤り、Tooltip の Esc、閉じる途中の Menu）。
+
+- **Ark を 5.40.3 に上げ、`@kohaku/react` と `@kohaku/vue` の対応を Ark 5.40 以上にした。** 5.39 のまま CSS だけ新しくすると、
+  `lazyMount` を付けた Popover の中の面が後ろに隠れる
+- **基準は 50 でなく 60 にそろえた。** Popover を 50 に下げると、利用側が 50 番台に置いた要素に隠れるようになる。
+  Dialog を上げるほうが影響が小さい。`--kh-z-overlay` と `--kh-z-popover` を変えるときは、2 つを同じ値にする
+- 開いた面は 60 から 69 に入り、Tooltip（70）はその上に出る。10 枚以上重ねると Tooltip に届く
+- **上に重ねる Dialog に `lazyMount` と `unmountOnExit` は要らなくなった。** Ark 5.40 は、後から開いた面の `aria-hidden` を外す
+- 確かめた組み合わせは、Popover か Dialog の中の Popover・Dialog・Menu・Select・Combobox・DatePicker・Tooltip と、その 3 段から 5 段、
+  サブメニュー、Menu から開く Dialog、トースト。`lazyMount` の有無、開き直し、Esc、外側のクリック、1280px と 390px を React と Vue で見た
+- **変えていないこと。** 面の中の Tooltip が出ているときに Esc を押すと、Tooltip と下の面が一緒に閉じる（Ark の動き）。
+  Menu の項目から Dialog を開くと、消えていく Menu が 0.13 秒ほど Dialog の上に残ることがある
+- Drawer は kohaku に CSS が無いので対象外。足すときは、Dialog と同じく 60 に番号を足す
+
+Ark を上げたことに合わせて直したもの。
+
+- `Field` のエラー文を `aria-describedby` に足す処理を外した。Ark 5.40 が同じ順番で足すようになった
+- Combobox の件数の読み上げが増えたので、日本語の文言を足した
+- Storybook の全 178 ストーリーで、見た目の差は 0
