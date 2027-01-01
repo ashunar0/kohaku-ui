@@ -62,7 +62,7 @@ packages:
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
   '@kohaku-next/react@file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz':
-    resolution: {integrity: sha512-TfDzfEQHZe11is7XPOnEeOJKyAF6NdgE4DOYM15XUgBiqBQOm+CrRaF5Sz8Gkvqtm5XjNj4/ckyKFkCOz/7vdg==, tarball: file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz}
+    resolution: {integrity: sha512-s0cKVMxdMxMdwZL0o6akvrLSc3hEHqDx+FN1R3FIvnokUeot3P42l7uCPLUNVw8ZKkaBI27aMEdGb4PwGqvNsQ==, tarball: file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       react: ^19.0.0

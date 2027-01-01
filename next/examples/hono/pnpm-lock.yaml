@@ -49,7 +49,7 @@ packages:
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
   '@kohaku-next/hono@file:../../packages/.tarballs/kohaku-next-hono-0.0.0.tgz':
-    resolution: {integrity: sha512-QNziglAX1VeGuu53Ujk/T2Rn7nc/Ua/NDaoUS9KGZlIna/e2da17hYxp4DZSAU1hCAEaPLq65eXBqCNRmdedZg==, tarball: file:../../packages/.tarballs/kohaku-next-hono-0.0.0.tgz}
+    resolution: {integrity: sha512-IUnVQlrvBc394449Oh9lQmIaHma7jHlYgWh7paIcNBN0FcI1zwuDJoFj8dAqKZdbjOXncOou7ZKPV38uDMGV0w==, tarball: file:../../packages/.tarballs/kohaku-next-hono-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       hono: ^5.0.6

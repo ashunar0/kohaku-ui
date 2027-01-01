@@ -53,7 +53,9 @@ Chromium だけで確認した。
 | 項目 | 結果 |
 |---|---|
 | React 版と Hono 版の画像 | 144 枚すべて一致 |
-| 開閉・キーボード操作・フォーカスの戻り | Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast を同じ手順で操作した。React 版と Hono 版の違いは、[DatePicker の 1 件](#design-css-の修正が必要なもの)だけ |
+| 今の kohaku と React 版の画像（light） | 72 種類のうち 38 種類は一致（色の差 24/255 以下は同じとみなす）。残りの違いは[下の一覧](#今の-kohaku-との違い)にまとめた |
+| 文字とアイコンの縦位置（light） | ボタン・入力欄・Badge・Tag・Tabs など 58 か所で、今の kohaku とのずれはない（0.5px 単位で計測） |
+| 開閉・キーボード操作・フォーカスの戻り | Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast を同じ手順で操作した。React 版と Hono 版の違いは、[DatePicker の 1 件](#design-css-の修正が必要なもの)だけ。最後の CSS の修正（8670ed2）の前に確認した |
 | Spinner の動き | 回転の時間（1.4 秒）と SVG のアニメーションの時間は、3 つとも同じ。目では比べていない |
 | リポジトリの外でのインストール | React 版・Hono 版とも、型チェックとビルドに成功 |
 
@@ -76,6 +78,7 @@ design-css の `docs/decisions.md` で決まっている動作と配置。合わ
 | FileUpload | 余白を押しても開く | ボタンとラベルだけで開く |
 | DatePicker | 日付を選択すると、フォーカスが入力欄に移る | カレンダーのボタンに戻る |
 | Select・Combobox・Menu の項目 | 高さ 約 40px | 高さ 36px（sm のボタンと同じ） |
+| Breadcrumbs を 2 行に折り返したとき | 高さ 42px | 高さ 46px（リンクを押せる範囲を 24px 以上にするため） |
 | Dialog | 開いた直後でも、背景を押すと閉じる | 開いてから 0.5 秒間は、背景を押しても閉じない |
 
 ### design-css の修正が必要なもの
@@ -85,6 +88,7 @@ design-css の `docs/decisions.md` で決まっている動作と配置。合わ
 | 期間の DatePicker で、2 つの入力欄の名前がどちらも「期間」になる。今の kohaku は「開始日」「終了日」。スクリーンリーダーで区別できない | `?page=open&name=date-picker` を開き、2 つの入力欄のアクセシブルネームを見る。React 版・Hono 版とも同じ。使う側で `aria-label` を付ければ避けられる | `packages/react/src/components/date-picker/date-picker.tsx` |
 | React 版の DatePicker で、ページを表示してから最初に開いたときだけ、外側を押して閉じるとフォーカスがページの先頭に戻る。Hono 版と、React 版の 2 回目以降は、カレンダーのボタンに戻る。今の kohaku も React 版と同じ | `?page=open&name=date-picker` を表示し、カレンダーのボタンを押して開き、外側を押す。6 回中 6 回再現した | 同上。原因は未調査 |
 | AppShell の左の欄の幅と、ヘッダーの左右の余白を変える CSS 変数がない。確認用アプリでは `app.css` に直接書いた | `react/src/app.css` の `.app-sidebar` と `.app-header` | `packages/styles/components/app-shell/app-shell.css` |
+| Toast どうしの間隔を変えられない。今の kohaku は 12px、新しい kohaku は 16px。位置を JavaScript で計算しているので、CSS でも変えられない | `?page=open&name=toast` を開き、「通知を表示」を押す | `packages/react/src/components/toast` の `createNeutralToaster` に `gap` の指定がない |
 
 ### 判断が必要なもの
 
@@ -95,6 +99,14 @@ design-css の `docs/decisions.md` で決まっている動作と配置。合わ
 | 1 行の Toast | 高さ 66px。文は上に寄る | 高さ 56px。文とボタンを縦の中央にそろえる | `open-toast` |
 | FileUpload のエラーの文 | この形式のファイルは選べません | この形式のファイルは選択できません。 | `file-upload-selected` |
 | Dialog の最後のボタンで Tab を押したとき | 先頭の × に移る | 一度 Dialog の外（ブラウザの操作部分）に移り、もう一度押すと戻る | — |
+
+### 1px 前後の違い
+
+そのままにしている。
+
+- Table の見出しの行が約 1px 低く、その分だけ下の行が上にずれる。Checkbox は行の中央に近づいた
+- Dialog の入力欄から下が約 1px 下にずれる
+- 期間の DatePicker の欄の幅が約 3px 狭い
 
 ### design-css にないもの
 
