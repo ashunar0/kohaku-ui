@@ -54,6 +54,9 @@
 
     /* ==== Button ==== */
 
+    [data-scope="button"][data-part="root"] {
+      line-height: 1;
+    }
     [data-scope="button"][data-part="root"][data-size="xs"] {
       gap: 0.5rem;
     }
@@ -90,6 +93,8 @@
     [data-scope="field"][data-part="label"][data-optional]::after {
       padding-inline: 0.4em;
       font-size: 0.625rem;
+      letter-spacing: 0.02em;
+      translate: 0 -2px; /* ラベルの文字の中央にそろえる */
     }
     /* 和文の文字は、枠の中央より上に寄って見える。0.5px 下げて中央に合わせる（16px の文字では不要） */
     :is(
@@ -148,6 +153,7 @@
 
     [data-scope="select"][data-part="trigger"] {
       --ui-placeholder: var(--ui-color-fg);
+      line-height: var(--ui-leading-body);
     }
     :is([data-scope="select"], [data-scope="combobox"])[data-part="item"][data-state="checked"] {
       color: var(--ui-color-fg);
@@ -217,7 +223,12 @@
       font-size: var(--ui-text-xs);
     }
     [data-scope="file-upload"][data-part="file-list"]:not([data-empty]) {
+      gap: 0.75rem;
       margin-top: 0.25rem;
+    }
+    [data-scope="file-upload"][data-part="dropzone"][data-disabled] {
+      background-color: var(--ui-color-surface);
+      opacity: var(--ui-disabled-opacity);
     }
     [data-scope="file-upload"][data-part="item-name"] {
       font-weight: var(--ui-font-medium);
@@ -239,6 +250,7 @@
     [data-scope="tooltip"][data-part="content"] {
       padding-block: calc(0.25rem + 0.115em) calc(0.25rem - 0.115em);
       font-weight: var(--ui-font-normal);
+      letter-spacing: calc(var(--ui-text-sm) * 0.02); /* 本文の字間と同じ値。文字の大きさには合わせない */
     }
 
     /* ==== Toast ==== */
@@ -266,6 +278,9 @@
     [data-scope="toast"][data-part="icon"] > [data-scope="spinner"] {
       width: 1rem;
       height: 1rem;
+    }
+    [data-scope="toast"][data-part="title"] + [data-scope="toast"][data-part="description"] {
+      margin-top: 0.375rem;
     }
     [data-scope="toast"][data-part="action"] {
       margin-block: calc((1em * var(--ui-leading-ui) - 2rem) / 2);
@@ -363,6 +378,7 @@
 
     [data-scope="tag"][data-part="root"] {
       border-color: #8c8989; /* light と dark で同じ。--ui-color-border-strong では薄く、輪郭が見えない */
+      line-height: 1.25rem; /* 文字の位置を 1px 上げる。折り返したときに行が重ならない高さにする */
     }
     [data-scope="tag"][data-part="remove"] {
       width: 1.375rem;
@@ -382,6 +398,7 @@
     /* ==== Tabs・Steps・Pagination・Breadcrumbs・Sidebar・Link ==== */
 
     [data-scope="tabs"][data-part="trigger"] {
+      line-height: 1;
       &:disabled {
         color: var(--ui-color-fg-subtle);
         opacity: 1;
@@ -409,6 +426,7 @@
     [data-scope="pagination"]:is([data-part="item"], [data-part="ellipsis"], [data-part$="-trigger"]) {
       padding-inline: 0.5rem;
       font-weight: var(--ui-font-medium);
+      line-height: 1;
       &:not([aria-current]) {
         color: var(--ui-color-fg-muted);
       }
@@ -419,6 +437,10 @@
       }
     }
 
+    /* リンクの押せる範囲のための上下の余白を残したまま、前後の要素との間隔だけを詰める */
+    [data-scope="breadcrumb"][data-part="list"] {
+      margin-block: -0.125rem;
+    }
     [data-scope="breadcrumb"][data-part="current-link"] {
       font-weight: inherit;
     }
@@ -461,6 +483,7 @@
     }
     [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-selected] {
       --ui-color-fg-muted: var(--kohaku-fg-muted-on-selected);
+      --ui-button-ghost-fg: var(--kohaku-fg-muted-on-selected);
       --ui-color-selected-hover: var(--ui-color-hover);
     }
 
@@ -491,6 +514,10 @@
 
     [data-scope="timeline"][data-part="indicator"] {
       border-width: 2px;
+    }
+    [data-scope="timeline"][data-part="item"]:not([data-state="done"], [data-state="rejected"])
+      > [data-scope="timeline"][data-part="indicator"] {
+      background-color: var(--ui-color-surface);
     }
     [data-scope="timeline"][data-part="item"]:not(:last-child)::after {
       inset-inline-start: calc(0.625rem - 1px);
