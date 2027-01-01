@@ -1,0 +1,3 @@
+/* design.css の値では表せない、kohaku の見た目。design-css のコンポーネントの CSS より優先される */
+@layer ui.design {
+}

@@ -1,0 +1,11 @@
+{
+  "name": "kohaku-next",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:packages": "node scripts/build-packages.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2"
+  }
+}

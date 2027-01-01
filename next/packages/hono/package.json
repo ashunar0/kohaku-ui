@@ -1,0 +1,45 @@
+{
+  "name": "@kohaku-next/hono",
+  "version": "0.0.0",
+  "private": true,
+  "description": "kohaku のデザインが付いた Hono JSX の UI コンポーネント",
+  "license": "MIT",
+  "author": "ashunar0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/kohaku-ui.git",
+    "directory": "next/packages/hono"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "css",
+    "THIRD_PARTY_LICENSES"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./functions": {
+      "types": "./dist/functions.d.ts",
+      "default": "./dist/functions.js"
+    },
+    "./styles.css": "./css/styles.css",
+    "./page.css": "./css/page.css",
+    "./tailwind.css": "./css/tailwind.css"
+  },
+  "dependencies": {
+    "@design-css/hono": "0.1.2",
+    "@design-css/styles": "0.1.2"
+  },
+  "peerDependencies": {
+    "hono": "^5.0.6"
+  },
+  "devDependencies": {
+    "hono": "^5.0.6"
+  }
+}
