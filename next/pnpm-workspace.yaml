@@ -1,0 +1,10 @@
+packages:
+  - packages/react
+  - packages/hono
+# 公開から 24 時間たっていないバージョンは pnpm が拒否するので、自分で公開した直後のものだけ除外する
+minimumReleaseAgeExclude:
+  - "@design-css/core@0.1.2"
+  - "@design-css/hono@0.1.2"
+  - "@design-css/react@0.1.2"
+  - "@design-css/styles@0.1.2"
+  - zag-hono-jsx@0.1.2

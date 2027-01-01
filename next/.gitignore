@@ -1,0 +1,5 @@
+# packages/ のビルドの出力（dist/ はルートの .gitignore にある）
+/packages/*/css
+/packages/*/LICENSE
+/packages/*/THIRD_PARTY_LICENSES
+/packages/.tarballs
