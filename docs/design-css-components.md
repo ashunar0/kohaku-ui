@@ -7,7 +7,7 @@ kohaku の土台を design-css に替えた場合に、今の書き方がどう�
 | kohaku | `@kohaku/react` / `@kohaku/vue` / `@kohaku/styles` の `f888677` の時点。Ark UI 5.40 |
 | design-css | 0.1.2（タグ `v0.1.2`）。コンポーネントは 39 個。React 版と Hono 版があり、Vue 版はない |
 | デザイン | design-css のリポジトリにある `designs/kohaku.css` を使う前提で比べる |
-| 調べ方 | 両方のソース（TSX と CSS）を読んで比べた。design-css の書き方の例と、ないと書いた props の大部分は、0.1.2 の型定義で型チェックした。画面での比較はしていない（[未確認の内容](#未確認の内容)） |
+| 調べ方 | 両方のソース（TSX と CSS）を読んで比べた。design-css の書き方の例と、ないと書いた props の大部分は、0.1.2 の型定義で型チェックした。画面での比較の結果は[確認用アプリの README](../next/examples/README.md) にある |
 
 ## 使用箇所の数え方
 
@@ -32,13 +32,13 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 |---|---|---|---|
 | `Actions` | 17 / 4 / 1 / 13 | なし | `align` の値も、標準の右寄せも同じ |
 | `AppShell`（`Root`・`Sidebar`・`Main`・`Panel`・`Header`・`Body`） | 2 / 1 / 1 / 2 | なし | 幅を変える CSS 変数がない。[CSS 変数](#css-変数)を参照 |
-| `Avatar` | 5 / 6 / 6 / 7 | `size`（`xs`〜`2xl`）、`loading` | 標準の大きさが 32px から 40px になる。32px は `size="sm"`。単独で置く場合は `aria-label` だけでよく、`aria-hidden={false}` は不要 |
+| `Avatar` | 5 / 6 / 6 / 7 | `size`（`xs`〜`2xl`）、`loading` | 標準の大きさは同じ 32px（`@kohaku-next` の `adjustments.css` で合わせた）。`size="md"` は 40px で、標準と一致しない。単独で置く場合は `aria-label` だけでよく、`aria-hidden={false}` は不要 |
 | `Breadcrumbs`（`Item`・`Link`） | 1 / 5 / 2 / 4 | なし | `href`・`current`・`asChild` と、名前「現在の位置」が同じ |
 | `Button` | 32 / 50 / 30 / 76 | なし | `tone`・`emphasis`・`size` の値は同じ。`emphasis` と `size` の一部は、kohaku では CSS がなく見た目が変わらなかったが、design-css では変わる（[見た目の違い](#見た目の違い)） |
 | `DescriptionList`（`Item`） | 1 / 3 / 1 / 1 | なし | `term`・`align` が同じ |
 | `Link` | 9 / 4 / 2 / 12 | なし | |
 | `Sidebar`（`Content`・`Group`・`MenuItem`・`MenuButton`・`MenuLabel`） | 2 / 1 / 1 / 5 | `size="md"` | 「メインメニュー」「未読あり」の読み上げも同じ |
-| `Spinner` | 0 / 6 / 4 / 5 | `xs`・`xl` が見た目に反映される | 標準の大きさが 24px から 16px になる。24px は `size="xl"` |
+| `Spinner` | 0 / 6 / 4 / 5 | `xs`・`xl` が見た目に反映される | 標準の大きさは同じ 24px（`@kohaku-next` の `adjustments.css` で合わせた） |
 | `Steps`（`Content`） | 1 / 1 / 1 / 2 | なし | `steps`・`step`・`onStepChange`・`linear` が同じ。完了した段階に「完了」の読み上げが付く。組み立て用のコンポーネントは[一部がない](#組み立て用のコンポーネント) |
 | `Textarea` | 0 / 2 / 0 / 8 | `size="xs"`、`invalid` | |
 | `Timeline`（`Item`） | 1 / 3 / 1 / 2 | なし | `state` の 4 つの値が同じ |
@@ -614,6 +614,8 @@ Tailwind のクラスは、**同じ名前で大きさが変わるもの**があ�
 
 CSS を読んでわかるもの。左が今の kohaku、右が design-css に `designs/kohaku.css` を当てたもの。「決定」は、design-css の `docs/decisions.md` に理由が書かれていて、デザインの側では変えられないもの。
 
+**`@kohaku-next` では、この違いの多くを `adjustments.css` で今の kohaku に合わせてある。** 合わせた項目は[計画書の調整の一覧](design-css-plan.md#調整の一覧)、残っている違いは[確認用アプリの README](../next/examples/README.md#今の-kohaku-との違い) にある。標準の大きさも合わせたので、Avatar は 32px、Spinner は 24px のまま変わらない。
+
 ### 配置が変わるもの
 
 | コンポーネント | 今 | design-css | 決定 |
@@ -633,8 +635,6 @@ CSS を読んでわかるもの。左が今の kohaku、右が design-css に `d
 | コンポーネント | 今 | design-css | 決定 |
 |---|---|---|---|
 | Card | 外側 16px、区画の間 12px | 外側 24px、区画の間 16px | ○ |
-| Avatar（標準） | 32px | 40px | |
-| Spinner（標準） | 24px | 16px | |
 | Alert のアイコン | 16px | 20px | |
 | Badge | 角丸 6px、左右の余白 8px | 角丸 8px、左右の余白 6px | |
 | Textarea | 上下の余白 12px | 上下の余白 8px | |
@@ -749,7 +749,6 @@ Vue 版だけの書き方は次のとおり。
 
 ## 未確認の内容
 
-- 画面での見た目。この文書の「見た目の違い」は、CSS の値を読んだもので、描画した結果は比べていない
 - design-css の `Select` で、ブラウザの住所の自動入力が動くか
 - Popover の `onOpenChange` を無視して、外側を押しても閉じないようにできるか
 - `Fieldset` と `Group attached` の代わりの書き方の見た目

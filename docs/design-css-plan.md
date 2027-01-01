@@ -37,22 +37,7 @@ kohaku だけのコンポーネントがまだないので、hisui にある `co
 
 ### 合わせていない見た目
 
-design-css で決定済みの動作によるものと、CSS では変えられないもの。画像での比較の結果は、あとで追記する。
-
-| 場所 | 今の kohaku | next |
-|---|---|---|
-| Card の余白 | 外側 16px、間隔 12px | 外側 24px、間隔 16px |
-| Timeline の色 | 完了は緑、進行中は黄 | どちらもアクセントの青 |
-| Select・Combobox の候補の高さ | 約 40px | 36px |
-| 無効な Field | ラベルと補足文も薄くなる | 入力欄だけが薄くなる |
-| Switch | ラベルが左。エラーは溝が赤 | スイッチが左。エラーは枠だけ赤 |
-| Alert のボタン | 右 | 文の下 |
-| Toast | 重ね方と動きが違う | design-css の動き |
-| Dialog の長い本文 | スクロールする範囲が違う | design-css の範囲 |
-| FileUpload | 余白を押しても選択画面が開く。長いファイル名は省略 | 開くのはボタンだけ。長いファイル名は折り返す |
-| Breadcrumbs の折り返し | 2 行で 42px | 46px。リンクの押せる範囲を 24px 以上にするための余白が残る。1 行の場合は同じ 21px |
-| Toast どうしの間隔 | アプリで指定（examples は 12px） | 16px。`toaster` に間隔の指定がなく、位置を JavaScript で計算するので、CSS では変えられない |
-| ハイコントラスト表示 | システムの色に置き換える | design-css の見た目。`adjustments.css` は適用しない |
+今の kohaku と画像で比べ、`design.css` と `adjustments.css` で合わせられるものは合わせた。残っているのは、design-css で決定済みの動作によるものと、CSS では変えられないもの。一覧、画像の一致した数、判断が必要なものは、[確認用アプリの README](../next/examples/README.md#今の-kohaku-との違い) にある。
 
 ### design-css にないもの
 
@@ -156,7 +141,7 @@ dark の Alert と Toast のアイコンは、外したほうが見やすい。�
 | 正式な名前 | `@kohaku-next/…` は仮の名前 |
 | Vue 版 | 今の kohaku には Vue 版がある。design-css にはないので、Vue のアプリをどうするか |
 | design-css にないコンポーネント | どれを kohaku で作り、どれを design-css に足し、どれをやめるか |
-| 合わせていない見た目 | design-css の動作を受け入れるか、design-css を変更するか |
+| 合わせていない見た目 | design-css の動作を受け入れるか、design-css を変更するか。[判断が必要なもの](../next/examples/README.md#判断が必要なもの)が 5 件ある |
 | Tailwind を使わないアプリ | リセット用の CSS を kohaku で用意するか、Tailwind を前提にするか |
 | Tailwind のクラス名 | 今の名前も使えるようにするか、アプリを書き換えるか。同じ名前で値が違うものは、両方の名前を残せない |
 | Avatar の標準の大きさ | 今の kohaku に合わせて 32px にした。`size="md"` は 40px なので、標準と `md` が一致しない |
@@ -224,20 +209,48 @@ const groupStore = {
 
 修正するまでは、アプリの `useEffect` の中で `queueMicrotask(() => toaster.create(…))` と書けば表示される。
 
+### 最初に開いた DatePicker でフォーカスがボタンに戻らない（React 版）
+
+**再現の手順**: 確認用アプリの `?page=open&name=date-picker` を表示し、カレンダーのボタンで開いて、外側を押す。フォーカスがページの先頭（`body`）に移る。6 回中 6 回再現した。
+
+| 操作 | 今の kohaku（Ark UI） | design-css の React 版 | design-css の Hono 版 |
+|---|---|---|---|
+| 最初に開いて、外側を押す | `body` | `body` | カレンダーのボタン |
+| 2 回目に開いて、外側を押す | カレンダーのボタン | カレンダーのボタン | カレンダーのボタン |
+
+**原因**: Zag.js の `@zag-js/date-picker`（1.49.2）にある。`dist/date-picker.machine.mjs` の `trackDismissableElement` は、外側が押されると `restoreFocus` を `true` にし、続けて `INTERACT_OUTSIDE` を送る。
+
+```js
+onInteractOutside(event) {
+  context.set("restoreFocus", !event.detail.focusable);
+},
+onDismiss() {
+  send({ type: "INTERACT_OUTSIDE" }); // ガードの shouldRestoreFocus が restoreFocus を読む
+},
+```
+
+React では、`context.set` の値は次の描画まで読めない。ガードが最初の値の `false` を読み、フォーカスを戻さずに閉じる。2 回目は、1 回目の `true` が残っているので戻る。
+
+**修正案**: Zag.js で、値をイベントに入れて送り（`send({ type: "INTERACT_OUTSIDE", restoreFocus })`）、`shouldRestoreFocus` がその値を先に読む。コードを置き換えたアプリで、最初の 1 回目からボタンに戻ることを確認した（6 回中 6 回）。今の kohaku も同じ `@zag-js/date-picker` を使うので、この修正で解消する見込み（未確認）。
+
 ### Toast どうしの間隔を指定できない
 
 `toaster` が組み込みになっていて、間隔（`gap`）を変える方法がない。`toast.tsx` の `createNeutralToaster` は `gap` を指定していないので、Zag.js の標準の 16px になる。表示の位置と同じように、CSS 変数で変えることはできない（位置を JavaScript で計算するため）。今の kohaku の 12px に合わせる場合は、design-css に指定の方法を足す必要がある。
 
+### AppShell の幅と余白を変えられない
+
+左の欄の幅と、ヘッダーの左右の余白を変える CSS 変数がない。今の kohaku には `--kh-app-shell-sidebar-width` と `--kh-app-shell-header-padding` がある。design-css に変数を足すまでは、アプリの CSS に直接書く（[確認用アプリ](../next/examples/react/src/app.css)の `.app-sidebar` と `.app-header`）。
+
 ## 確認した内容
 
 - リポジトリの外のアプリで、インストール、型チェック、ビルドができる（React 版と Hono 版、pnpm と npm）。Hono のアプリに `react`・`react-dom`・`@zag-js/react` は入らない
-- React 版を、今の kohaku と同じ画面の画像で比べ、見つかった違いを修正した（light・dark、Chromium）。Button・Field・Select・Tabs・Pagination・Tooltip などは、画像が一致する
-- React 版と Hono 版の画像が、light・dark の 144 枚すべてで一致する（上の比較で見つかった違いを修正する前。修正は CSS だけ）
-- Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast の開閉、キーボードの操作、フォーカスの戻り（React 版と Hono 版、Chromium）
+- 今の kohaku・React 版・Hono 版の画像（light・dark、Chromium）。React 版と Hono 版は 144 枚すべて一致する
+- Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast の開閉、キーボードの操作、フォーカスの戻り（Chromium）。React 版と Hono 版の違いは、上の DatePicker の 1 件だけ
+
+画像と操作の確認は、どちらも最後の `adjustments.css` で行った。方法と結果は[確認用アプリの README](../next/examples/README.md#確認の結果) にある。
 
 ## 未確認の内容
 
-- 修正後の Hono 版の画像
 - ハイコントラスト表示、動きを減らす設定
 - Firefox・WebKit、実機の Safari・iPhone・Android、読み上げソフト
 - サーバーでの描画

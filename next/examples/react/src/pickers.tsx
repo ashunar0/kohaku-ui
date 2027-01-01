@@ -86,13 +86,16 @@ function Approvers({ value }: { value?: string[] }) {
 
 type DateProps = { value?: readonly string[]; range?: boolean };
 
+// undefined を渡すと、design-css が付ける「開始日」「終了日」が消えるので、名前がある場合だけ渡す
+const inputName = (label?: string, side?: string | false) => label ? { "aria-label": side ? `${label} ${side}` : label } : {};
+
 /** ラベルを表示しない日付の欄 */
 export const PlainDates = ({ value, range, ariaLabel }: DateProps & { ariaLabel?: string }) => (
   <DatePicker.Root selectionMode={range ? "range" : "single"} defaultValue={value && [...value]}>
     <DatePicker.Control>
-      <DatePicker.Input aria-label={ariaLabel} />
+      <DatePicker.Input {...inputName(ariaLabel, range && "開始日")} />
       {range && <DatePicker.RangeSeparator />}
-      {range && <DatePicker.Input index={1} aria-label={ariaLabel} />}
+      {range && <DatePicker.Input index={1} {...inputName(ariaLabel, "終了日")} />}
       <DatePicker.Trigger />
     </DatePicker.Control>
     <DatePicker.Content />
