@@ -1,0 +1,186 @@
+/* 3 つのアプリで共通の配置。部品の見た目は書かない。
+   色と文字の大きさは、各アプリの app.css で --app-* に入れる */
+
+body {
+  margin: 0;
+}
+
+/* ---- 部品の一覧 ---------------------------------------------------------- */
+.parts {
+  padding: 16px;
+}
+.parts-title {
+  margin: 24px 0 8px 16px;
+  color: var(--app-fg-muted);
+  font-size: var(--app-text-sm);
+  font-weight: 400;
+}
+/* 1 枚の画像になる範囲。内側の余白は、フォーカスの枠や影が切れないようにするため */
+.shot {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 480px;
+  padding: 16px;
+}
+.shot:focus {
+  outline: none;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.row-wide {
+  gap: 24px;
+}
+.stack {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 64px repeat(3, max-content);
+  align-items: center;
+  gap: 8px 16px;
+}
+.muted {
+  color: var(--app-fg-muted);
+  font-size: var(--app-text-sm);
+}
+.plain {
+  margin: 0;
+}
+.sidebar-sample {
+  width: 240px;
+}
+.narrow {
+  max-width: 320px;
+}
+
+/* ---- 前面に表示する部品。画面の大きさは撮影のスクリプトが決める ---------- */
+.open {
+  padding: 24px;
+}
+.open-field {
+  width: 280px;
+}
+.open-center {
+  display: flex;
+  justify-content: center;
+}
+.fields {
+  display: grid;
+  gap: 24px;
+}
+.popover-checks {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---- 業務の画面 ---------------------------------------------------------- */
+.app-brand {
+  font-size: var(--app-text-lg);
+  font-weight: 600;
+}
+.app-me {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--app-border);
+  line-height: 1.45;
+}
+.app-me > :last-child {
+  display: grid;
+}
+.app-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.app-search {
+  width: 256px;
+}
+.app-body {
+  padding: 24px 32px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.page-head h1 {
+  margin: 0;
+  font-size: var(--app-text-xl);
+  font-weight: 700;
+  line-height: 40px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-value {
+  margin: 4px 0 0;
+  color: var(--app-fg);
+  font-size: var(--app-text-2xl);
+  font-variant-numeric: tabular-nums;
+}
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filters > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.filter-select {
+  flex: none;
+  width: 152px;
+}
+.filter-period {
+  flex: none;
+}
+.bulk {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.list-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 576px;
+}
+.amount {
+  width: 192px;
+}

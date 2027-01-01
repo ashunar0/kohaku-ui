@@ -1,0 +1,18 @@
+@import "@kohaku/styles";
+@import "../../shared/layout.css";
+
+:root {
+  --app-fg: var(--kh-color-fg);
+  --app-fg-muted: var(--kh-color-fg-muted);
+  --app-border: var(--kh-color-border);
+  --app-text-sm: var(--kh-text-sm);
+  --app-text-lg: var(--kh-text-lg);
+  --app-text-xl: var(--kh-text-xl);
+  --app-text-2xl: var(--kh-text-2xl);
+}
+.app {
+  --kh-app-shell-sidebar-width: 240px;
+}
+.app-main {
+  --kh-app-shell-header-padding: 32px;
+}
