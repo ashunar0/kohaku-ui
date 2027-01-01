@@ -227,6 +227,10 @@ async function shootParts(job) {
     { name: "receipt-1.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(125_000) },
     { name: "memo.txt", mimeType: "text/plain", buffer: Buffer.alloc(2_000) },
   ]);
+  // 新しい kohaku には、最初から文字を表示する指定がないので、ボタンを押す
+  for (const button of await page.locator("[data-show-password] button").all()) await button.click();
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.mouse.move(0, 0);
   await snap(page);
   for (const element of await page.locator("[data-shot]").all()) {
     const name = await element.getAttribute("data-shot");
@@ -243,6 +247,8 @@ async function shootStates(job) {
   for (const element of await page.locator("[data-shot]").all()) {
     const name = await element.getAttribute("data-shot");
     await page.mouse.move(0, 0);
+    // マウスを重ねたあとで撮影のためにスクロールすると、別の要素に重なる。先に全体が見える位置へ移す
+    await element.scrollIntoViewIfNeeded();
     if (name.startsWith("focus-")) {
       // 枠が表示されるように、キーボードで移す
       await element.evaluate((node) => node.focus());
@@ -276,6 +282,19 @@ async function shootScreen(job) {
   await page.setViewportSize({ width: 1280, height: 900 + Math.ceil(hidden) });
   await save(job, page, `screen-${job.name}`, page.locator("[data-screen]"));
   await page.close();
+}
+
+/** React と Hono は同じ CSS と同じ HTML なので、画像も一致するはず。違うものを表示する */
+function compareReactAndHono() {
+  const [react, hono] = ["react", "hono"].map((app) => join(out, app));
+  if (![react, hono].every((dir) => existsSync(join(dir, "shots.json")))) return;
+  const files = JSON.parse(readFileSync(join(react, "shots.json"), "utf8")).shots.flatMap(({ name }) =>
+    THEMES.map((theme) => `${name}-${theme}.png`),
+  );
+  const isSame = (file) => existsSync(join(hono, file)) && readFileSync(join(react, file)).equals(readFileSync(join(hono, file)));
+  const different = files.filter((file) => !isSame(file));
+  console.log(`React と Hono で一致した画像: ${files.length - different.length} / ${files.length}`);
+  if (different.length > 0) console.log(["違う画像", ...different].join("\n  "));
 }
 
 /** 3 つを横に並べて見るページ。画像だけを参照するので、ファイルを直接開いて表示できる */
@@ -343,6 +362,7 @@ try {
   await browser.close();
 }
 problems.push(...writeIndex());
+compareReactAndHono();
 console.log(`${join(out, "index.html")} を作成しました`);
 if (problems.length > 0) {
   console.error(["問題があります", ...new Set(problems)].join("\n  "));

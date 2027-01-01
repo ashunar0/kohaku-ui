@@ -1,0 +1,21 @@
+@import "@kohaku-next/react/styles.css";
+@import "@kohaku-next/react/page.css";
+@import "../../shared/layout.css";
+
+:root {
+  --app-fg: var(--ui-color-fg);
+  --app-fg-muted: var(--ui-color-fg-muted);
+  --app-border: var(--ui-color-border);
+  --app-text-sm: var(--ui-text-xs);
+  --app-text-lg: var(--ui-text-base);
+  --app-text-xl: var(--ui-text-xl);
+  --app-text-2xl: var(--ui-text-2xl);
+}
+
+/* AppShell の左の欄の幅と、本文のヘッダーの左右の余白。design-css には変える変数がないので、アプリの CSS で書く */
+.app-sidebar {
+  width: 240px;
+}
+.app-header {
+  padding-inline: 32px;
+}

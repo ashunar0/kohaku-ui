@@ -1,0 +1,450 @@
+import {
+  Actions, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, FileUpload, IconButton, Input,
+  Link, NumberInput, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs, Tag,
+  Textarea, Timeline,
+} from "@kohaku-next/hono";
+import type { Child } from "hono/jsx";
+import * as c from "../../shared/content";
+import { Glyph } from "./glyph";
+import { Approver, Dates, Picker } from "./pickers";
+
+function Shot({ name, children }: { name: c.PartName; children: Child }) {
+  return (
+    <section>
+      <h2 class="parts-title">{c.parts[name]}</h2>
+      <div class="shot" data-shot={name} data-title={c.parts[name]}>{children}</div>
+    </section>
+  );
+}
+
+export const ExpenseRows = ({ selected, target }: { selected?: string; target?: string }) => (
+  <Table.Root>
+    <Table.Header>
+      <Table.Row>
+        <Table.Head fit><Checkbox aria-label={c.list.selectAll} indeterminate /></Table.Head>
+        <Table.Head>{c.list.columns.category}</Table.Head>
+        <Table.Head numeric>{c.list.columns.amount}</Table.Head>
+        <Table.Head fit>{c.list.columns.status}</Table.Head>
+        <Table.Head fit />
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      {c.expenses.slice(2, 7).map((row) => (
+        <Table.Row key={row.id} selected={row.id === selected} data-target={row.id === target ? "" : undefined}>
+          <Table.Cell fit><Checkbox aria-label={c.list.selectRow(row.id)} defaultChecked={row.id === selected} /></Table.Cell>
+          <Table.Cell>{row.category}</Table.Cell>
+          <Table.Cell numeric>{row.amount}</Table.Cell>
+          <Table.Cell fit><Badge tone={row.status.tone}>{row.status.label}</Badge></Table.Cell>
+          <Table.Cell fit>
+            <IconButton size="sm" label={c.list.rowMenu(row.id)}><Glyph name="more" /></IconButton>
+          </Table.Cell>
+        </Table.Row>
+      ))}
+    </Table.Body>
+  </Table.Root>
+);
+
+export function Parts() {
+  const { text, fields } = c;
+  return (
+    <div class="parts">
+      <Shot name="button">
+        <div class="matrix">
+          {[undefined, ...c.tones].map((tone) => [
+            <span key={`${tone}-name`} class="muted">{tone ?? "標準"}</span>,
+            ...c.emphases.map((emphasis) => (
+              <Button key={`${tone}-${emphasis}`} tone={tone} emphasis={emphasis}>{emphasis}</Button>
+            )),
+          ])}
+        </div>
+      </Shot>
+      <Shot name="button-size">
+        <div class="row">
+          {c.buttonSizes.map((size) => <Button key={size} size={size}><Glyph name="plus" />{text.add}</Button>)}
+        </div>
+        <div class="row">
+          {c.buttonSizes.map((size) => <Button key={size} size={size} emphasis="outline">{text.save}</Button>)}
+        </div>
+      </Shot>
+      <Shot name="button-state">
+        <div class="row">
+          {c.emphases.map((emphasis) => <Button key={emphasis} emphasis={emphasis} disabled>{text.disabled}</Button>)}
+          <Button tone="danger" disabled>{text.disabled}</Button>
+        </div>
+        <div class="row">
+          {c.emphases.map((emphasis) => <Button key={emphasis} emphasis={emphasis} loading>{text.loading}</Button>)}
+          <Button tone="danger" loading>{text.loading}</Button>
+        </div>
+        <div class="row">
+          {c.emphases.map((emphasis) => (
+            <Button key={emphasis} emphasis={emphasis} asChild><a href="#link">{text.asLink}</a></Button>
+          ))}
+        </div>
+      </Shot>
+      <Shot name="icon-button">
+        <div class="row">
+          {c.buttonSizes.map((size) => <IconButton key={size} size={size} label={text.search}><Glyph name="search" /></IconButton>)}
+          {c.buttonSizes.map((size) => (
+            <IconButton key={size} size={size} emphasis="outline" label={text.search}><Glyph name="search" /></IconButton>
+          ))}
+        </div>
+        <div class="row">
+          <IconButton emphasis="solid" label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton tone="danger" label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton disabled label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton emphasis="outline" disabled label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton loading label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton emphasis="outline" loading label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton emphasis="solid" loading label={text.search}><Glyph name="search" /></IconButton>
+        </div>
+      </Shot>
+      <Shot name="link">
+        <p class="plain">{text.linkBefore}<Link href="#link">{text.link}</Link>{text.linkAfter}</p>
+        <p class="plain muted">{text.linkBefore}<Link href="#link">{text.link}</Link>{text.linkAfter}</p>
+      </Shot>
+      <Shot name="actions">
+        {([undefined, "start", "between"] as const).map((align) => (
+          <Actions key={align ?? "end"} align={align}>
+            <Button emphasis="outline">{text.cancel}</Button>
+            <Button>{text.save}</Button>
+          </Actions>
+        ))}
+      </Shot>
+      <Shot name="badge">
+        <div class="row">
+          {c.badges.map(([tone, label]) => <Badge key={tone} tone={tone}>{label}</Badge>)}
+        </div>
+        <div class="row">
+          <Badge>標準</Badge>
+          <Badge emphasis="outline">outline</Badge>
+          <Badge tone="accent" emphasis="solid">solid</Badge>
+        </div>
+      </Shot>
+      <Shot name="tag">
+        <div class="row">
+          {c.tags.map((tag) => (
+            <Tag.Root key={tag.label}>
+              {tag.type && <Tag.Type>{tag.type}</Tag.Type>}
+              {tag.label}
+              {tag.removable && <Tag.Remove aria-label={`「${tag.label}」を外す`} />}
+            </Tag.Root>
+          ))}
+        </div>
+      </Shot>
+      <Shot name="avatar">
+        <div class="row">
+          {c.people.map((name) => <Avatar key={name} name={name} />)}
+          <Avatar name={c.people[1]} src={c.photo} />
+        </div>
+      </Shot>
+      <Shot name="icon">
+        <div class="row">
+          {c.iconSizes.map((size) => <Glyph key={size} name="bell" size={size} />)}
+        </div>
+      </Shot>
+      <Shot name="spinner">
+        <div class="row row-wide">
+          {c.inputSizes.map((size) => <Spinner key={size} size={size} label={text.loadingLabel} />)}
+        </div>
+      </Shot>
+
+      <Shot name="field">
+        <div class="fields">
+          <Field.Root required>
+            <Field.Label>{fields.company.label}<Field.RequiredIndicator /></Field.Label>
+            <Field.Input defaultValue={fields.company.value} />
+            <Field.HelperText>{fields.company.helper}</Field.HelperText>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label optional>{fields.dept.label}</Field.Label>
+            <Field.Input placeholder="例: 営業部" />
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>{fields.memo.label}</Field.Label>
+            <Field.Textarea rows={3} defaultValue={fields.memo.value} />
+          </Field.Root>
+        </div>
+      </Shot>
+      <Shot name="field-state">
+        <div class="fields">
+          <Field.Root required invalid>
+            <Field.Label>{fields.email.label}<Field.RequiredIndicator /></Field.Label>
+            <Field.Input defaultValue={fields.email.value} />
+            <Field.HelperText>{fields.email.helper}</Field.HelperText>
+            <Field.ErrorText>{fields.email.error}</Field.ErrorText>
+          </Field.Root>
+          <Field.Root readonly>
+            <Field.Label>{fields.email.label}</Field.Label>
+            <Field.Input defaultValue={fields.email.readOnlyValue} />
+            <Field.HelperText>{fields.email.helper}</Field.HelperText>
+          </Field.Root>
+          <Field.Root disabled>
+            <Field.Label>{fields.email.label}</Field.Label>
+            <Field.Input defaultValue={fields.email.readOnlyValue} />
+            <Field.HelperText>{fields.email.helper}</Field.HelperText>
+          </Field.Root>
+        </div>
+      </Shot>
+      <Shot name="input">
+        <div class="two">
+          {c.inputSizes.map((size) => (
+            <Input key={size} size={size} aria-label={fields.company.label} defaultValue={fields.company.value} />
+          ))}
+          <Input aria-label={fields.company.label} placeholder={fields.placeholder} />
+          <Input aria-label={fields.company.label} defaultValue={fields.company.value} invalid />
+          <Input aria-label={fields.company.label} defaultValue={fields.company.value} readonly />
+          <Input aria-label={fields.company.label} defaultValue={fields.company.value} disabled />
+          <Input aria-label={fields.company.label} placeholder={fields.placeholder} disabled />
+        </div>
+      </Shot>
+      <Shot name="input-icon">
+        <div class="two">
+          {c.inputSizes.map((size) => (
+            <Input key={size} size={size} icon={<Glyph name="search" />} aria-label={text.search} placeholder={text.searchPlaceholder} />
+          ))}
+          <Input icon={<Glyph name="search" />} aria-label={text.search} defaultValue={c.people[0]} />
+        </div>
+      </Shot>
+      <Shot name="number-input">
+        <div class="two">
+          <Field.Root>
+            <Field.Label>{fields.amount.label}</Field.Label>
+            <NumberInput unit={fields.amount.unit} defaultValue={fields.amount.value} />
+          </Field.Root>
+          <Field.Root invalid>
+            <Field.Label>{fields.amount.label}</Field.Label>
+            <NumberInput unit={fields.amount.unit} />
+            <Field.ErrorText>{fields.amount.error}</Field.ErrorText>
+          </Field.Root>
+        </div>
+      </Shot>
+      <Shot name="textarea">
+        <Textarea aria-label={fields.memo.label} rows={2} defaultValue={fields.memo.value} />
+        <Textarea aria-label={fields.memo.label} rows={2} placeholder="社内向けのメモ" />
+        <Textarea aria-label={fields.memo.label} rows={2} defaultValue={fields.memo.value} invalid />
+        <Textarea aria-label={fields.memo.label} rows={2} defaultValue={fields.memo.value} disabled />
+      </Shot>
+      <Shot name="password-input">
+        <div class="two">
+          <Field.Root>
+            <Field.Label>{fields.password.label}</Field.Label>
+            <PasswordInput defaultValue={fields.password.value} />
+          </Field.Root>
+          <Field.Root data-show-password="">
+            <Field.Label>{fields.password.label}</Field.Label>
+            <PasswordInput defaultValue={fields.password.value} />
+          </Field.Root>
+          <Field.Root invalid>
+            <Field.Label>{fields.password.label}</Field.Label>
+            <PasswordInput defaultValue="abcd" />
+            <Field.ErrorText>{fields.password.error}</Field.ErrorText>
+          </Field.Root>
+          <Field.Root disabled>
+            <Field.Label>{fields.password.label}</Field.Label>
+            <PasswordInput defaultValue={fields.password.value} />
+          </Field.Root>
+        </div>
+      </Shot>
+      <Shot name="select">
+        <div class="two">
+          {c.inputSizes.map((size) => <Picker key={size} label={c.planLabel} items={c.plans} value="standard" size={size} />)}
+          <Picker label={c.planLabel} items={c.plans} />
+          <Picker label={c.planLabel} items={c.plans} value="standard" invalid />
+          <Picker label={c.planLabel} items={c.plans} value="standard" readonly />
+          <Picker label={c.planLabel} items={c.plans} value="standard" disabled />
+        </div>
+      </Shot>
+      <Shot name="combobox">
+        <div class="two">
+          {c.inputSizes.map((size) => <Approver key={size} label={c.approverLabel} value={[c.approvers[2]!.value]} size={size} />)}
+          <Approver label={c.approverLabel} />
+          <Approver label={c.approverLabel} invalid />
+          <Approver label={c.approverLabel} value={[c.approvers[2]!.value]} readonly />
+          <Approver label={c.approverLabel} value={[c.approvers[2]!.value]} disabled />
+        </div>
+      </Shot>
+      <Shot name="combobox-multiple">
+        <Approver label={c.approverLabel} multiple value={c.approvers.slice(0, 1).map((item) => item.value)} />
+        <Approver label={c.approverLabel} multiple value={c.approvers.slice(0, 4).map((item) => item.value)} />
+      </Shot>
+      <Shot name="date-picker">
+        <div class="two">
+          <Dates label={c.dates.label} value={[c.dates.value]} />
+          <Dates label={c.dates.label} />
+          <Dates label={c.dates.label} error={c.dates.error} />
+          <Dates label={c.dates.label} value={[c.dates.value]} disabled />
+          <Dates label={c.dates.label} value={[c.dates.value]} readonly />
+        </div>
+        <Dates label={c.dates.rangeLabel} range value={c.dates.range} />
+      </Shot>
+      <Shot name="checkbox">
+        <div class="two">
+          <Checkbox>{c.checks.off}</Checkbox>
+          <Checkbox defaultChecked>{c.checks.on}</Checkbox>
+          <Checkbox indeterminate>{c.checks.some}</Checkbox>
+          <Checkbox invalid>{c.checks.invalid}</Checkbox>
+          <Checkbox disabled>{c.checks.disabled}</Checkbox>
+          <Checkbox disabled defaultChecked>{c.checks.disabledOn}</Checkbox>
+        </div>
+        <Checkbox defaultChecked description={c.checks.description}>{c.checks.described}</Checkbox>
+      </Shot>
+      <Shot name="radio-group">
+        <RadioGroup label={c.payments.label} items={c.payments.items} defaultValue="self" />
+        <RadioGroup label={c.payments.label} items={c.payments.items} defaultValue="self" orientation="horizontal" />
+      </Shot>
+      <Shot name="switch">
+        <div class="narrow stack" style={{ justifyItems: "stretch" }}>
+          <Switch>{c.switches.off}</Switch>
+          <Switch defaultChecked>{c.switches.on}</Switch>
+          <Switch invalid>{c.checks.invalid}</Switch>
+          <Switch disabled>{c.checks.disabled}</Switch>
+          <Switch disabled defaultChecked>{c.checks.disabledOn}</Switch>
+          <Switch defaultChecked description={c.checks.description}>{c.checks.described}</Switch>
+        </div>
+      </Shot>
+      <Shot name="file-upload">
+        <Field.Root>
+          <Field.Label>{c.files.label}</Field.Label>
+          <FileUpload accept={c.files.accept} maxFiles={3} />
+        </Field.Root>
+        <Field.Root disabled>
+          <Field.Label>{c.files.label}</Field.Label>
+          <FileUpload accept={c.files.accept} />
+        </Field.Root>
+      </Shot>
+      <Shot name="file-upload-selected">
+        <Field.Root>
+          <Field.Label>{c.files.label}</Field.Label>
+          <FileUpload accept={c.files.accept} maxFiles={3} />
+        </Field.Root>
+      </Shot>
+
+      <Shot name="alert">
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} title={title}>{body}</Alert>)}
+      </Shot>
+      <Shot name="alert-surface">
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} emphasis="surface" title={title}>{body}</Alert>)}
+      </Shot>
+      <Shot name="alert-content">
+        <Alert.Root tone="warning">
+          <Alert.Icon />
+          <Alert.Title>{c.alertActions.title}</Alert.Title>
+          <Alert.Description>{c.alertActions.body}</Alert.Description>
+          <Alert.Actions>
+            <Button size="sm" emphasis="outline">{c.alertActions.later}</Button>
+            <Button size="sm">{c.alertActions.now}</Button>
+          </Alert.Actions>
+        </Alert.Root>
+        <Alert.Root tone="danger">
+          <Alert.Icon />
+          <Alert.Title>{c.alertErrors.title}</Alert.Title>
+          <Alert.Description>
+            <Alert.List>
+              {c.alertErrors.items.map((item) => <li key={item}><Link href="#field">{item}</Link></li>)}
+            </Alert.List>
+          </Alert.Description>
+        </Alert.Root>
+      </Shot>
+      <Shot name="progress">
+        {c.progress.map(({ label, value }) => <Progress key={label} label={label} showValue={value !== null} value={value} />)}
+        <Progress aria-label={c.progressLabel} value={70} />
+        <Progress aria-label={c.progressLabel} value={58} showValue />
+      </Shot>
+      <Shot name="card">
+        {[false, true].map((elevated) => (
+          <Card.Root key={String(elevated)} elevated={elevated}>
+            <Card.Header>
+              <Card.Title>{c.card.title}</Card.Title>
+              <Card.Description>{c.card.description}</Card.Description>
+            </Card.Header>
+            <Card.Body>{c.card.body}</Card.Body>
+            <Card.Footer>
+              <Button emphasis="outline">{c.card.cancel}</Button>
+              <Button>{c.card.action}</Button>
+            </Card.Footer>
+          </Card.Root>
+        ))}
+      </Shot>
+      <Shot name="table"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
+      <Shot name="table-empty">
+        <Table.Root>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>{c.list.columns.category}</Table.Head>
+              <Table.Head numeric>{c.list.columns.amount}</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            <Table.Empty colspan={2}>該当する申請はありません。</Table.Empty>
+          </Table.Body>
+        </Table.Root>
+      </Shot>
+      <Shot name="description-list">
+        <DescriptionList>
+          <DescriptionList.Item term={c.details.applicant[0]} align="center">
+            <div class="row"><Avatar name={c.details.applicant[1]} />{c.details.applicant[1]}</div>
+          </DescriptionList.Item>
+          <DescriptionList.Item term={c.details.status[0]} align="center">
+            <Badge tone="warning">{c.details.status[1]}</Badge>
+          </DescriptionList.Item>
+          {c.details.items.map(([term, value]) => <DescriptionList.Item key={term} term={term}>{value}</DescriptionList.Item>)}
+        </DescriptionList>
+      </Shot>
+      <Shot name="timeline">
+        <Timeline>
+          {c.timeline.map((item) => (
+            <Timeline.Item key={item.name} state={item.state}>
+              {item.name}
+              {item.note && <div class="muted">{item.note}</div>}
+            </Timeline.Item>
+          ))}
+        </Timeline>
+      </Shot>
+      <Shot name="steps">
+        {c.steps.map((name, step) => <Steps key={name} steps={c.steps} step={step} />)}
+      </Shot>
+      <Shot name="tabs">
+        <Tabs.Root defaultValue="profile">
+          <Tabs.List>
+            {c.tabs.map((tab) => (
+              <Tabs.Trigger key={tab.value} value={tab.value} disabled={"disabled" in tab}>{tab.label}</Tabs.Trigger>
+            ))}
+            <Tabs.Indicator />
+          </Tabs.List>
+          {c.tabs.map((tab) => <Tabs.Content key={tab.value} value={tab.value}>{tab.body}</Tabs.Content>)}
+        </Tabs.Root>
+      </Shot>
+      <Shot name="breadcrumbs">
+        {[c.crumbs, c.longCrumbs].map((names) => (
+          <Breadcrumbs key={names.length} class="narrow">
+            {names.map((name, index) =>
+              index === names.length - 1 ? (
+                <Breadcrumbs.Item key={name} current>{name}</Breadcrumbs.Item>
+              ) : (
+                <Breadcrumbs.Item key={name} href="#breadcrumbs">{name}</Breadcrumbs.Item>
+              ),
+            )}
+          </Breadcrumbs>
+        ))}
+      </Shot>
+      <Shot name="pagination">
+        {c.pages.map(({ label, count, page }) => <Pagination.Root key={label} aria-label={label} count={count} defaultPage={page} />)}
+      </Shot>
+      <Shot name="sidebar"><Channels /></Shot>
+    </div>
+  );
+}
+
+export const Channels = ({ target }: { target?: string }) => (
+  <Sidebar.Content class="sidebar-sample">
+    <Sidebar.Group label={c.channels.label}>
+      {c.channels.items.map(({ label, current, unread }) => (
+        <Sidebar.MenuItem key={label}>
+          <Sidebar.MenuButton href="#sidebar" current={current} unread={unread} data-target={label === target ? "" : undefined}>
+            <Sidebar.MenuLabel>{label}</Sidebar.MenuLabel>
+          </Sidebar.MenuButton>
+        </Sidebar.MenuItem>
+      ))}
+    </Sidebar.Group>
+  </Sidebar.Content>
+);

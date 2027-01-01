@@ -14,6 +14,8 @@ body {
   color: var(--app-fg-muted);
   font-size: var(--app-text-sm);
   font-weight: 400;
+  /* 端数の高さにすると、下の部品の描画の位置がアプリごとに変わる */
+  line-height: 20px;
 }
 /* 1 枚の画像になる範囲。内側の余白は、フォーカスの枠や影が切れないようにするため */
 .shot {
