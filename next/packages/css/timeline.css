@@ -1,0 +1,35 @@
+/* Timeline。承認の流れで、Badge と色の意味をそろえる（承認済みは緑、承認待ちは黄）。標準と違うところだけを書く。
+   色を変える変数がないので、丸・印（::before）・線（::after）の色を直接書く。design-css を上げたら、表示を確認する */
+
+@layer ui.design {
+  /* ハイコントラスト表示では、標準の CSS が指定するシステムの色を使う */
+  @media not (forced-colors: active) {
+    [data-scope="timeline"][data-part="item"]::after {
+      background-color: var(--ui-color-border);
+    }
+    [data-scope="timeline"][data-part="item"][data-state="done"]::after {
+      background-color: var(--ui-color-success-solid);
+    }
+    [data-scope="timeline"][data-part="item"]:is([data-state="waiting"], [data-state="current"])
+      > [data-scope="timeline"][data-part="indicator"] {
+      background-color: var(--ui-color-surface);
+    }
+    [data-scope="timeline"][data-part="item"][data-state="done"]
+      > [data-scope="timeline"][data-part="indicator"] {
+      border-color: var(--ui-color-success-solid);
+      background-color: var(--ui-color-success-solid);
+    }
+    [data-scope="timeline"][data-part="item"][data-state="done"]
+      > [data-scope="timeline"][data-part="indicator"]::before {
+      background-color: var(--ui-color-success-solid-fg);
+    }
+    [data-scope="timeline"][data-part="item"][data-state="current"]
+      > [data-scope="timeline"][data-part="indicator"] {
+      border-color: var(--ui-color-warning-solid);
+    }
+    [data-scope="timeline"][data-part="item"][data-state="current"]
+      > [data-scope="timeline"][data-part="indicator"]::before {
+      background-color: var(--ui-color-warning-solid);
+    }
+  }
+}

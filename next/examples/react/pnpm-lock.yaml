@@ -62,7 +62,7 @@ packages:
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
   '@kerf-ui/react@file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz':
-    resolution: {integrity: sha512-umgyPIqfdKhclxOLbQyIBG+pBm9lgdTSkhGEYPcTtQM3MrdZlWkeg/jM9MceS3xinEEzAFzWox/aVC1tnMGX1A==, tarball: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz}
+    resolution: {integrity: sha512-JkofRRipZqac12/1O1UX0mxGSATClLILm9QO3gsKpET/Sor3/ei9Xo9UhK9JnRcZc6+bQ9ncCeLoNBYpv9zK1Q==, tarball: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       react: ^19.0.0

@@ -76,7 +76,14 @@ export function NameForm() {
 
 design-css のコンポーネントと関数は、すべて同じ名前で使える。一覧と使い方は、[@design-css/hono の README](https://github.com/ashunar0/design-css/tree/main/packages/hono#readme) にある。
 
-Kerf で追加しているものは、まだない。
+Table と Tabs だけは、`variant` を書かないときの種類が design-css と違う。
+
+| コンポーネント | 標準の種類 | ほかの種類 |
+|---|---|---|
+| `Table.Root` | `outline`（枠あり） | `variant="plain"`（枠なし） |
+| `Tabs.Root` | `plain`（下線） | `variant="subtle"`（背景付き） |
+
+Kerf だけのコンポーネントは、まだない。
 
 ## 見た目の変更
 

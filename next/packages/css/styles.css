@@ -2,6 +2,7 @@
 @import "@design-css/styles/styles.css"; /* コンポーネントの CSS とレイヤーの順番 */
 @import "./design.css"; /* コンポーネント全般に共通する値 */
 /* コンポーネントごとの、標準と違うところ */
+@import "./badge.css";
 @import "./button.css";
 @import "./checkbox.css";
 @import "./dialog.css";
@@ -9,3 +10,5 @@
 @import "./input.css";
 @import "./pagination.css";
 @import "./switch.css";
+@import "./tabs.css";
+@import "./timeline.css";

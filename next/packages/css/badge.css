@@ -1,0 +1,12 @@
+/* Badge。標準と違うところだけを書く */
+
+@layer ui.design {
+  [data-scope="badge"][data-part="root"] {
+    border-radius: 0.375rem;
+  }
+  /* 標準の大きさ。文字を 12px にする。上下の余白の差で、和文の文字を中央に合わせる */
+  [data-scope="badge"][data-part="root"]:is(:not([data-size]), [data-size="md"]) {
+    padding: calc(0.15rem + 0.5px) 0.5rem calc(0.15rem - 0.5px);
+    font-size: var(--ui-text-xs);
+  }
+}

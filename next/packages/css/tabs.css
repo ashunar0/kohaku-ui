@@ -1,0 +1,8 @@
+/* Tabs。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 標準は余白がなく、タブのすぐ下に内容が続く */
+  [data-scope="tabs"][data-part="content"] {
+    padding-block: calc(var(--ui-spacing) * 4);
+  }
+}
