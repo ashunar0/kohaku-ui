@@ -1,0 +1,8 @@
+/* Table。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 選択中の行は、重ねても色を変えない。この変数は DatePicker の期間でも使うので、design.css では変えない */
+  [data-scope="table"][data-part="row"][data-selected] {
+    --ui-color-selected-hover: var(--ui-color-selected);
+  }
+}

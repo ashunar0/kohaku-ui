@@ -88,7 +88,7 @@
   --ui-color-input: var(--ui-color-border-strong); /* 入力欄など、操作できるものの枠 */
   --ui-color-overlay: rgb(30 30 30 / 0.5); /* ダイアログの背面 */
   --ui-color-selected: #dce8ff; /* 選択中の行の背景 */
-  --ui-color-selected-hover: var(--ui-color-selected); /* 選択中の行のホバー。重ねても色を変えない */
+  --ui-color-selected-hover: #aac8ff; /* 選択中のもののホバー。Table の行では使わない（table.css） */
   --ui-color-link-hover: #1e46aa; /* リンクのホバー */
   --ui-color-primary-solid-hover: #1e46aa; /* プライマリーカラーの塗りのホバー */
   --ui-color-success-solid-hover: var(--ui-color-success-solid); /* 成功の塗りのホバー */
@@ -152,6 +152,7 @@
   --ui-color-invalid: #f07882;
   --ui-color-overlay: rgb(0 0 0 / 0.6);
   --ui-color-selected: #143278;
+  --ui-color-selected-hover: #23418c;
   --ui-color-link-hover: #aac8ff;
   --ui-color-primary-solid-hover: #aac8ff;
 }
