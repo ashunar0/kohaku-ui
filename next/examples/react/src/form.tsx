@@ -9,7 +9,7 @@ export function Form() {
     <Shell name="form" crumbs={[app.home, list.title, form.title]}>
       <header className="page-head"><h1>{form.title}</h1></header>
       <form className="form" noValidate onSubmit={(event) => event.preventDefault()}>
-        <Alert tone="danger" variant="outline" title={form.errorTitle}>
+        <Alert tone="danger" title={form.errorTitle}>
           <Alert.List>
             {form.errors.map(({ id, text }) => <li key={id}><Link href={`#${id}`}>{text}</Link></li>)}
           </Alert.List>

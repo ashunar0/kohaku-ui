@@ -389,9 +389,6 @@ export function Parts() {
       <Shot name="alert-surface">
         {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={toneOf(tone)} emphasis="surface" title={title}>{body}</Alert>)}
       </Shot>
-      <Shot name="alert-default">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={toneOf(tone)} title={title}>{body}</Alert>)}
-      </Shot>
       <Shot name="alert-content">
         <Alert.Root tone="warning">
           <Alert.Icon />

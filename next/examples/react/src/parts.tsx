@@ -378,16 +378,13 @@ export function Parts() {
       </Shot>
 
       <Shot name="alert">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} variant="outline" title={title}>{body}</Alert>)}
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} title={title}>{body}</Alert>)}
       </Shot>
       <Shot name="alert-surface">
         {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} variant="surface" title={title}>{body}</Alert>)}
       </Shot>
-      <Shot name="alert-default">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} title={title}>{body}</Alert>)}
-      </Shot>
       <Shot name="alert-content">
-        <Alert.Root tone="warning" variant="outline">
+        <Alert.Root tone="warning">
           <Alert.Icon />
           <Alert.Title>{c.alertActions.title}</Alert.Title>
           <Alert.Description>{c.alertActions.body}</Alert.Description>
@@ -396,7 +393,7 @@ export function Parts() {
             <Button size="sm">{c.alertActions.now}</Button>
           </Alert.Actions>
         </Alert.Root>
-        <Alert.Root tone="danger" variant="outline">
+        <Alert.Root tone="danger">
           <Alert.Icon />
           <Alert.Title>{c.alertErrors.title}</Alert.Title>
           <Alert.Description>
