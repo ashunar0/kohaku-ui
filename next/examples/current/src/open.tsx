@@ -48,6 +48,7 @@ const views: Record<c.OverlayName, () => ReactNode> = {
   combobox: () => <div className="open-field"><Approver label={c.approverLabel} value={[c.approvers[2]!.value]} /></div>,
   "combobox-empty": () => <div className="open-field"><Approver label={c.approverLabel} /></div>,
   "date-picker": () => <Dates label={c.dates.rangeLabel} selectionMode="range" value={c.dates.range} />,
+  "date-picker-hover": () => <Dates label={c.dates.rangeLabel} selectionMode="range" value={c.dates.range} />,
   menu: () => (
     <Menu.Root positioning={{ placement: "bottom-start" }}>
       <Menu.Trigger asChild><Button emphasis="outline">{c.menu.trigger}</Button></Menu.Trigger>

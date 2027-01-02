@@ -44,7 +44,7 @@ node next/scripts/shoot.mjs --out <保存先> --before <前の保存先>/react  
 ```
 
 - `--before` を付けると、今の kohaku・変更前の Kerf・変更後の Kerf（React 版）の 3 つを並べる
-- Kerf は 77 種類、今の kohaku は 75 種類を、light と dark で撮影する。React 版と Hono 版で違う画像があれば、最後に名前を表示する
+- Kerf は 78 種類、今の kohaku は 76 種類を、light と dark で撮影する。React 版と Hono 版で違う画像があれば、最後に名前を表示する
 - 日付は 2026-11-10 に固定している
 - Spinner は回転の途中で止めて撮影するので、動きは画像では比べられない
 
@@ -54,11 +54,12 @@ design-css 0.2.0 で、Chromium だけで確認した。
 
 | 項目 | 結果 |
 |---|---|
-| React 版と Hono 版の画像 | 154 枚すべて一致 |
+| React 版と Hono 版の画像 | 156 枚すべて一致 |
 | 今の kohaku・変更前の Kerf との画像の違い | [画像の一致](#画像の一致)を参照。文字が読めない、操作できないという問題はなかった |
 | 文字と背景のコントラスト | コンポーネントの一覧と 2 つの画面で計測した。4.5:1 に届かないのは、背景付きの Tabs の 1 か所（[計画書](../../docs/design-css-plan.md#コントラストが-451-に届かない文字)） |
 | 開閉・キーボード操作・フォーカスの戻り | Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast を同じ手順で操作した。React 版と Hono 版の違いは、98 手順のうち DatePicker の[最初に外側を押したときのフォーカス](../../docs/design-css-plan.md#最初に開いた-datepicker-でフォーカスがボタンに戻らないreact-版)だけ。リポジトリの外でビルドしたアプリを使った |
 | Table と Tabs の `variant` | 指定なし・標準ではないほうの種類・`ref` は、どちらの版でも動く。Hono 版は signal でも渡せて、値を変えると種類が切り替わる（design-css の型は signal を受け付けないので、型の変換が必要） |
+| 選択中の色に重ねたとき | Table の選択中の行は変わらない。DatePicker の期間の中の日は、変更前・今の kohaku と同じ青になる（画像は `hover-table-row-selected` と `open-date-picker-hover`） |
 | `Tabs.Content` の余白 | `pt-0`・`py-2`・`p-0` を付けると、Tailwind のクラスの値になる（React 版、Tailwind CSS 4） |
 | リポジトリの外でのインストール | React 版・Hono 版とも、pnpm と npm で、型チェックとビルドに成功。Hono 版の `node_modules` に `react`・`react-dom`・`@zag-js/react` はない |
 
@@ -68,13 +69,13 @@ design-css 0.2.0 で、Chromium だけで確認した。
 
 1 ピクセルずつ比べた数。差は、赤・緑・青のうち一番大きい差（0〜255）で見る。
 
-| 条件 | 今の kohaku と比較（75 種類） | 変更前の Kerf と比較（72 種類） |
+| 条件 | 今の kohaku と比較（76 種類） | 変更前の Kerf と比較（72 種類） |
 |---|---|---|
 | 完全に一致（差 0） | light 6、dark 6 | light 12、dark 12 |
 | すべてのピクセルの差が 24 以下 | light 9、dark 8 | light 15、dark 14 |
-| 25 以上の差があるか、画像の大きさが違う | light 66、dark 67 | light 57、dark 58 |
+| 25 以上の差があるか、画像の大きさが違う | light 67、dark 68 | light 57、dark 58 |
 
-2 行目は 1 行目の数を含む。変更前の Kerf は、design-css 0.1.2 と、細部を今の kohaku に合わせる `adjustments.css` を使っていたもの。Fieldset の 2 種類と、`alert-default`・`table-plain`・`tabs-subtle` は変更前の画像がないので、比較の対象に入れていない。
+2 行目は 1 行目の数を含む。変更前の Kerf は、design-css 0.1.2 と、細部を今の kohaku に合わせる `adjustments.css` を使っていたもの。Fieldset の 2 種類と、`alert-default`・`table-plain`・`tabs-subtle`・`open-date-picker-hover` は変更前の画像がないので、比較の対象に入れていない。
 
 一致する数が少ないのは、細部を合わせることをやめたため。Button や Select では文字の位置が約 1px 変わり、それを含む画像がすべて不一致になる。
 

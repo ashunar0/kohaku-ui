@@ -84,6 +84,7 @@ export const overlays = {
   combobox: "Combobox（開いた状態）",
   "combobox-empty": "Combobox（該当なし）",
   "date-picker": "DatePicker（開いた状態）",
+  "date-picker-hover": "DatePicker（期間の中の日に重ねた状態）",
   menu: "Menu（開いた状態）",
   popover: "Popover（開いた状態）",
   tooltip: "Tooltip（表示）",

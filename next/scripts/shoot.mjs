@@ -99,9 +99,13 @@ const OVERLAYS = {
   },
   "date-picker": {
     size: [480, 480],
+    open: (page) => openCalendar(page),
+  },
+  "date-picker-hover": {
+    size: [480, 480],
     open: async (page) => {
-      await page.getByRole("button", { name: "カレンダーを開く" }).click();
-      await shown(page, '[data-scope="date-picker"][data-part="content"]');
+      await openCalendar(page);
+      await page.locator("[data-in-range]:not([data-selected])").filter({ visible: true }).nth(2).hover();
     },
   },
   menu: {
@@ -138,6 +142,10 @@ const OVERLAYS = {
 async function openDialog(page, role) {
   await page.getByRole("button").first().click();
   await page.getByRole(role).waitFor();
+}
+async function openCalendar(page) {
+  await page.getByRole("button", { name: "カレンダーを開く" }).click();
+  await shown(page, '[data-scope="date-picker"][data-part="content"]');
 }
 async function openList(page) {
   await page.getByRole("combobox").click();
@@ -278,7 +286,7 @@ async function shootOverlay(job) {
   const { size, open } = OVERLAYS[job.name];
   const page = await openPage(job, `page=open&name=${job.name}`, size);
   await open(page);
-  if (job.name !== "menu" && job.name !== "tooltip") await page.mouse.move(0, 0);
+  if (!["menu", "tooltip", "date-picker-hover"].includes(job.name)) await page.mouse.move(0, 0);
   await save(job, page, `open-${job.name}`, page.locator("[data-open]"));
   await page.close();
 }

@@ -45,6 +45,7 @@ const views: Record<c.OverlayName, () => Child> = {
   combobox: () => <div class="open-field"><Approver label={c.approverLabel} value={[c.approvers[2]!.value]} /></div>,
   "combobox-empty": () => <div class="open-field"><Approver label={c.approverLabel} /></div>,
   "date-picker": () => <div style={{ width: "fit-content" }}><Dates label={c.dates.rangeLabel} range value={c.dates.range} /></div>,
+  "date-picker-hover": () => <div style={{ width: "fit-content" }}><Dates label={c.dates.rangeLabel} range value={c.dates.range} /></div>,
   menu: () => (
     <Menu.Root positioning={{ placement: "bottom-start" }}>
       <Menu.Trigger asChild><Button variant="outline">{c.menu.trigger}</Button></Menu.Trigger>
