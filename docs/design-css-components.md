@@ -58,13 +58,7 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 | `tone="accent"` | `tone="primary"` | Button・IconButton・Badge・Alert |
 | `data-emphasis` | `data-variant` | CSS のセレクタに書いている場合 |
 
-Alert・Table・Tabs は、`variant` を省略したときの見た目が今の kohaku と違う。今と同じ種類にするには、次のように指定する。
-
-| コンポーネント | 省略した場合 | 今と同じ種類にする指定 |
-|---|---|---|
-| Alert | 色の付いた背景（`surface`） | `variant="outline"` |
-| Table | 枠なし（`plain`） | `variant="outline"` |
-| Tabs | 灰色の背景の上に並べる（`subtle`） | `variant="plain"` |
+Table と Tabs は、`variant` を書かなければ今の kohaku と同じ種類（枠あり・下線）になる。Alert は標準の種類が違うので、今と同じ白い背景にするには `variant="outline"` を指定する。
 
 ### 一覧
 
@@ -94,8 +88,8 @@ Alert・Table・Tabs は、`variant` を省略したときの見た目が今の 
 | `RadioGroup` | 3 / 2 / 3 / 3 | `items` で渡す。`onValueChange` → `onChange` |
 | `Select` | 10 / 1 / 1 / 4 | 短い書き方になる。組み立てる場合は `Control` を自分で置く |
 | `Switch` | 2 / 4 / 5 / 13 | `onCheckedChange` → `onChange` |
-| `Table` | 6 / 4 / 1 / 10 | 該当なしの行が `Table.Empty` になる。枠を付けるには `variant` を指定する |
-| `Tabs` | 3 / 1 / 1 / 3 | `Tabs.Indicator` を置く。下線にするには `variant` を指定する |
+| `Table` | 6 / 4 / 1 / 10 | 該当なしの行が `Table.Empty` になる |
+| `Tabs` | 3 / 1 / 1 / 3 | `Tabs.Indicator` を置く |
 | `Tag` | 1 / 9 / 5 / 7 | `Tag.Root`・`Tag.Type`・`Tag.Remove` に分かれる |
 | `Toaster` | 3 / 1 / 1 / 2 | `toaster` が組み込みになる |
 | `Tooltip` | 1 / 2 / 2 / 5 | 大部分は同じ。`positioning` は `placement` だけになり、`interactive` がない |
@@ -477,14 +471,14 @@ const roles = createListCollection({ items })
 | 今 | design-css |
 |---|---|
 | `<Table.Row empty><Table.Cell colSpan={7}>該当する申請はありません</Table.Cell></Table.Row>`（examples 3） | `<Table.Empty colSpan={7}>該当する申請はありません</Table.Empty>` |
-| 指定なし（枠あり） | `<Table.Root variant="outline">` |
+| 指定なし（枠あり） | 同じ。枠なしにする場合は `<Table.Root variant="plain">` |
 | `numeric`・`fit`・`align`・`selected`・`RowHeader`・`Footer` | 同じ |
 
 ### Tabs
 
 | 今 | design-css |
 |---|---|
-| 指定なし（下線） | `<Tabs.Root variant="plain">` |
+| 指定なし（下線） | 同じ。背景付きにする場合は `<Tabs.Root variant="subtle">` |
 | `<Tabs.List><Tabs.Trigger>…` | `<Tabs.List>` の直下に `<Tabs.Indicator />` を足す。置かないと、選択中の印が表示されない |
 | `lazyMount`・`unmountOnExit`・`loopFocus`・`deselectable` | — |
 | `value`・`defaultValue`・`onValueChange`・`orientation`・`activationMode` | 同じ |
@@ -543,7 +537,7 @@ const roles = createListCollection({ items })
 
 | 名前 | 役割 | 使用箇所 | 代わりの書き方 |
 |---|---|---|---|
-| `VStack` | 縦に並べ、間隔を決める | 30 / 2 / 2 / 5 | Tailwind の `flex flex-col gap-4`。design-css は「追加しない」と決めている（`docs/decisions.md`） |
+| `VStack` | 縦に並べ、間隔を決める | 30 / 2 / 2 / 5 | Tailwind の `flex flex-col gap-4`。design-css にはない。Kerf で作るかは決まっていない |
 | `HStack` | 横に並べ、間隔を決める | 12 / 13 / 8 / 13 | `flex items-center gap-2`。`wrap` は `flex-wrap`、`justify="between"` は `justify-between` |
 | `Stack` | 縦横を `direction` で決める | 0 / 7 / 0 / 0 | 同上。ほかに examples の 6 つの画面で、`header` に `data-scope="stack"` を直接書いている |
 | `Group` | 入力欄とボタンを横に並べる。`size` で高さをまとめて指定し、`attached` で隙間なくつなげる | 7 / 8 / 5 / 24 | `flex items-center gap-2`。大きさは、中のコンポーネントにそれぞれ `size` を付ける。つなげる場合は、角丸と枠の重なりを CSS で書く |
@@ -664,66 +658,64 @@ Tailwind のクラスは、**同じ名前で大きさが変わるもの**があ�
 
 ## 見た目の違い
 
-CSS を読んでわかるもの。左が今の kohaku、右が Kerf（design-css に Kerf のデザインを付けたもの）。「決定」は、design-css の `docs/decisions.md` に理由が書かれていて、デザインの側では変えられないもの。
+CSS を読んでわかるもの。左が今の kohaku、右が Kerf（design-css に Kerf のデザインを付けたもの）。Kerf で指定していないところは、design-css の標準のまま。CSS で変えられるものと、変えられない動作は、[確認用アプリの README](../next/examples/README.md#kerf-の-css-で変えられるもの) で分けている。
 
 画面で確認した違いは、計画書の[変わった見た目の一覧](design-css-plan.md#変わった見た目の一覧)にある。
 
 ### 配置が変わるもの
 
-| コンポーネント | 今 | design-css | 決定 |
-|---|---|---|---|
-| Switch | ラベルが左、スイッチは右端 | スイッチが左、ラベルはその右 | ○ |
-| Alert | ボタンは文の右 | ボタンは文の下 | ○ |
-| Dialog（長い場合） | Dialog ごと画面の中でスクロールする | 画面に収まる高さにし、Dialog の中でスクロールする | ○ |
-| Affix → NumberInput | 単位は枠の外 | 単位は枠の内側の右。`Affix` を使う場合は枠の外 | |
-| DatePicker | 幅は中身に合わせる | 幅は親の幅いっぱい | |
-| Toast | 重ねて表示できる（`overlap`） | 重ねずに 3 つまで並べる | ○ |
-| FileUpload | 長いファイル名は「…」で省略する | 折り返す | ○ |
-| Tabs | 中身の上下に 16px の余白がある | 余白がない | |
-| Steps | 段階の一覧と中身の間隔は使う側が空ける | 24px 空ける | |
+| コンポーネント | 今 | Kerf |
+|---|---|---|
+| Switch | ラベルが左、スイッチは右端 | スイッチが左、ラベルはその右 |
+| Alert | ボタンは文の右 | ボタンは文の下 |
+| Dialog（長い場合） | Dialog ごと画面の中でスクロールする | 画面に収まる高さにし、Dialog の中でスクロールする |
+| Affix → NumberInput | 単位は枠の外 | 単位は枠の内側の右。`Affix` を使う場合は枠の外 |
+| DatePicker | 幅は中身に合わせる | 幅は親の幅いっぱい |
+| Toast | 重ねて表示できる（`overlap`） | 重ねずに 3 つまで並べる |
+| FileUpload | 長いファイル名は「…」で省略する | 折り返す |
+| Steps | 段階の一覧と中身の間隔は使う側が空ける | 24px 空ける |
 
 ### 大きさと余白が変わるもの
 
-| コンポーネント | 今 | design-css | 決定 |
-|---|---|---|---|
-| Card | 外側 16px、区画の間 12px | 外側 24px、区画の間 16px | ○ |
-| Avatar（標準） | 32px | 40px | |
-| Spinner（標準） | 24px | 16px | |
-| Alert のアイコン | 16px | 20px | |
-| Badge | 角丸 6px、左右の余白 8px | 角丸 8px、左右の余白 6px | |
-| Textarea | 上下の余白 12px | 上下の余白 8px | |
-| Table のセル | 上下の余白なし（高さ 48px で決まる） | 上下の余白 4px（高さは同じ 48px） | |
-| Table の該当なしの文字 | 12px | 14px | |
-| Progress の数字（ラベルあり） | 12px | 14px | |
-| Field の「必須」「任意」 | 10px | 12px | |
-| Select・Combobox の一覧の高さ | 最大 18rem | 画面に収まる高さまで | |
-| Pagination の番号 | 左右の余白 8px | 左右の余白 4px（1 桁では同じ 36px） | |
-| タッチ端末の入力欄 | 指定した大きさのまま | 文字を 16px 以上にする | ○ |
-| 押せる範囲 | 見た目の大きさ | 24px 未満のものは 24px に広げる（見た目は同じ） | ○ |
+| コンポーネント | 今 | Kerf |
+|---|---|---|
+| Card | 外側 16px、区画の間 12px | 外側 24px、区画の間 16px |
+| Avatar（標準） | 32px | 40px |
+| Spinner（標準） | 24px | 16px |
+| Alert のアイコン | 16px | 20px |
+| Textarea | 上下の余白 12px | 上下の余白 8px |
+| Table のセル | 上下の余白なし（高さ 48px で決まる） | 上下の余白 4px（高さは同じ 48px） |
+| Table の該当なしの文字 | 12px | 14px |
+| Progress の数字（ラベルあり） | 12px | 14px |
+| Field の「必須」「任意」 | 10px | 12px |
+| Select・Combobox の一覧の高さ | 最大 18rem | 画面に収まる高さまで |
+| Pagination の番号 | 左右の余白 8px | 左右の余白 4px（1 桁では同じ 36px） |
+| タッチ端末の入力欄 | 指定した大きさのまま | 文字を 16px 以上にする |
+| 押せる範囲 | 見た目の大きさ | 24px 未満のものは 24px に広げる（見た目は同じ） |
 
 ### 色・線・太さが変わるもの
 
-| コンポーネント | 今 | design-css | 決定 |
-|---|---|---|---|
-| Timeline | 完了は緑、進行中は黄。線は 2px | 完了も進行中も青。線は 1px | ○（色） |
-| Spinner | 青。弧が伸び縮みする | 灰色。弧の長さは一定 | |
-| Button の `subtle`・`surface`・`plain`、`size="xl"` | CSS がなく、`solid`・`md` と同じ見た目 | 種類ごとの見た目になる | |
-| Button の処理中 | 弧が伸び縮みする | 弧の長さは一定 | |
-| Badge の `solid` | 青だけ | すべての tone | |
-| Badge の `outline` | 枠は共通の灰色 | 枠も tone の色（文字はどちらも tone の色） | |
-| Tag | 枠は濃い灰色。× は円で囲んだ形（16px） | 枠は入力欄と同じ薄い灰色。× だけの形（12px） | |
-| Switch のエラー | スイッチの背景を赤くする | 枠だけを赤くする | ○ |
-| 無効な欄のラベルと補足文 | 薄くする | 薄くしない | ○ |
-| エラーの欄のフォーカス | 枠と同じ太さの輪 | 輪を太くする | ○ |
-| Alert・Toast のエラーのアイコン | 円に × | 円に ! | |
-| Toast の `info` | アイコンなし | アイコンあり。`type` を省略した場合はアイコンなし | |
-| Checkbox のチェック | 線の太さ 2 | 線の太さ 3 | |
-| Card の `divided` | 線あり | なし | |
-| Breadcrumbs の現在のページ | 太さは標準 | 太さ 500 | |
-| Sidebar の現在のページ | 太さ 500 | 太さ 600 | |
-| Table の合計の行 | 太さは標準 | 太さ 500 | |
-| Tooltip の文字 | 太さは標準 | 太さ 500 | |
-| FileUpload の説明（タッチ端末） | 「ここにファイルをドロップ」を表示する | 表示しない | |
+| コンポーネント | 今 | Kerf |
+|---|---|---|
+| Timeline | 輪と線は 2px | 輪と線は 1px。色は同じ（完了は緑、進行中は黄） |
+| Spinner | 青。弧が伸び縮みする | 灰色。弧の長さは一定 |
+| Button の `subtle`・`surface`・`plain`、`size="xl"` | CSS がなく、`solid`・`md` と同じ見た目 | 種類ごとの見た目になる |
+| Button の処理中 | 弧が伸び縮みする | 弧の長さは一定 |
+| Badge の `solid` | 青だけ | すべての tone |
+| Badge の `outline` | 枠は共通の灰色 | 枠も tone の色（文字はどちらも tone の色） |
+| Tag | 枠は濃い灰色。× は円で囲んだ形（16px） | 枠は入力欄と同じ薄い灰色。× だけの形（12px） |
+| Switch のエラー | スイッチの背景を赤くする | 枠だけを赤くする |
+| 無効な欄のラベルと補足文 | 薄くする | 薄くしない |
+| エラーの欄のフォーカス | 枠と同じ太さの輪 | 輪を太くする |
+| Alert・Toast のエラーのアイコン | 円に × | 円に ! |
+| Toast の `info` | アイコンなし | アイコンあり。`type` を省略した場合はアイコンなし |
+| Checkbox のチェック | 線の太さ 2 | 線の太さ 3 |
+| Card の `divided` | 線あり | なし |
+| Breadcrumbs の現在のページ | 太さは標準 | 太さ 500 |
+| Sidebar の現在のページ | 太さ 500 | 太さ 600 |
+| Table の合計の行 | 太さは標準 | 太さ 500 |
+| Tooltip の文字 | 太さは標準 | 太さ 500 |
+| FileUpload の説明（タッチ端末） | 「ここにファイルをドロップ」を表示する | 表示しない |
 
 ### 和文の位置の補正
 
