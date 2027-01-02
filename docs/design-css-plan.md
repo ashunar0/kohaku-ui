@@ -24,7 +24,7 @@ import { Button, Dialog, Field } from "@kerf-ui/react"; // Hono は "@kerf-ui/ho
 | `next/packages/react` | design-css の React 版を、すべて公開し直す。Table と Tabs は、`variant` の標準だけを変える |
 | `next/packages/hono` | 同じものの Hono 版 |
 | `next/packages/css/design.css` | Kerf のデザイン。色・書体・角丸など、コンポーネント全般に共通する値だけを書く |
-| `next/packages/css/button.css` など | コンポーネントごとの、design-css の標準と違うところ。`@layer ui.design` に書く。今は `badge`・`button`・`checkbox`・`dialog`・`heading`・`input`・`pagination`・`switch`・`tabs`・`timeline` の 10 個 |
+| `next/packages/css/button.css` など | コンポーネントごとの、design-css の標準と違うところ。`@layer ui.design` に書く。今は `badge`・`button`・`checkbox`・`dialog`・`heading`・`input`・`pagination`・`switch`・`table`・`tabs`・`timeline` の 11 個 |
 | `next/packages/css/styles.css` | 上の CSS を読み込む入口 |
 | `next/scripts/build-packages.mjs` | ビルドと `.tgz` の作成 |
 
@@ -137,14 +137,13 @@ design-css 0.1.2 から 0.2.0 に上げたときに、細部を今の kohaku に
 | 配置・文言の違い | NumberInput の単位の位置、DatePicker のプレースホルダー、1 行の Toast の高さ、FileUpload のエラーの文、Dialog の最後のボタンで Tab を押したときの動作は、今の kohaku と同じにしない。Kerf ではまだ指定していないので、design-css の標準のまま |
 | dark の Alert と Toast のアイコンの色 | 今の kohaku より明るい色にする。Kerf ではまだ指定していないので、design-css の標準のまま |
 | Timeline の色 | 完了は緑、進行中は黄、差し戻しは赤。Badge の色（承認済みは緑、承認待ちは黄）と意味をそろえる。線の太さなど、色以外は design-css の標準のまま |
-| 選択中の行に重ねたときの色 | 変えない。`--ui-color-selected-hover` を `--ui-color-selected` と同じ値にする。DatePicker で期間を選択したときも、期間の中の日に重ねた色が変わらなくなる |
+| 選択中の行に重ねたときの色 | 変えない。`table.css` で、選択中の行の中だけ `--ui-color-selected-hover` を `--ui-color-selected` と同じ値にする。DatePicker の期間の中の日は、今の kohaku と同じく、重ねると一段濃い青になる |
+| Tabs の内容の余白 | 上下に 16px。今の kohaku と同じ。画面ごとに変える場合は、`Tabs.Content` に `pt-0` などの Tailwind のクラスを付ける |
 | Table の標準の種類 | 枠あり（`outline`）。枠なしは `variant="plain"` を指定する |
 | Tabs の標準の種類 | 下線（`plain`）。背景付きは `variant="subtle"` を指定する |
 | Badge の大きさ | 文字 12px。余白と角丸も今の kohaku と同じ。`sm` と `lg` は、角丸だけを変える |
 | Spinner | 灰色・16px。design-css の標準のまま |
 | Vue 版 | 今の `packages/vue` をそのまま残し、コンポーネントは増やさない。design-css に Vue 版は作らない |
-
-Tabs の内容の上下の余白は、今の kohaku と同じ 16px にした。あさひが画像で確認してから確定する。画面ごとに変える場合は、`Tabs.Content` に `pt-0` などの Tailwind のクラスを付ける。
 
 ## design-css 0.2.0 への対応
 
@@ -167,6 +166,7 @@ Tabs の内容の上下の余白は、今の kohaku と同じ 16px にした。�
 | 場所 | 確認する内容 |
 |---|---|
 | `timeline.css` | 色を変える公開の変数がないので、丸・印（`::before`）・線（`::after`）の色を直接書いている。4 つの状態の色を、light・dark・ハイコントラスト表示で確認する |
+| `table.css` | 選択中の行で `--ui-color-selected-hover` の値を変えている。選択中の行に重ねても色が変わらず、DatePicker の期間の中の日では変わることを確認する。選択中の行の中に置いた DatePicker には、行の値が引き継がれる |
 | `tabs.css` | 余白の変数がないので、`padding-block` を書いている。design-css に余白が付いた場合は削除する |
 | `badge.css` | 標準の大きさ（`md`）の文字と余白を書いている |
 | `table.tsx`・`tabs.tsx` | `Root` に `variant` を渡している。`variant` の値の名前が変わっていないか確認する |
@@ -292,7 +292,7 @@ React では、`context.set` の値は次の描画まで読めない。ガード
 ## 確認した内容
 
 - リポジトリの外のアプリで、インストール、型チェック、ビルドができる（React 版と Hono 版、pnpm と npm）。Hono のアプリに `react`・`react-dom`・`@zag-js/react` は入らない
-- 今の kohaku・変更前・変更後の画像（light・dark、Chromium）。今の kohaku にない種類の見本は、Kerf だけで撮影した。React 版と Hono 版は 154 枚すべて一致する
+- 今の kohaku・変更前・変更後の画像（light・dark、Chromium）。今の kohaku にない種類の見本は、Kerf だけで撮影した。React 版と Hono 版は 156 枚すべて一致する
 - Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast の開閉、キーボードの操作、フォーカスの戻り（Chromium）。React 版と Hono 版の違いは、上の DatePicker の 1 件だけ
 - 上の Toast（`useEffect`）と DatePicker の問題が、0.2.0 の React 版でも起きること
 
