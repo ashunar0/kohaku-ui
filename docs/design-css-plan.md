@@ -73,7 +73,7 @@ Tailwind のクラス名は、次のように変わる。**太字の 3 行は、
 
 ## 調整の一覧
 
-`adjustments.css` の内容。今の kohaku に合わせるために 30 以上のコンポーネントの細部を変えていて、hisui の 2 か所と比べて多い。**すべて残すか、目立つものだけにするかは決まっていない。**
+`adjustments.css` の内容。今の kohaku に合わせるために 30 以上のコンポーネントの細部を変えていて、hisui の 2 か所と比べて多い。次のバージョンでなくす（[決まったこと](#決まったこと)）。下の表は、なくしたときに変わる見た目の一覧として残す。
 
 `adjustments.css` がある場合とない場合を、同じ画面の画像（light・dark、Chromium）で比べて分類した。
 
@@ -135,18 +135,36 @@ dark の Alert と Toast のアイコンは、外したほうが見やすい。�
 | 無効な入力欄 | プレースホルダーの色 |
 | Link | 下線の太さを 1px に固定する。Chromium では外しても変わらない |
 
+## 決まったこと
+
+2027-01-02 にあさひが決めた。反映は、design-css の次のバージョンに上げるときに行う。
+
+| 項目 | 内容 |
+|---|---|
+| 見た目の合わせ方 | 今の kohaku と細部まで同じにはしない。`adjustments.css` はなくし、デザインの違いは `design.css` とコンポーネントごとの CSS だけで表す |
+| 合わせていない見た目 | [判断が必要なもの](../next/examples/README.md#判断が必要なもの)の 5 件は、design-css に合わせる |
+| dark の Alert と Toast のアイコンの色 | design-css の明るい色にする |
+| Vue 版 | 今の `packages/vue` をそのまま残し、コンポーネントは増やさない。design-css に Vue 版は作らない |
+
+## design-css の次のバージョンで必要な変更
+
+design-css の main（bd60be9、npm には未公開）に入った変更への対応。決定の一覧は、design-css の `docs/decisions.md` の「CSS を書く場所」にある。
+
+- `emphasis` を `variant` に、`data-emphasis` を `data-variant` に変える。値は同じ
+- `accent` を `primary` に変える（`--ui-color-accent-*`、`tone="accent"`、Tailwind のクラス）。`--ui-input-border` は `--ui-color-input` に変える
+- 廃止された変数を削除する: `--ui-button-bg`・`-bg-hover`・`-fg`、`--ui-checked-*`、`--ui-tabs-emphasis`・`--ui-alert-emphasis`・`--ui-table-emphasis`
+- コンポーネントだけの変数を `design.css` から外し、`button.css` などに `@layer ui.design` で書く。design-css の `designs/kohaku/` に例がある
+- `variant` を省略したときの見た目が変わる（Alert は色付きの背景、Table は枠なし、Tabs は背景付き）。今と同じ見た目にする画面では `variant` を指定する
+- Fieldset は design-css のものを使う（動作は未確認）
+
 ## 決まっていないこと
 
 | 項目 | 内容 |
 |---|---|
-| 調整の範囲 | `adjustments.css` をすべて残すか、外すと見た目の違いがわかるものだけにするか |
-| Vue 版 | 今の kohaku には Vue 版がある。design-css にはないので、Vue のアプリをどうするか |
-| design-css にないコンポーネント | どれを Kerf で作り、どれを design-css に足し、どれをやめるか |
-| 合わせていない見た目 | design-css の動作を受け入れるか、design-css を変更するか。[判断が必要なもの](../next/examples/README.md#判断が必要なもの)が 5 件ある |
+| design-css にないコンポーネント | Stack・Group などを Tailwind で書くか、Kerf で作るか |
 | Tailwind を使わないアプリ | リセット用の CSS を Kerf で用意するか、Tailwind を前提にするか |
 | Tailwind のクラス名 | 今の名前も使えるようにするか、アプリを書き換えるか。同じ名前で値が違うものは、両方の名前を残せない |
-| Avatar の標準の大きさ | 今の kohaku に合わせて 32px にした。`size="md"` は 40px なので、標準と `md` が一致しない |
-| 公開 | npm で公開するか、公開する場合の時期と手順 |
+| 公開 | npm で公開する時期と手順 |
 
 ## design-css に必要な修正
 
