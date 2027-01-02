@@ -1,0 +1,10 @@
+/* Checkbox。大きさとホバーは Radio も同じ。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-check-radius: 0.3125rem;
+    --ui-check-size: 1.125rem;
+    --ui-check-bg-hover: var(--ui-color-hover);
+  }
+}

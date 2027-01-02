@@ -1,0 +1,10 @@
+/* Heading。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-heading-size-sm: var(--ui-text-sm);
+    --ui-heading-size-md: var(--ui-text-base);
+    --ui-heading-size-lg: var(--ui-text-xl);
+  }
+}

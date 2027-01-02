@@ -1,0 +1,16 @@
+/* Button・IconButton。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-button-padding-x-lg: 1.25rem;
+    --ui-button-border-width: var(--ui-border-width);
+    --ui-button-outline-bg: transparent;
+    --ui-button-outline-border: var(--ui-color-border-strong);
+    --ui-button-tint-hover: var(--ui-color-hover);
+    --ui-button-ghost-fg: var(--ui-color-fg-muted);
+    --ui-icon-button-icon-size-sm: 1.125rem;
+    --ui-icon-button-icon-size-md: 1.25rem;
+    --ui-icon-button-icon-size-lg: 1.375rem;
+  }
+}

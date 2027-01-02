@@ -1,4 +1,5 @@
-/* Kerf のデザイン。色は freee の指定カラーで、値は packages/styles/src/tokens.css と同じ */
+/* Kerf のデザイン。コンポーネント全般に共通する値だけを書く。ボタンの余白など、コンポーネントだけの値は button.css などに書く。
+   色は freee の指定カラーで、値は packages/styles/src/tokens.css と同じ */
 
 :root,
 [data-theme] {
@@ -22,12 +23,12 @@
   --ui-color-border: #e1dcdc; /* 枠線・区切り線 */
   --ui-color-border-strong: #d7d2d2; /* 濃い枠線（Checkbox など） */
 
-  /* アクセント（accent） */
-  --ui-color-accent-subtle: #aac8ff; /* 淡い背景 */
-  --ui-color-accent-border: #2864f0; /* 淡い背景に合う枠線 */
-  --ui-color-accent-fg: #143278; /* 淡い背景の上の文字 */
-  --ui-color-accent-solid: #285ac8; /* 塗り */
-  --ui-color-accent-solid-fg: #ffffff; /* 塗りの上の文字 */
+  /* プライマリーカラー（primary） */
+  --ui-color-primary-subtle: #aac8ff; /* 淡い背景 */
+  --ui-color-primary-border: #2864f0; /* 淡い背景に合う枠線 */
+  --ui-color-primary-fg: #143278; /* 淡い背景の上の文字 */
+  --ui-color-primary-solid: #285ac8; /* 塗り */
+  --ui-color-primary-solid-fg: #ffffff; /* 塗りの上の文字 */
 
   /* 成功（success） */
   --ui-color-success-subtle: #cdebd7; /* 淡い背景 */
@@ -80,15 +81,16 @@
 
   /* 色の派生 */
   --ui-color-invalid: #dc1e32; /* 入力エラーの枠 */
-  --ui-color-accent-text: var(
-    --ui-color-accent-solid
-  ); /* アクセントの文字。背景のない面に置くとき */
+  --ui-color-primary-text: var(
+    --ui-color-primary-solid
+  ); /* プライマリーカラーの文字。背景のない面に置くとき */
   --ui-color-danger-text: var(--ui-color-invalid); /* エラー・削除の文字。背景のない面に置くとき */
+  --ui-color-input: var(--ui-color-border-strong); /* 入力欄など、操作できるものの枠 */
   --ui-color-overlay: rgb(30 30 30 / 0.5); /* ダイアログの背面 */
   --ui-color-selected: #dce8ff; /* 選択中の行の背景 */
   --ui-color-selected-hover: #aac8ff; /* 選択中の行のホバー */
   --ui-color-link-hover: #1e46aa; /* リンクのホバー */
-  --ui-color-accent-solid-hover: #1e46aa; /* アクセントの塗りのホバー */
+  --ui-color-primary-solid-hover: #1e46aa; /* プライマリーカラーの塗りのホバー */
   --ui-color-success-solid-hover: var(--ui-color-success-solid); /* 成功の塗りのホバー */
   --ui-color-danger-solid-hover: var(--ui-color-danger-solid); /* エラー・削除の塗りのホバー */
   --ui-color-warning-solid-hover: var(--ui-color-warning-solid); /* 注意の塗りのホバー */
@@ -100,64 +102,19 @@
   --ui-text-body: var(--ui-text-sm); /* 本文の大きさ。コンポーネントの中の、大きさの指定がない文字 */
 
   /* 形 */
-  --ui-check-radius: 0.3125rem; /* Checkbox の角丸 */
   --ui-shadow-thumb: 0 1px 2px oklch(0 0 0 / 0.3); /* Switch のつまみと、選択中のタブの影 */
 
   /* 大きさ */
   --ui-control-height-sm: 2.25rem; /* ボタン・入力欄の高さ sm */
   --ui-control-height-lg: 2.75rem; /* ボタン・入力欄の高さ lg */
-  --ui-button-padding-x-lg: 1.25rem; /* ボタンの左右の余白 lg */
-  --ui-input-padding-x-sm: 0.75rem; /* 入力欄の左右の余白 sm */
-  --ui-input-padding-x-md: 1rem; /* 入力欄の左右の余白 md */
-  --ui-check-size: 1.125rem; /* Checkbox・Radio の大きさ */
-  --ui-switch-width: 1.875rem; /* Switch の幅 */
-  --ui-switch-height: 1.125rem; /* Switch の高さ */
 
   /* フォーカスの輪 */
   --ui-ring-width: 1px; /* 太さ */
-  --ui-input-ring-width: 1px; /* 入力欄の輪の太さ */
 
   /* 動き */
   --ui-duration-fast: 120ms; /* 色の変化など */
   --ui-duration-md: 180ms; /* 開閉など */
   --ui-ease: cubic-bezier(0.2, 0, 0, 1); /* 加減速 */
-  --ui-dialog-enter: translateY(4px) scale(0.98); /* ダイアログが開く直前の形（transform） */
-
-  /* コンポーネントごとの色の使い方 */
-  --ui-input-border: var(--ui-color-border-strong); /* 入力欄の枠 */
-  --ui-switch-off-bg: var(--ui-color-border-strong); /* オフの Switch の背景 */
-  --ui-switch-thumb: oklch(1 0 0); /* Switch のつまみ */
-
-  /* Button */
-  --ui-button-border-width: var(
-    --ui-border-width
-  ); /* outline・surface 以外の枠線の太さ。単位が必要 */
-  --ui-button-outline-bg: transparent; /* outline の背景（tone なし・neutral） */
-  --ui-button-outline-border: var(--ui-color-border-strong); /* outline の枠線の色 */
-  --ui-button-tint-hover: var(--ui-color-hover); /* outline・ghost のホバーの背景 */
-  --ui-button-ghost-fg: var(--ui-color-fg-muted); /* ghost の文字（tone なし・neutral） */
-  --ui-icon-button-icon-size-sm: 1.125rem; /* アイコンだけのボタンのアイコン sm */
-  --ui-icon-button-icon-size-md: 1.25rem; /* アイコンだけのボタンのアイコン md */
-  --ui-icon-button-icon-size-lg: 1.375rem; /* アイコンだけのボタンのアイコン lg */
-
-  /* Checkbox */
-  --ui-check-bg-hover: var(--ui-color-hover); /* 未選択のホバーの背景 */
-
-  /* Dialog */
-  --ui-dialog-description-fg: var(--ui-color-fg-muted); /* 説明の文字 */
-
-  /* 入力欄 */
-  --ui-input-disabled-fg: var(--ui-color-fg-subtle); /* 無効な入力欄の文字 */
-
-  /* Tabs */
-  --ui-tabs-emphasis: plain; /* 標準の種類 */
-
-  /* Alert */
-  --ui-alert-emphasis: outline; /* 標準の種類 */
-
-  /* Table・Pagination */
-  --ui-table-emphasis: outline; /* 標準の種類 */
-  --ui-pagination-border: transparent; /* 番号と矢印のボタンの枠 */
 }
 
 /* ダークモード。変わる値だけを書く */
@@ -173,11 +130,11 @@
   --ui-color-fg-subtle: #8c8989;
   --ui-color-border: #464343;
   --ui-color-border-strong: #6e6b6b;
-  --ui-color-accent-subtle: #1e46aa;
-  --ui-color-accent-border: #3264dc;
-  --ui-color-accent-fg: #ebf3ff;
-  --ui-color-accent-solid: #73a5ff;
-  --ui-color-accent-solid-fg: #1e1e1e;
+  --ui-color-primary-subtle: #1e46aa;
+  --ui-color-primary-border: #3264dc;
+  --ui-color-primary-fg: #ebf3ff;
+  --ui-color-primary-solid: #73a5ff;
+  --ui-color-primary-solid-fg: #1e1e1e;
   --ui-color-success-subtle: #004b1e;
   --ui-color-success-border: #006e2d;
   --ui-color-success-fg: #cdebd7;
@@ -197,6 +154,5 @@
   --ui-color-selected: #143278;
   --ui-color-selected-hover: #23418c;
   --ui-color-link-hover: #aac8ff;
-  --ui-color-accent-solid-hover: #aac8ff;
-  --ui-switch-thumb: #f7f5f5;
+  --ui-color-primary-solid-hover: #aac8ff;
 }

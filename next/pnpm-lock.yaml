@@ -15,11 +15,11 @@ importers:
   packages/hono:
     dependencies:
       '@design-css/hono':
-        specifier: 0.1.2
-        version: 0.1.2(@design-css/styles@0.1.2)(hono@5.0.7)
+        specifier: 0.2.0
+        version: 0.2.0(@design-css/styles@0.2.0)(hono@5.0.7)
       '@design-css/styles':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.2.0
+        version: 0.2.0
     devDependencies:
       hono:
         specifier: ^5.0.6
@@ -28,11 +28,11 @@ importers:
   packages/react:
     dependencies:
       '@design-css/react':
-        specifier: 0.1.2
-        version: 0.1.2(@design-css/styles@0.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(@design-css/styles@0.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@design-css/styles':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.2.0
+        version: 0.2.0
     devDependencies:
       '@types/react':
         specifier: ^19.2.14
@@ -46,24 +46,24 @@ importers:
 
 packages:
 
-  '@design-css/core@0.1.2':
-    resolution: {integrity: sha512-FkWDxLDfzCu7pogqmhRBbRfeSZOHxK+qkPgc6ZIf0yPjaSzLi8Gmt2lcEQuOVLGcSvbZ+ALSr6TGNa+WsevUAA==}
+  '@design-css/core@0.2.0':
+    resolution: {integrity: sha512-aN+4q686KtylDaCpTdW58ptnUUkYNyaNoZMVlTiNRPP/dli0QVsMLdASVXwbPlpWnPpRhD1AdvtFeMz4j+RVOQ==}
 
-  '@design-css/hono@0.1.2':
-    resolution: {integrity: sha512-qeR7di4chYPyVn9MUaspCrrHnP/1TwPTh4ZJ6eOlsdZMyeNp2xJzisV2FAbBaI5IE/lf2GBTakWP5IB4eCAJVw==}
+  '@design-css/hono@0.2.0':
+    resolution: {integrity: sha512-jOhwWBhVGUMhnjL4uvpEHmu4zFxxpgjAT+reJ1vPYG990o+aDSUp1IvQR5jDAe9lZ/1amfQL1DzGzSbHNqQvTQ==}
     peerDependencies:
-      '@design-css/styles': 0.1.2
+      '@design-css/styles': 0.2.0
       hono: ^5.0.6
 
-  '@design-css/react@0.1.2':
-    resolution: {integrity: sha512-N3tRgCxZk+e3NWek3jeGLnfuRY4Avw839MZqHBUEZgEG3x/+ethNCM8qKSrqFVPO5A4ChCqC2VNWbe6DHP14TA==}
+  '@design-css/react@0.2.0':
+    resolution: {integrity: sha512-pVcxetgtTLvl5LAvr5L4yKdmVmO+RN6Y82mwNBDPURuV549FDeD0H/ud2G09r+02NGKJRFo4Fwmm6QcdDrbEaQ==}
     peerDependencies:
-      '@design-css/styles': 0.1.2
+      '@design-css/styles': 0.2.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@design-css/styles@0.1.2':
-    resolution: {integrity: sha512-MpYaV1pXy2FVVqUs5Ms2Ftu/DmqJVlGwnbJIx2yLHQeyvBpE6qecuRUN7l+7L3e0TNKbKvyLQc7zLyS+IwxsEQ==}
+  '@design-css/styles@0.2.0':
+    resolution: {integrity: sha512-zyqtf2IH2C0YkErwuejS7rErfpDiUdJXIvqiBGSQIYimN6d/94G3jq1udTmU1QzstLFJS4Crj4Ect84DG4juQA==}
 
   '@floating-ui/core@1.8.1':
     resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
@@ -138,11 +138,17 @@ packages:
   '@zag-js/select@1.49.2':
     resolution: {integrity: sha512-Ue0sP1nOF6iJm3CGWpP4bXM0QopgmaqmqtnhwKeypSzSPJE4ejrrtf4e/4S35FvZD5Kg5lINMsHMTu+jFT2hFQ==}
 
+  '@zag-js/splitter@1.49.2':
+    resolution: {integrity: sha512-ZGcv117ZSrd6o1n1Ac5ER2QKYMfGBS19ce6yRim7fnIDZ0ZDvz/6qLjRNdERq5Ret5E6ImMjjlZvYB+UZgTkaw==}
+
   '@zag-js/store@1.49.2':
     resolution: {integrity: sha512-7dO1Xd09kgX+OXUSxIZgpVGOGDVwe3Lx+4I49rwd4CLvZbGqe4DINE4fDEMkIS0Uk+taoxue3N1y0PkJWD0Vww==}
 
   '@zag-js/toast@1.49.2':
     resolution: {integrity: sha512-T0ecvfeiSN+iYhoZYzlwZtWNe2kQ1ieYJAdxxlos0muIALO2CqEv9xZsfsFMC9M5fVWBPVhQ/YPJCpDc+HJXQA==}
+
+  '@zag-js/tree-view@1.49.2':
+    resolution: {integrity: sha512-2VVnKk2moSXOX6Mtd8b4o+DNOPPDEtfCxBeX2p7h3IRAHRCF3xPDaFOZTEihwijtaIlmKnAWTHufNKXdll7S0A==}
 
   '@zag-js/types@1.49.2':
     resolution: {integrity: sha512-GaoYo1DjxHpf5VFM0Suh3t1g+ZQ7a8lV94lm+syg4KLyDMPD4npPYTIRV6EIeLJKG4lVOniY44f+th5NDu8EYQ==}
@@ -180,22 +186,22 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  zag-hono-jsx@0.1.2:
-    resolution: {integrity: sha512-Evp6GRPtOIf3c57B+v97tAdWz3+8bbePCXUSEtFWiVb9UmD6U2jYniJfNRcY5cAVVD54JckEo6VU/JYTBQYh3w==}
+  zag-hono-jsx@0.2.0:
+    resolution: {integrity: sha512-r0D5LmUQbm0/D55pq6U97aStfrrGidAdWClTGJmpCAnjEna72oDTYkbuniacddNKYvNJnUCaY/tLncOx9F2rwA==}
     peerDependencies:
       hono: ^5.0.6
 
 snapshots:
 
-  '@design-css/core@0.1.2':
+  '@design-css/core@0.2.0':
     dependencies:
       '@zag-js/store': 1.49.2
       '@zag-js/toast': 1.49.2
 
-  '@design-css/hono@0.1.2(@design-css/styles@0.1.2)(hono@5.0.7)':
+  '@design-css/hono@0.2.0(@design-css/styles@0.2.0)(hono@5.0.7)':
     dependencies:
-      '@design-css/core': 0.1.2
-      '@design-css/styles': 0.1.2
+      '@design-css/core': 0.2.0
+      '@design-css/styles': 0.2.0
       '@internationalized/date': 3.12.4
       '@zag-js/collection': 1.49.2
       '@zag-js/combobox': 1.49.2
@@ -203,15 +209,17 @@ snapshots:
       '@zag-js/date-picker': 1.49.2(@internationalized/date@3.12.4)
       '@zag-js/menu': 1.49.2
       '@zag-js/select': 1.49.2
+      '@zag-js/splitter': 1.49.2
       '@zag-js/toast': 1.49.2
+      '@zag-js/tree-view': 1.49.2
       '@zag-js/types': 1.49.2
       hono: 5.0.7
-      zag-hono-jsx: 0.1.2(hono@5.0.7)
+      zag-hono-jsx: 0.2.0(hono@5.0.7)
 
-  '@design-css/react@0.1.2(@design-css/styles@0.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@design-css/react@0.2.0(@design-css/styles@0.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@design-css/core': 0.1.2
-      '@design-css/styles': 0.1.2
+      '@design-css/core': 0.2.0
+      '@design-css/styles': 0.2.0
       '@internationalized/date': 3.12.4
       '@zag-js/collection': 1.49.2
       '@zag-js/combobox': 1.49.2
@@ -220,12 +228,14 @@ snapshots:
       '@zag-js/menu': 1.49.2
       '@zag-js/react': 1.49.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@zag-js/select': 1.49.2
+      '@zag-js/splitter': 1.49.2
       '@zag-js/toast': 1.49.2
+      '@zag-js/tree-view': 1.49.2
       '@zag-js/types': 1.49.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@design-css/styles@0.1.2': {}
+  '@design-css/styles@0.2.0': {}
 
   '@floating-ui/core@1.8.1':
     dependencies:
@@ -351,6 +361,14 @@ snapshots:
       '@zag-js/types': 1.49.2
       '@zag-js/utils': 1.49.2
 
+  '@zag-js/splitter@1.49.2':
+    dependencies:
+      '@zag-js/anatomy': 1.49.2
+      '@zag-js/core': 1.49.2
+      '@zag-js/dom-query': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
+
   '@zag-js/store@1.49.2':
     dependencies:
       proxy-compare: 3.0.1
@@ -360,6 +378,15 @@ snapshots:
       '@zag-js/anatomy': 1.49.2
       '@zag-js/core': 1.49.2
       '@zag-js/dismissable': 1.49.2
+      '@zag-js/dom-query': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
+
+  '@zag-js/tree-view@1.49.2':
+    dependencies:
+      '@zag-js/anatomy': 1.49.2
+      '@zag-js/collection': 1.49.2
+      '@zag-js/core': 1.49.2
       '@zag-js/dom-query': 1.49.2
       '@zag-js/types': 1.49.2
       '@zag-js/utils': 1.49.2
@@ -394,7 +421,7 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  zag-hono-jsx@0.1.2(hono@5.0.7):
+  zag-hono-jsx@0.2.0(hono@5.0.7):
     dependencies:
       '@zag-js/core': 1.49.2
       '@zag-js/types': 1.49.2

@@ -3,8 +3,8 @@ packages:
   - packages/hono
 # 公開から 24 時間たっていないバージョンは pnpm が拒否するので、自分で公開した直後のものだけ除外する
 minimumReleaseAgeExclude:
-  - "@design-css/core@0.1.2"
-  - "@design-css/hono@0.1.2"
-  - "@design-css/react@0.1.2"
-  - "@design-css/styles@0.1.2"
-  - zag-hono-jsx@0.1.2
+  - "@design-css/core@0.2.0"
+  - "@design-css/hono@0.2.0"
+  - "@design-css/react@0.2.0"
+  - "@design-css/styles@0.2.0"
+  - zag-hono-jsx@0.2.0

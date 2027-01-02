@@ -1,0 +1,14 @@
+/* Switch。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-switch-width: 1.875rem;
+    --ui-switch-height: 1.125rem;
+    --ui-switch-off-bg: var(--ui-color-border-strong);
+    --ui-switch-thumb: oklch(1 0 0);
+  }
+  [data-theme="dark"] {
+    --ui-switch-thumb: #f7f5f5;
+  }
+}

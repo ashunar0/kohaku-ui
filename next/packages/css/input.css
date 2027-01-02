@@ -1,0 +1,10 @@
+/* すべての入力欄。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-input-padding-x-sm: 0.75rem;
+    --ui-input-padding-x-md: 1rem;
+    --ui-input-disabled-fg: var(--ui-color-fg-subtle);
+  }
+}

@@ -1,0 +1,9 @@
+/* Dialog。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-dialog-enter: translateY(4px) scale(0.98);
+    --ui-dialog-description-fg: var(--ui-color-fg-muted);
+  }
+}
