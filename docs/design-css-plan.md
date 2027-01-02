@@ -1,33 +1,35 @@
 # design-css への載せ替え
 
-kohaku を、design-css のコンポーネントに kohaku のデザインを付けたライブラリにする計画（2027-01-02）。載せ替えは決定済みで、今は公開前の準備の段階。今の `packages/` は変更していない。使い方は [next/packages/react](../next/packages/react/README.md) と [next/packages/hono](../next/packages/hono/README.md) の README にある。
+kohaku を、design-css のコンポーネントに今の kohaku のデザインを付けたライブラリ「Kerf」にする計画（2027-01-02）。載せ替えは決定済みで、今は公開前の準備の段階。今の `packages/` は変更していない。使い方は [next/packages/react](../next/packages/react/README.md) と [next/packages/hono](../next/packages/hono/README.md) の README にある。
 
 ## 構成
 
-アプリが読み込むのは kohaku だけで、design-css は kohaku の依存として入る。パッケージ名は仮のもの。
+アプリが読み込むのは Kerf だけで、design-css は Kerf の依存として入る。
+
+名前は Kerf（2027-01-02 決定）。のこぎりで切った溝の幅のことで、足すより削るという考えを表す。npm の `@kohaku-ui` と `@kohaku` は、ほかの人が使っている。
 
 ```tsx
-import { Button, Dialog, Field } from "@kohaku-next/react"; // Hono は "@kohaku-next/hono"
+import { Button, Dialog, Field } from "@kerf-ui/react"; // Hono は "@kerf-ui/hono"
 ```
 
 ```css
-@import "@kohaku-next/react/styles.css"; /* コンポーネント・kohaku のデザイン */
+@import "@kerf-ui/react/styles.css"; /* コンポーネント・Kerf のデザイン */
 @import "tailwindcss";
-@import "@kohaku-next/react/page.css"; /* 省略可 */
-@import "@kohaku-next/react/tailwind.css"; /* 省略可 */
+@import "@kerf-ui/react/page.css"; /* 省略可 */
+@import "@kerf-ui/react/tailwind.css"; /* 省略可 */
 ```
 
 | 場所 | 内容 |
 |---|---|
 | `next/packages/react` | design-css の React 版を、すべて公開し直す |
 | `next/packages/hono` | 同じものの Hono 版 |
-| `next/packages/css/design.css` | kohaku のデザイン。色・書体・角丸などの値 |
-| `next/packages/css/adjustments.css` | 値では表せない kohaku の見た目。アイコンの形、文字の位置の補正など |
+| `next/packages/css/design.css` | Kerf のデザイン。色・書体・角丸などの値 |
+| `next/packages/css/adjustments.css` | 値では表せない Kerf の見た目。アイコンの形、文字の位置の補正など |
 | `next/scripts/build-packages.mjs` | ビルドと `.tgz` の作成 |
 
 `next/` は独立した pnpm のワークスペースで、ルートの `package.json` とロックファイルには影響しない。CSS は、ビルドのときに React 版と Hono 版の両方のパッケージに入れる。
 
-kohaku だけのコンポーネントがまだないので、hisui にある `components/` と、React 版から Hono 版への変換は入れていない。最初の 1 つを作るときに追加する。
+Kerf だけのコンポーネントがまだないので、hisui にある `components/` と、React 版から Hono 版への変換は入れていない。最初の 1 つを作るときに追加する。
 
 ## 今の kohaku との違い
 
@@ -138,11 +140,10 @@ dark の Alert と Toast のアイコンは、外したほうが見やすい。�
 | 項目 | 内容 |
 |---|---|
 | 調整の範囲 | `adjustments.css` をすべて残すか、外すと見た目の違いがわかるものだけにするか |
-| 正式な名前 | `@kohaku-next/…` は仮の名前 |
 | Vue 版 | 今の kohaku には Vue 版がある。design-css にはないので、Vue のアプリをどうするか |
-| design-css にないコンポーネント | どれを kohaku で作り、どれを design-css に足し、どれをやめるか |
+| design-css にないコンポーネント | どれを Kerf で作り、どれを design-css に足し、どれをやめるか |
 | 合わせていない見た目 | design-css の動作を受け入れるか、design-css を変更するか。[判断が必要なもの](../next/examples/README.md#判断が必要なもの)が 5 件ある |
-| Tailwind を使わないアプリ | リセット用の CSS を kohaku で用意するか、Tailwind を前提にするか |
+| Tailwind を使わないアプリ | リセット用の CSS を Kerf で用意するか、Tailwind を前提にするか |
 | Tailwind のクラス名 | 今の名前も使えるようにするか、アプリを書き換えるか。同じ名前で値が違うものは、両方の名前を残せない |
 | Avatar の標準の大きさ | 今の kohaku に合わせて 32px にした。`size="md"` は 40px なので、標準と `md` が一致しない |
 | 公開 | npm で公開するか、公開する場合の時期と手順 |

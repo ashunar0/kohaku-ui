@@ -1,4 +1,4 @@
-import { Icon } from "@kohaku-next/react";
+import { Icon } from "@kerf-ui/react";
 import type { ComponentProps } from "react";
 import { shapes, type IconName } from "../../shared/icons";
 

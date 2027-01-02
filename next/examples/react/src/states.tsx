@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Link, RadioGroup, Switch, Tabs } from "@kohaku-next/react";
+import { Button, Checkbox, Input, Link, RadioGroup, Switch, Tabs } from "@kerf-ui/react";
 import type { ReactNode } from "react";
 import * as c from "../../shared/content";
 import { PlainPicker } from "./pickers";

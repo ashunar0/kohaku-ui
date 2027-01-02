@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@kohaku-next/react": "file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz",
+    "@kerf-ui/react": "file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

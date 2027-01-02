@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Link, RadioGroup, Switch, Tabs } from "@kohaku-next/hono";
+import { Button, Checkbox, Input, Link, RadioGroup, Switch, Tabs } from "@kerf-ui/hono";
 import type { Child } from "hono/jsx";
 import * as c from "../../shared/content";
 import { PlainPicker } from "./pickers";

@@ -1,4 +1,4 @@
-import { Actions, Badge, Button, Card, Checkbox, IconButton, Input, Link, Menu, Pagination, Table, VisuallyHidden } from "@kohaku-next/react";
+import { Actions, Badge, Button, Card, Checkbox, IconButton, Input, Link, Menu, Pagination, Table, VisuallyHidden } from "@kerf-ui/react";
 import { useState } from "react";
 import { app, expenses, list } from "../../shared/content";
 import { Glyph } from "./glyph";

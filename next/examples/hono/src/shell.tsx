@@ -1,4 +1,4 @@
-import { AppShell, Avatar, Breadcrumbs, IconButton, Input, Sidebar } from "@kohaku-next/hono";
+import { AppShell, Avatar, Breadcrumbs, IconButton, Input, Sidebar } from "@kerf-ui/hono";
 import type { Child } from "hono/jsx";
 import { app, screens, text, type ScreenName } from "../../shared/content";
 import { Glyph } from "./glyph";

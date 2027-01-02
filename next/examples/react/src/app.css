@@ -1,5 +1,5 @@
-@import "@kohaku-next/react/styles.css";
-@import "@kohaku-next/react/page.css";
+@import "@kerf-ui/react/styles.css";
+@import "@kerf-ui/react/page.css";
 @import "../../shared/layout.css";
 
 :root {

@@ -1,8 +1,8 @@
-# @kohaku-next/hono
+# @kerf-ui/hono
 
-kohaku のデザインが付いた Hono JSX の UI コンポーネント。[design-css](https://github.com/ashunar0/design-css) のコンポーネントに、kohaku の色・書体・角丸などを設定している。React で使う場合は `@kohaku-next/react` を使う。
+Kerf のデザインが付いた Hono JSX の UI コンポーネント。[design-css](https://github.com/ashunar0/design-css) のコンポーネントに、Kerf の色・書体・角丸などを設定している。React で使う場合は `@kerf-ui/react` を使う。
 
-**`@kohaku-next/hono` は仮の名前で、npm では公開していない。** 正式な名前と公開の時期は決まっていない。
+**npm では公開していない。** 公開の時期は決まっていない。
 
 ## インストール
 
@@ -18,7 +18,7 @@ pnpm build:packages --pack
 ```json
 {
   "dependencies": {
-    "@kohaku-next/hono": "file:../kohaku-next-hono-0.0.0.tgz",
+    "@kerf-ui/hono": "file:../kerf-ui-hono-0.0.0.tgz",
     "hono": "^5.0.6"
   }
 }
@@ -34,25 +34,25 @@ CSS を読み込む。`styles.css` を最初に書く。
 
 ```css
 /* src/app.css */
-@import "@kohaku-next/hono/styles.css";
-@import "@kohaku-next/hono/page.css";
+@import "@kerf-ui/hono/styles.css";
+@import "@kerf-ui/hono/page.css";
 ```
 
-`styles.css` には、コンポーネントの見た目と kohaku のデザインが入っている。`page.css` は省略できる。ページの背景・文字と、アプリで書いたリンクやボタンのフォーカスの枠を、kohaku の値にする。
+`styles.css` には、コンポーネントの見た目と Kerf のデザインが入っている。`page.css` は省略できる。ページの背景・文字と、アプリで書いたリンクやボタンのフォーカスの枠を、Kerf の値にする。
 
-Tailwind CSS 4 を使う場合は、次の順に書く。`tailwind.css` を読み込むと、`text-fg-muted`・`bg-surface`・`rounded-md` など、kohaku の値を使うクラスが追加される。
+Tailwind CSS 4 を使う場合は、次の順に書く。`tailwind.css` を読み込むと、`text-fg-muted`・`bg-surface`・`rounded-md` など、Kerf の値を使うクラスが追加される。
 
 ```css
-@import "@kohaku-next/hono/styles.css";
+@import "@kerf-ui/hono/styles.css";
 @import "tailwindcss";
-@import "@kohaku-next/hono/page.css";
-@import "@kohaku-next/hono/tailwind.css";
+@import "@kerf-ui/hono/page.css";
+@import "@kerf-ui/hono/tailwind.css";
 ```
 
-コンポーネントは、すべて `@kohaku-next/hono` から import する。
+コンポーネントは、すべて `@kerf-ui/hono` から import する。
 
 ```tsx
-import { Button, Field } from "@kohaku-next/hono";
+import { Button, Field } from "@kerf-ui/hono";
 
 export function NameForm() {
   return (
@@ -76,7 +76,7 @@ export function NameForm() {
 
 design-css のコンポーネントと関数は、すべて同じ名前で使える。一覧と使い方は、[@design-css/hono の README](https://github.com/ashunar0/design-css/tree/main/packages/hono#readme) にある。
 
-kohaku で追加しているものは、まだない。
+Kerf で追加しているものは、まだない。
 
 ## 今の kohaku との違い
 

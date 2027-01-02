@@ -1,5 +1,5 @@
-@import "@kohaku-next/hono/styles.css";
-@import "@kohaku-next/hono/page.css";
+@import "@kerf-ui/hono/styles.css";
+@import "@kerf-ui/hono/page.css";
 @import "../../shared/layout.css";
 
 :root {

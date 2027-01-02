@@ -1,4 +1,4 @@
-import { Icon } from "@kohaku-next/hono";
+import { Icon } from "@kerf-ui/hono";
 import { shapes, type IconName } from "../../shared/icons";
 
 export function Glyph({ name, size }: { name: IconName; size?: "xs" | "sm" | "md" | "lg" | "xl" }) {

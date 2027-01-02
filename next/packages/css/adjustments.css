@@ -1,37 +1,37 @@
-/* design.css の値では表せない、kohaku の見た目。design-css のコンポーネントの CSS より優先される。
+/* design.css の値では表せない、Kerf の見た目。design-css のコンポーネントの CSS より優先される。
    - 値は packages/styles/src のものに合わせる。design-css の docs/decisions.md で決まっている動作と配置は変えない
    - ハイコントラスト表示では、design-css の見た目をそのまま使う。システムの色を上書きしないため */
 @layer ui.design {
   @media (forced-colors: none) {
     :root,
     [data-theme] {
-      --kohaku-fg-muted-on-selected: #464343; /* 選択中の行の補助の文字 */
+      --kerf-fg-muted-on-selected: #464343; /* 選択中の行の補助の文字 */
     }
     [data-theme="dark"] {
-      --kohaku-fg-muted-on-selected: #bebaba;
+      --kerf-fg-muted-on-selected: #bebaba;
     }
     /* アイコンの形。Lucide の線の太さ 2 と、弧が伸び縮みする Spinner */
     :root {
-      --kohaku-glyph-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-      --kohaku-glyph-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
-      --kohaku-glyph-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
-      --kohaku-glyph-circle-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='m16 9-5.5 5.5L8 12' /%3E%3C/svg%3E");
-      --kohaku-glyph-circle-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='m15 9-6 6' /%3E%3Cpath d='m9 9 6 6' /%3E%3C/svg%3E");
-      --kohaku-glyph-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-dasharray='1 200'%3E%3Canimate attributeName='stroke-dasharray' values='1 200;90 200;90 200' keyTimes='0;0.5;1' dur='1.4s' repeatCount='indefinite' calcMode='spline' keySplines='0.42 0 0.58 1;0.42 0 0.58 1'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-35;-124' keyTimes='0;0.5;1' dur='1.4s' repeatCount='indefinite' calcMode='spline' keySplines='0.42 0 0.58 1;0.42 0 0.58 1'/%3E%3C/circle%3E%3C/svg%3E");
-      --kohaku-glyph-spinner-still: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-dasharray='90 200'/%3E%3C/svg%3E");
+      --kerf-glyph-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+      --kerf-glyph-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+      --kerf-glyph-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+      --kerf-glyph-circle-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='m16 9-5.5 5.5L8 12' /%3E%3C/svg%3E");
+      --kerf-glyph-circle-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cpath d='m15 9-6 6' /%3E%3Cpath d='m9 9 6 6' /%3E%3C/svg%3E");
+      --kerf-glyph-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-dasharray='1 200'%3E%3Canimate attributeName='stroke-dasharray' values='1 200;90 200;90 200' keyTimes='0;0.5;1' dur='1.4s' repeatCount='indefinite' calcMode='spline' keySplines='0.42 0 0.58 1;0.42 0 0.58 1'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-35;-124' keyTimes='0;0.5;1' dur='1.4s' repeatCount='indefinite' calcMode='spline' keySplines='0.42 0 0.58 1;0.42 0 0.58 1'/%3E%3C/circle%3E%3C/svg%3E");
+      --kerf-glyph-spinner-still: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-dasharray='90 200'/%3E%3C/svg%3E");
     }
 
     /* ==== Spinner と、処理中の Button ==== */
 
     [data-scope="spinner"][data-part="root"]::before,
     [data-scope="button"][data-part="root"][data-loading]::before {
-      mask-image: var(--kohaku-glyph-spinner);
+      mask-image: var(--kerf-glyph-spinner);
       animation-duration: 1.4s;
     }
     @media (prefers-reduced-motion: reduce) {
       [data-scope="spinner"][data-part="root"]::before,
       [data-scope="button"][data-part="root"][data-loading]::before {
-        mask-image: var(--kohaku-glyph-spinner-still);
+        mask-image: var(--kerf-glyph-spinner-still);
         animation-duration: 2.4s;
       }
     }
@@ -46,7 +46,7 @@
       width: 1rem;
       height: 1rem;
     }
-    /* xl は kohaku にない。lg より小さくならないように、同じ大きさにする */
+    /* xl は Kerf にない。lg より小さくならないように、同じ大きさにする */
     [data-scope="spinner"][data-part="root"]:is([data-size="lg"], [data-size="xl"]) {
       width: 2rem;
       height: 2rem;
@@ -191,10 +191,10 @@
     /* ==== Checkbox・RadioGroup・Switch ==== */
 
     [data-scope="checkbox"][data-part="control"]::before {
-      mask-image: var(--kohaku-glyph-check);
+      mask-image: var(--kerf-glyph-check);
     }
     [data-scope="checkbox"][data-part="control"]:indeterminate::before {
-      mask-image: var(--kohaku-glyph-minus);
+      mask-image: var(--kerf-glyph-minus);
     }
     [data-scope="radio-group"][data-part="root"][aria-orientation="horizontal"] {
       row-gap: 1rem;
@@ -263,14 +263,14 @@
     }
     [data-scope="toast"][data-part="root"][data-type="success"] > [data-scope="toast"][data-part="icon"]:empty::before {
       background-color: var(--ui-color-success-solid);
-      mask-image: var(--kohaku-glyph-circle-check);
+      mask-image: var(--kerf-glyph-circle-check);
     }
     [data-scope="toast"][data-part="root"][data-type="warning"] > [data-scope="toast"][data-part="icon"]:empty::before {
       background-color: var(--ui-color-warning-solid);
     }
     [data-scope="toast"][data-part="root"][data-type="error"] > [data-scope="toast"][data-part="icon"]:empty::before {
       background-color: var(--ui-color-danger-solid);
-      mask-image: var(--kohaku-glyph-circle-x);
+      mask-image: var(--kerf-glyph-circle-x);
     }
     [data-scope="toast"][data-part="root"][data-type="info"] > [data-scope="toast"][data-part="icon"]:empty::before {
       background-color: var(--ui-color-info-solid);
@@ -322,10 +322,10 @@
       height: 1rem;
     }
     [data-scope="alert"][data-part="root"][data-tone="success"] > [data-scope="alert"][data-part="icon"]:empty::before {
-      mask-image: var(--kohaku-glyph-circle-check);
+      mask-image: var(--kerf-glyph-circle-check);
     }
     [data-scope="alert"][data-part="root"][data-tone="danger"] > [data-scope="alert"][data-part="icon"]:empty::before {
-      mask-image: var(--kohaku-glyph-circle-x);
+      mask-image: var(--kerf-glyph-circle-x);
     }
     /* 白い背景の種類では、アイコンを塗りの色にする */
     [data-scope="alert"][data-part="root"]:not([data-emphasis="surface"]) {
@@ -391,7 +391,7 @@
       &:empty::before {
         width: 1rem;
         height: 1rem;
-        mask-image: var(--kohaku-glyph-circle-x);
+        mask-image: var(--kerf-glyph-circle-x);
       }
     }
 
@@ -420,7 +420,7 @@
     }
 
     [data-scope="steps"][data-part="item"][data-complete] [data-scope="steps"][data-part="indicator"]::before {
-      mask-image: var(--kohaku-glyph-check);
+      mask-image: var(--kerf-glyph-check);
     }
 
     [data-scope="pagination"]:is([data-part="item"], [data-part="ellipsis"], [data-part$="-trigger"]) {
@@ -482,8 +482,8 @@
       font-size: var(--ui-text-xs);
     }
     [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-selected] {
-      --ui-color-fg-muted: var(--kohaku-fg-muted-on-selected);
-      --ui-button-ghost-fg: var(--kohaku-fg-muted-on-selected);
+      --ui-color-fg-muted: var(--kerf-fg-muted-on-selected);
+      --ui-button-ghost-fg: var(--kerf-fg-muted-on-selected);
       --ui-color-selected-hover: var(--ui-color-hover);
     }
 
@@ -527,12 +527,12 @@
       background-color: var(--ui-color-border);
     }
     [data-scope="timeline"][data-part="item"][data-state="done"] > [data-scope="timeline"][data-part="indicator"]::before {
-      mask-image: var(--kohaku-glyph-check);
+      mask-image: var(--kerf-glyph-check);
     }
     [data-scope="timeline"][data-part="item"][data-state="rejected"] > [data-scope="timeline"][data-part="indicator"] {
       border-color: var(--ui-color-danger-solid);
       &::before {
-        mask-image: var(--kohaku-glyph-x);
+        mask-image: var(--kerf-glyph-x);
       }
     }
   }

@@ -2,7 +2,7 @@ import {
   Actions, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, FileUpload, IconButton, Input,
   Link, NumberInput, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs, Tag,
   Textarea, Timeline,
-} from "@kohaku-next/react";
+} from "@kerf-ui/react";
 import type { ReactNode } from "react";
 import * as c from "../../shared/content";
 import { Glyph } from "./glyph";

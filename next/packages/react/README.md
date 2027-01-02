@@ -1,8 +1,8 @@
-# @kohaku-next/react
+# @kerf-ui/react
 
-kohaku のデザインが付いた React の UI コンポーネント。[design-css](https://github.com/ashunar0/design-css) のコンポーネントに、kohaku の色・書体・角丸などを設定している。Hono JSX で使う場合は `@kohaku-next/hono` を使う。
+Kerf のデザインが付いた React の UI コンポーネント。[design-css](https://github.com/ashunar0/design-css) のコンポーネントに、Kerf の色・書体・角丸などを設定している。Hono JSX で使う場合は `@kerf-ui/hono` を使う。
 
-**`@kohaku-next/react` は仮の名前で、npm では公開していない。** 正式な名前と公開の時期は決まっていない。
+**npm では公開していない。** 公開の時期は決まっていない。
 
 ## インストール
 
@@ -18,7 +18,7 @@ pnpm build:packages --pack
 ```json
 {
   "dependencies": {
-    "@kohaku-next/react": "file:../kohaku-next-react-0.0.0.tgz",
+    "@kerf-ui/react": "file:../kerf-ui-react-0.0.0.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }
@@ -34,25 +34,25 @@ CSS を読み込む。`styles.css` を最初に書く。
 
 ```css
 /* src/app.css */
-@import "@kohaku-next/react/styles.css";
-@import "@kohaku-next/react/page.css";
+@import "@kerf-ui/react/styles.css";
+@import "@kerf-ui/react/page.css";
 ```
 
-`styles.css` には、コンポーネントの見た目と kohaku のデザインが入っている。`page.css` は省略できる。ページの背景・文字と、アプリで書いたリンクやボタンのフォーカスの枠を、kohaku の値にする。
+`styles.css` には、コンポーネントの見た目と Kerf のデザインが入っている。`page.css` は省略できる。ページの背景・文字と、アプリで書いたリンクやボタンのフォーカスの枠を、Kerf の値にする。
 
-Tailwind CSS 4 を使う場合は、次の順に書く。`tailwind.css` を読み込むと、`text-fg-muted`・`bg-surface`・`rounded-md` など、kohaku の値を使うクラスが追加される。
+Tailwind CSS 4 を使う場合は、次の順に書く。`tailwind.css` を読み込むと、`text-fg-muted`・`bg-surface`・`rounded-md` など、Kerf の値を使うクラスが追加される。
 
 ```css
-@import "@kohaku-next/react/styles.css";
+@import "@kerf-ui/react/styles.css";
 @import "tailwindcss";
-@import "@kohaku-next/react/page.css";
-@import "@kohaku-next/react/tailwind.css";
+@import "@kerf-ui/react/page.css";
+@import "@kerf-ui/react/tailwind.css";
 ```
 
-コンポーネントは、すべて `@kohaku-next/react` から import する。
+コンポーネントは、すべて `@kerf-ui/react` から import する。
 
 ```tsx
-import { Button, Field } from "@kohaku-next/react";
+import { Button, Field } from "@kerf-ui/react";
 
 export function NameForm() {
   return (
@@ -76,7 +76,7 @@ export function NameForm() {
 
 design-css のコンポーネントと関数は、すべて同じ名前で使える。一覧と使い方は、[@design-css/react の README](https://github.com/ashunar0/design-css/tree/main/packages/react#readme) にある。
 
-kohaku で追加しているものは、まだない。
+Kerf で追加しているものは、まだない。
 
 ## 今の kohaku との違い
 

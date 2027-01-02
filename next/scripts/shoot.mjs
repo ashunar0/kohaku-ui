@@ -16,8 +16,8 @@ const { chromium } = createRequire(join(examples, "current/package.json"))("play
 // title は各アプリの index.html の <title>。違うアプリを撮影していないかを、これで確認する
 const APPS = {
   current: { label: "今の kohaku", title: "kohaku compare: current" },
-  react: { label: "新しい kohaku（React）", title: "kohaku compare: react" },
-  hono: { label: "新しい kohaku（Hono）", title: "kohaku compare: hono" },
+  react: { label: "Kerf（React）", title: "kohaku compare: react" },
+  hono: { label: "Kerf（Hono）", title: "kohaku compare: hono" },
 };
 const THEMES = ["light", "dark"];
 // カレンダーの「今日」の印が、撮影した日によって変わらないようにする
@@ -227,7 +227,7 @@ async function shootParts(job) {
     { name: "receipt-1.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(125_000) },
     { name: "memo.txt", mimeType: "text/plain", buffer: Buffer.alloc(2_000) },
   ]);
-  // 新しい kohaku には、最初から文字を表示する指定がないので、ボタンを押す
+  // Kerf には、最初から文字を表示する指定がないので、ボタンを押す
   for (const button of await page.locator("[data-show-password] button").all()) await button.click();
   await page.evaluate(() => document.activeElement?.blur());
   await page.mouse.move(0, 0);

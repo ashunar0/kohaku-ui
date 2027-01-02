@@ -1,8 +1,8 @@
 {
-  "name": "@kohaku-next/hono",
+  "name": "@kerf-ui/hono",
   "version": "0.0.0",
   "private": true,
-  "description": "kohaku のデザインが付いた Hono JSX の UI コンポーネント",
+  "description": "Kerf のデザインが付いた Hono JSX の UI コンポーネント",
   "license": "MIT",
   "author": "ashunar0",
   "repository": {

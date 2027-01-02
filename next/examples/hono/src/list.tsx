@@ -1,4 +1,4 @@
-import { Actions, Badge, Button, Card, Checkbox, IconButton, Input, Link, Menu, Pagination, Table, VisuallyHidden } from "@kohaku-next/hono";
+import { Actions, Badge, Button, Card, Checkbox, IconButton, Input, Link, Menu, Pagination, Table, VisuallyHidden } from "@kerf-ui/hono";
 import { computed, signal } from "hono/jsx/signal";
 import { app, expenses, list } from "../../shared/content";
 import { Glyph } from "./glyph";

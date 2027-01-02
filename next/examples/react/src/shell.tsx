@@ -1,4 +1,4 @@
-import { AppShell, Avatar, Breadcrumbs, IconButton, Input, Sidebar } from "@kohaku-next/react";
+import { AppShell, Avatar, Breadcrumbs, IconButton, Input, Sidebar } from "@kerf-ui/react";
 import type { ReactNode } from "react";
 import { app, screens, text, type ScreenName } from "../../shared/content";
 import { Glyph } from "./glyph";

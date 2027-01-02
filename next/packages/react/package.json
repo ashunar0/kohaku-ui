@@ -1,8 +1,8 @@
 {
-  "name": "@kohaku-next/react",
+  "name": "@kerf-ui/react",
   "version": "0.0.0",
   "private": true,
-  "description": "kohaku のデザインが付いた React の UI コンポーネント",
+  "description": "Kerf のデザインが付いた React の UI コンポーネント",
   "license": "MIT",
   "author": "ashunar0",
   "repository": {

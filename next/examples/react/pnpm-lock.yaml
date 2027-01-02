@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@kohaku-next/react':
-        specifier: file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz
-        version: file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@kerf-ui/react':
+        specifier: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz
+        version: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.3.0
         version: 19.3.1
@@ -61,8 +61,8 @@ packages:
   '@internationalized/date@3.12.4':
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
-  '@kohaku-next/react@file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz':
-    resolution: {integrity: sha512-s0cKVMxdMxMdwZL0o6akvrLSc3hEHqDx+FN1R3FIvnokUeot3P42l7uCPLUNVw8ZKkaBI27aMEdGb4PwGqvNsQ==, tarball: file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz}
+  '@kerf-ui/react@file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz':
+    resolution: {integrity: sha512-DQ/rI2YR0hSKH6rVbZ70Zls71YH/NQ3JFU1HoQlr1vkmwBoPlX3YncdUhztjdG+1WQOQyQRI/x7rZO5ab40jYA==, tarball: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       react: ^19.0.0
@@ -629,7 +629,7 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.24
 
-  '@kohaku-next/react@file:../../packages/.tarballs/kohaku-next-react-0.0.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@kerf-ui/react@file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@design-css/react': 0.1.2(@design-css/styles@0.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@design-css/styles': 0.1.2

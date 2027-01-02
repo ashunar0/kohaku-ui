@@ -2,7 +2,7 @@ import {
   Actions, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, FileUpload, IconButton, Input,
   Link, NumberInput, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs, Tag,
   Textarea, Timeline,
-} from "@kohaku-next/hono";
+} from "@kerf-ui/hono";
 import type { Child } from "hono/jsx";
 import * as c from "../../shared/content";
 import { Glyph } from "./glyph";

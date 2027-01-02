@@ -1,12 +1,12 @@
 # 確認用アプリ
 
-今の kohaku と、design-css を土台にした新しい kohaku の見た目と動作を比べるためのアプリ。3 つとも同じ内容を表示する。
+今の kohaku と、design-css を土台にした Kerf の見た目と動作を比べるためのアプリ。3 つとも同じ内容を表示する。
 
 | フォルダ | 内容 | ポート |
 |---|---|---|
 | `current` | 今の kohaku（`@kohaku/react`） | 5181 |
-| `react` | 新しい kohaku の React 版（`@kohaku-next/react`） | 5182 |
-| `hono` | 新しい kohaku の Hono 版（`@kohaku-next/hono`） | 5183 |
+| `react` | Kerf の React 版（`@kerf-ui/react`） | 5182 |
+| `hono` | Kerf の Hono 版（`@kerf-ui/hono`） | 5183 |
 | `shared` | 3 つで共通の文言・データ・配置の CSS | — |
 
 ## 起動
@@ -82,7 +82,7 @@ design-css に必要な修正は、[計画書](../../docs/design-css-plan.md#des
 
 design-css の `docs/decisions.md` で決まっている動作と配置。合わせない。
 
-| コンポーネント | 今 | 新しい kohaku |
+| コンポーネント | 今 | Kerf |
 |---|---|---|
 | Card | 外側 16px、間隔 12px | 外側 24px、間隔 16px |
 | Switch | ラベルが左、スイッチが右。エラーは溝を赤くする | スイッチが左。エラーは枠だけ赤くする |
@@ -101,7 +101,7 @@ design-css の `docs/decisions.md` で決まっている動作と配置。合わ
 
 ### 判断が必要なもの
 
-| コンポーネント | 今 | 新しい kohaku | 画像 |
+| コンポーネント | 今 | Kerf | 画像 |
 |---|---|---|---|
 | NumberInput の単位 | 枠の外に付ける。桁区切りなし | 枠の内側に置く。桁区切りあり | `number-input` |
 | DatePicker のプレースホルダー | `yyyy/mm/dd` | `年/月/日` | `date-picker` |
@@ -117,7 +117,7 @@ design-css の `docs/decisions.md` で決まっている動作と配置。合わ
 - Dialog の入力欄から下が約 1px 下にずれる
 - 期間の DatePicker の欄の幅が約 3px 狭い
 - Checkbox・Switch の補足文の文字の間隔が 0.28px（今は 0.24px）。アイコン付きの Input の `lg` は 0.28px（今は 0.32px）
-- PasswordInput を Field の外で使ったときの、ラベルと欄の間隔。今の kohaku は Field の中より広く、新しい kohaku は Field の中と同じ
+- PasswordInput を Field の外で使ったときの、ラベルと欄の間隔。今の kohaku は Field の中より広く、Kerf は Field の中と同じ
 - Icon の `xs` が 12px。今の kohaku には `xs` がなく、指定すると 14px になる
 - ハイコントラスト表示では `adjustments.css` を適用せず、design-css の見た目になる（画面では未確認）
 - Toast どうしの間隔が 16px（今は 12px）。CSS では変えられない

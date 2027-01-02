@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@kohaku-next/hono": "file:../../packages/.tarballs/kohaku-next-hono-0.0.0.tgz",
+    "@kerf-ui/hono": "file:../../packages/.tarballs/kerf-ui-hono-0.0.0.tgz",
     "hono": "^5.0.6"
   },
   "devDependencies": {
