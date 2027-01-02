@@ -21,7 +21,7 @@ import { Button, Dialog, Field } from "@kerf-ui/react"; // Hono は "@kerf-ui/ho
 
 | 場所 | 内容 |
 |---|---|
-| `next/packages/react` | design-css の React 版を、すべて公開し直す。Table と Tabs は、`variant` の標準だけを変える |
+| `next/packages/react` | design-css の React 版を、すべて公開し直す。Alert・Table・Tabs は、`variant` の標準だけを変える |
 | `next/packages/hono` | 同じものの Hono 版 |
 | `next/packages/css/design.css` | Kerf のデザイン。色・書体・角丸など、コンポーネント全般に共通する値だけを書く |
 | `next/packages/css/button.css` など | コンポーネントごとの、design-css の標準と違うところ。`@layer ui.design` に書く。今は `badge`・`button`・`checkbox`・`dialog`・`heading`・`input`・`pagination`・`switch`・`table`・`tabs`・`timeline` の 11 個 |
@@ -30,7 +30,7 @@ import { Button, Dialog, Field } from "@kerf-ui/react"; // Hono は "@kerf-ui/ho
 
 `next/` は独立した pnpm のワークスペースで、ルートの `package.json` とロックファイルには影響しない。CSS は、ビルドのときに React 版と Hono 版の両方のパッケージに入れる。
 
-Table と Tabs は、`Root` だけを包んで `variant` の標準を渡す（`table.tsx`・`tabs.tsx`）。React 版と Hono 版で同じ内容なので、どちらも手で書いている。hisui にある React 版から Hono 版への変換は、Kerf だけのコンポーネントを作るときに追加する。
+Alert・Table・Tabs は、`Root` だけを包んで `variant` の標準を渡す（`alert.tsx`・`table.tsx`・`tabs.tsx`）。Alert は、`<Alert title="…">` の短い書き方でも同じ標準にする。React 版と Hono 版で同じ内容なので、どちらも手で書いている。hisui にある React 版から Hono 版への変換は、Kerf だけのコンポーネントを作るときに追加する。
 
 ## 今の kohaku との違い
 
@@ -139,6 +139,7 @@ design-css 0.1.2 から 0.2.0 に上げたときに、細部を今の kohaku に
 | Timeline の色 | 完了は緑、進行中は黄、差し戻しは赤。Badge の色（承認済みは緑、承認待ちは黄）と意味をそろえる。線の太さなど、色以外は design-css の標準のまま |
 | 選択中の行に重ねたときの色 | 変えない。`table.css` で、選択中の行の中だけ `--ui-color-selected-hover` を `--ui-color-selected` と同じ値にする。DatePicker の期間の中の日は、今の kohaku と同じく、重ねると一段濃い青になる |
 | Tabs の内容の余白 | 上下に 16px。今の kohaku と同じ。画面ごとに変える場合は、`Tabs.Content` に `pt-0` などの Tailwind のクラスを付ける |
+| Alert の標準の種類 | 白い背景に枠線（`outline`）。色付きの背景は `variant="surface"` を指定する |
 | Table の標準の種類 | 枠あり（`outline`）。枠なしは `variant="plain"` を指定する |
 | Tabs の標準の種類 | 下線（`plain`）。背景付きは `variant="subtle"` を指定する |
 | Badge の大きさ | 文字 12px。余白と角丸も今の kohaku と同じ。`sm` と `lg` は、角丸だけを変える |
@@ -154,7 +155,7 @@ design-css 0.1.2 から 0.2.0 に上げたときに、細部を今の kohaku に
 | `--ui-input-border` が `--ui-color-input` に変わった | `design.css` を書き換えた |
 | `--ui-alert-emphasis`・`--ui-table-emphasis`・`--ui-tabs-emphasis`・`--ui-input-ring-width` が廃止された | 削除した。フォーカスの枠の太さは `--ui-ring-width` で決まる |
 | コンポーネントだけの変数は、`design.css` に書かない | `button.css` など、コンポーネントごとのファイルに分け、`@layer ui.design` に書いた |
-| 標準の種類を、CSS 変数で変えられなくなった | Table と Tabs は、Kerf の `Root` が標準の `variant` を渡す。CSS で変えると、`data-variant` の値と見た目が合わなくなるため。Alert は design-css の標準（`surface`）のまま（[標準の種類](../next/examples/README.md#標準の種類)） |
+| 標準の種類を、CSS 変数で変えられなくなった | Alert・Table・Tabs は、Kerf のコンポーネントが標準の `variant` を渡す。CSS で変えると、`data-variant` の値と見た目が合わなくなるため（[標準の種類](../next/examples/README.md#標準の種類)） |
 | コンポーネントが 39 個から 61 個に増えた | すべて同じ名前で使える。Kerf の画像で確認したのは Fieldset だけ |
 
 選択中の項目や処理中のボタンの色を `@layer ui.design` で変える場合は、`@media not (forced-colors: active)` で囲む。囲まないと、ハイコントラスト表示で文字が読めなくなることがある。今は `timeline.css` だけが該当する。
@@ -169,7 +170,7 @@ design-css 0.1.2 から 0.2.0 に上げたときに、細部を今の kohaku に
 | `table.css` | 選択中の行で `--ui-color-selected-hover` の値を変えている。選択中の行に重ねても色が変わらず、DatePicker の期間の中の日では変わることを確認する。選択中の行の中に置いた DatePicker には、行の値が引き継がれる |
 | `tabs.css` | 余白の変数がないので、`padding-block` を書いている。design-css に余白が付いた場合は削除する |
 | `badge.css` | 標準の大きさ（`md`）の文字と余白を書いている |
-| `table.tsx`・`tabs.tsx` | `Root` に `variant` を渡している。`variant` の値の名前が変わっていないか確認する |
+| `alert.tsx`・`table.tsx`・`tabs.tsx` | `variant` の標準を渡している。`variant` の値の名前が変わっていないか確認する |
 
 ## 決まっていないこと
 
@@ -178,7 +179,6 @@ design-css 0.1.2 から 0.2.0 に上げたときに、細部を今の kohaku に
 | design-css にないコンポーネント | Stack・Group などを Tailwind で書くか、Kerf で作るか |
 | Tailwind を使わないアプリ | リセット用の CSS を Kerf で用意するか、Tailwind を前提にするか |
 | Tailwind のクラス名 | 今の名前も使えるようにするか、アプリを書き換えるか。同じ名前で値が違うものは、両方の名前を残せない |
-| Alert の標準の種類 | 色の付いた背景（`surface`）のままにするか、今の kohaku と同じ白い背景（`outline`）にするか |
 | 公開 | npm で公開する時期と手順 |
 
 ## コントラストが 4.5:1 に届かない文字
@@ -292,7 +292,7 @@ React では、`context.set` の値は次の描画まで読めない。ガード
 ## 確認した内容
 
 - リポジトリの外のアプリで、インストール、型チェック、ビルドができる（React 版と Hono 版、pnpm と npm）。Hono のアプリに `react`・`react-dom`・`@zag-js/react` は入らない
-- 今の kohaku・変更前・変更後の画像（light・dark、Chromium）。今の kohaku にない種類の見本は、Kerf だけで撮影した。React 版と Hono 版は 156 枚すべて一致する
+- 今の kohaku・変更前・変更後の画像（light・dark、Chromium）。今の kohaku にない種類の見本は、Kerf だけで撮影した。React 版と Hono 版は 154 枚すべて一致する
 - Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast の開閉、キーボードの操作、フォーカスの戻り（Chromium）。React 版と Hono 版の違いは、上の DatePicker の 1 件だけ
 - 上の Toast（`useEffect`）と DatePicker の問題が、0.2.0 の React 版でも起きること
 

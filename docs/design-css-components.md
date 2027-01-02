@@ -58,14 +58,14 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 | `tone="accent"` | `tone="primary"` | Button・IconButton・Badge・Alert |
 | `data-emphasis` | `data-variant` | CSS のセレクタに書いている場合 |
 
-Table と Tabs は、`variant` を書かなければ今の kohaku と同じ種類（枠あり・下線）になる。Alert は標準の種類が違うので、今と同じ白い背景にするには `variant="outline"` を指定する。
+Alert・Table・Tabs は、`variant` を書かなければ今の kohaku と同じ種類（Alert は白い背景に枠線、Table は枠あり、Tabs は下線）になる。
 
 ### 一覧
 
 | コンポーネント | 使用箇所 | 主な変更 |
 |---|---|---|
 | `Affix` | 5 / 5 / 2 / 10 | 入力欄を中に入れ、`before`・`after` で渡す |
-| `Alert` | 簡易形 0 / 5 / 5 / 12、`Alert.Root` 4 / 9 / 0 / 3 | `icon` が真偽値になる。種類の指定が変わる |
+| `Alert` | 簡易形 0 / 5 / 5 / 12、`Alert.Root` 4 / 9 / 0 / 3 | `icon` が真偽値になる。`emphasis="surface"` は `variant="surface"` になる |
 | `Badge` | 7 / 21 / 4 / 14 | `variant` は 3 つ、`size` は 3 つだけ受け取る |
 | `Button` | 32 / 50 / 30 / 76 | `emphasis` → `variant`、`tone="accent"` → `tone="primary"`。ほかは同じ |
 | `Card` | 6 / 13 / 1 / 6 | `divided`・`emphasis`・`size` がない |
