@@ -44,7 +44,7 @@ node next/scripts/shoot.mjs --out <保存先> --before <前の保存先>/react  
 ```
 
 - `--before` を付けると、今の kohaku・変更前の Kerf・変更後の Kerf（React 版）の 3 つを並べる
-- 77 種類を light と dark で撮影する。React 版と Hono 版で違う画像があれば、最後に名前を表示する
+- Kerf は 77 種類、今の kohaku は 75 種類を、light と dark で撮影する。React 版と Hono 版で違う画像があれば、最後に名前を表示する
 - 日付は 2026-11-10 に固定している
 - Spinner は回転の途中で止めて撮影するので、動きは画像では比べられない
 
@@ -56,49 +56,66 @@ design-css 0.2.0 で、Chromium だけで確認した。
 |---|---|
 | React 版と Hono 版の画像 | 154 枚すべて一致 |
 | 今の kohaku・変更前の Kerf との画像の違い | [画像の一致](#画像の一致)を参照。文字が読めない、操作できないという問題はなかった |
-| 文字と背景のコントラスト | コンポーネントの一覧と 2 つの画面で計測した。4.5:1 に届かないものは[計画書](../../docs/design-css-plan.md#コントラストが-451-に届かない文字)にある |
+| 文字と背景のコントラスト | コンポーネントの一覧と 2 つの画面で計測した。4.5:1 に届かないのは、背景付きの Tabs の 1 か所（[計画書](../../docs/design-css-plan.md#コントラストが-451-に届かない文字)） |
 | 開閉・キーボード操作・フォーカスの戻り | Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast を同じ手順で操作した。React 版と Hono 版の違いは、98 手順のうち DatePicker の[最初に外側を押したときのフォーカス](../../docs/design-css-plan.md#最初に開いた-datepicker-でフォーカスがボタンに戻らないreact-版)だけ。リポジトリの外でビルドしたアプリを使った |
+| Table と Tabs の `variant` | 指定なし・標準ではないほうの種類・`ref` は、どちらの版でも動く。Hono 版は signal でも渡せて、値を変えると種類が切り替わる（design-css の型は signal を受け付けないので、型の変換が必要） |
+| `Tabs.Content` の余白 | `pt-0`・`py-2`・`p-0` を付けると、Tailwind のクラスの値になる（React 版、Tailwind CSS 4） |
 | リポジトリの外でのインストール | React 版・Hono 版とも、pnpm と npm で、型チェックとビルドに成功。Hono 版の `node_modules` に `react`・`react-dom`・`@zag-js/react` はない |
 
-未確認: Safari と Firefox、スクリーンリーダー、タッチ操作、ハイコントラスト表示、Spinner の動き。
+未確認: Safari と Firefox、スクリーンリーダー、タッチ操作、ハイコントラスト表示（Timeline の色は確認した）、Spinner の動き。
 
 ### 画像の一致
 
 1 ピクセルずつ比べた数。差は、赤・緑・青のうち一番大きい差（0〜255）で見る。
 
-| 条件 | 今の kohaku と比較（77 種類） | 変更前の Kerf と比較（72 種類） |
+| 条件 | 今の kohaku と比較（75 種類） | 変更前の Kerf と比較（72 種類） |
 |---|---|---|
-| 完全に一致（差 0） | light 7、dark 6 | light 12、dark 12 |
-| すべてのピクセルの差が 24 以下 | light 8、dark 8 | light 14、dark 14 |
-| 25 以上の差があるか、画像の大きさが違う | light 69、dark 69 | light 58、dark 58 |
+| 完全に一致（差 0） | light 6、dark 6 | light 12、dark 12 |
+| すべてのピクセルの差が 24 以下 | light 9、dark 8 | light 15、dark 14 |
+| 25 以上の差があるか、画像の大きさが違う | light 66、dark 67 | light 57、dark 58 |
 
-2 行目は 1 行目の数を含む。変更前の Kerf は、design-css 0.1.2 と、細部を今の kohaku に合わせる `adjustments.css` を使っていたもの。Fieldset の 2 種類と、種類を省略した 3 種類は変更前の画像がないので、比較の対象に入れていない。
+2 行目は 1 行目の数を含む。変更前の Kerf は、design-css 0.1.2 と、細部を今の kohaku に合わせる `adjustments.css` を使っていたもの。Fieldset の 2 種類と、`alert-default`・`table-plain`・`tabs-subtle` は変更前の画像がないので、比較の対象に入れていない。
 
 一致する数が少ないのは、細部を合わせることをやめたため。Button や Select では文字の位置が約 1px 変わり、それを含む画像がすべて不一致になる。
 
 ## 今の kohaku との違い
 
-細部は今の kohaku に合わせない（[決まったこと](../../docs/design-css-plan.md#決まったこと)）。大きさ・色・余白の違いは、計画書の[変わった見た目の一覧](../../docs/design-css-plan.md#変わった見た目の一覧)にある。ここには、配置・動作・文言の違いを書く。
+細部は今の kohaku に合わせない（[決まったこと](../../docs/design-css-plan.md#決まったこと)）。大きさ・色・余白の違いは、計画書の[変わった見た目の一覧](../../docs/design-css-plan.md#変わった見た目の一覧)にある。ここには、主に配置・動作・文言の違いを書く。
 
-### 配置と動作
+### Kerf の CSS で変えられるもの
+
+Kerf ではまだ指定していないので、design-css の標準のまま。`@layer ui.design` に CSS を書くと変えられることを、Chromium で確認した。
 
 | コンポーネント | 今 | Kerf |
 |---|---|---|
 | Card | 外側 16px、間隔 12px | 外側 24px、間隔 16px |
-| Switch | ラベルが左、スイッチが右。エラーは溝を赤くする | スイッチが左。エラーは枠だけ赤くする |
+| Switch | ラベルが左、スイッチが右 | スイッチが左。右に移す場合は、説明文の位置も指定する |
+| Switch のエラー | 溝を赤くする | 枠だけ赤くする |
 | Alert | ボタンが文の右 | ボタンが文の下 |
-| Timeline | 完了は緑、進行中は黄 | どちらもプライマリーカラー |
-| 無効な Field・Fieldset | ラベルと補足文も薄くする | 薄くしない |
+| 無効な Field | ラベルと補足文も薄くする | 薄くしない |
 | エラーのある入力欄のフォーカス | 枠の太さは変わらない | 枠が太くなる |
-| FileUpload | 余白を押しても開く | ボタンとラベルだけで開く |
-| FileUpload の長いファイル名 | 省略する | 折り返す |
+| FileUpload の長いファイル名 | 「…」で省略する | 折り返す |
+| Select・Combobox・Menu の項目 | 高さ 約 40px | 高さ 36px（`sm` のボタンと同じ） |
+| 1 行の Toast | 高さ 56px | 高さ 55px |
+
+次のものは、CSS で変えられるかが未確認。
+
+| コンポーネント | 今 | Kerf |
+|---|---|---|
+| 無効な Fieldset | ラベルと補足文も薄くする | 薄くしない |
 | 長い Dialog | Dialog ごと画面の中でスクロールする | Dialog の中でスクロールする |
+| NumberInput の単位 | 枠の外に付ける | 枠の内側に置く |
+
+### CSS では変えられない動作
+
+| コンポーネント | 今 | Kerf |
+|---|---|---|
+| FileUpload | 余白を押しても開く | ボタンとラベルだけで開く |
 | Dialog | 開いた直後でも、背景を押すと閉じる | 開いてから 0.5 秒間は、背景を押しても閉じない |
 | Dialog の最後のボタンで Tab を押したとき | 先頭の × に移る | 一度 Dialog の外（ブラウザの操作部分）に移り、もう一度押すと戻る |
 | Toast の数 | すべて表示する | 3 つまで表示し、残りは空いてから表示する |
 | DatePicker | 日付を選択すると、フォーカスが入力欄に移る | カレンダーのボタンに戻る |
-| NumberInput の単位 | 枠の外に付ける。桁区切りなし | 枠の内側に置く。桁区切りあり |
-| Select・Combobox・Menu の項目 | 高さ 約 40px | 高さ 36px（`sm` のボタンと同じ） |
+| NumberInput の桁区切り | なし | あり |
 
 ### 文言
 
@@ -107,15 +124,17 @@ design-css 0.2.0 で、Chromium だけで確認した。
 | DatePicker のプレースホルダー | `yyyy/mm/dd` | `年/月/日` |
 | FileUpload のエラーの文 | この形式のファイルは選べません | この形式のファイルは選択できません。 |
 
-### 種類を省略したときの見た目
+### 標準の種類
 
-Alert・Table・Tabs は、`variant` を省略すると今の kohaku と違う種類になる。画像は `alert-default`・`table-default`・`tabs-default`。ほかの画像では、今の kohaku と同じ種類になるように `variant` を指定している。
+`variant` を書かないときの種類。Table と Tabs は、Kerf で今の kohaku と同じ種類を標準にしている。Alert の標準は決まっていないので、design-css の標準のまま。
 
-| コンポーネント | 今 | Kerf | 今と同じ種類にする指定 |
+| コンポーネント | 今 | Kerf | ほかの種類の見本 |
 |---|---|---|---|
-| Alert | 白い背景 | 色の付いた背景（`surface`） | `variant="outline"` |
-| Table | 枠あり | 枠なし（`plain`） | `variant="outline"` |
-| Tabs | 下線 | 灰色の背景の上に並べる（`subtle`） | `variant="plain"` |
+| Table | 枠あり | 枠あり（`outline`） | `table-plain`（枠なし） |
+| Tabs | 下線 | 下線（`plain`） | `tabs-subtle`（背景付き） |
+| Alert | 白い背景 | 色の付いた背景（`surface`） | `alert`（白い背景。`variant="outline"`） |
+
+`table-plain` と `tabs-subtle` は、今の kohaku にない種類なので、Kerf だけで撮影する。
 
 ### design-css にないもの
 

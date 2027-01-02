@@ -32,7 +32,7 @@ export function States() {
       </State>
       <State name="focus-switch"><Switch defaultChecked>{c.switches.on}</Switch></State>
       <State name="focus-tabs">
-        <Tabs.Root variant="plain" defaultValue="profile">
+        <Tabs.Root defaultValue="profile">
           <Tabs.List>
             {c.tabs.map((tab) => <Tabs.Trigger key={tab.value} value={tab.value}>{tab.label}</Tabs.Trigger>)}
             <Tabs.Indicator />
@@ -53,8 +53,8 @@ export function States() {
         <p className="plain">{text.linkBefore}<Link href="#link" data-target="">{text.link}</Link>{text.linkAfter}</p>
       </State>
       <State name="hover-checkbox"><div className="row"><Checkbox data-target="">{c.checks.off}</Checkbox></div></State>
-      <State name="hover-table-row"><ExpenseRows variant="outline" selected={c.expenses[3]!.id} target={c.expenses[4]!.id} /></State>
-      <State name="hover-table-row-selected"><ExpenseRows variant="outline" selected={c.expenses[3]!.id} target={c.expenses[3]!.id} /></State>
+      <State name="hover-table-row"><ExpenseRows selected={c.expenses[3]!.id} target={c.expenses[4]!.id} /></State>
+      <State name="hover-table-row-selected"><ExpenseRows selected={c.expenses[3]!.id} target={c.expenses[3]!.id} /></State>
       <State name="hover-sidebar"><Channels target={c.channels.items[2]!.label} /></State>
     </div>
   );

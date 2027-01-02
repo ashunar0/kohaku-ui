@@ -433,7 +433,6 @@ export function Parts() {
         ))}
       </Shot>
       <Shot name="table"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
-      <Shot name="table-default"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
       <Shot name="table-empty">
         <Table.Root>
           <Table.Header>
@@ -472,7 +471,6 @@ export function Parts() {
         {c.steps.map((name, step) => <Steps key={name} steps={c.steps} step={step} />)}
       </Shot>
       <Shot name="tabs"><ProfileTabs /></Shot>
-      <Shot name="tabs-default"><ProfileTabs /></Shot>
       <Shot name="breadcrumbs">
         {[c.crumbs, c.longCrumbs].map((names) => (
           <Breadcrumbs key={names.length} className="narrow">

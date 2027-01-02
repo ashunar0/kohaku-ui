@@ -17,7 +17,7 @@ function Shot({ name, children }: { name: c.PartName; children: ReactNode }) {
   );
 }
 
-export const ExpenseRows = ({ variant, selected, target }: { variant?: "outline"; selected?: string; target?: string }) => (
+export const ExpenseRows = ({ variant, selected, target }: { variant?: "plain"; selected?: string; target?: string }) => (
   <Table.Root variant={variant}>
     <Table.Header>
       <Table.Row>
@@ -44,8 +44,7 @@ export const ExpenseRows = ({ variant, selected, target }: { variant?: "outline"
   </Table.Root>
 );
 
-/** 種類を省略すると、design-css の標準の見た目になる */
-const ProfileTabs = ({ variant }: { variant?: "plain" }) => (
+const ProfileTabs = ({ variant }: { variant?: "subtle" }) => (
   <Tabs.Root variant={variant} defaultValue="profile">
     <Tabs.List>
       {c.tabs.map((tab) => (
@@ -427,10 +426,10 @@ export function Parts() {
           </Card.Root>
         ))}
       </Shot>
-      <Shot name="table"><ExpenseRows variant="outline" selected={c.expenses[3]!.id} /></Shot>
-      <Shot name="table-default"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
+      <Shot name="table"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
+      <Shot name="table-plain"><ExpenseRows variant="plain" selected={c.expenses[3]!.id} /></Shot>
       <Shot name="table-empty">
-        <Table.Root variant="outline">
+        <Table.Root>
           <Table.Header>
             <Table.Row>
               <Table.Head>{c.list.columns.category}</Table.Head>
@@ -466,8 +465,8 @@ export function Parts() {
       <Shot name="steps">
         {c.steps.map((name, step) => <Steps key={name} steps={c.steps} step={step} />)}
       </Shot>
-      <Shot name="tabs"><ProfileTabs variant="plain" /></Shot>
-      <Shot name="tabs-default"><ProfileTabs /></Shot>
+      <Shot name="tabs"><ProfileTabs /></Shot>
+      <Shot name="tabs-subtle"><ProfileTabs variant="subtle" /></Shot>
       <Shot name="breadcrumbs">
         {[c.crumbs, c.longCrumbs].map((names) => (
           <Breadcrumbs key={names.length} className="narrow">

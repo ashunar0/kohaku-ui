@@ -44,7 +44,7 @@ export function List() {
             </Actions>
           </div>
         )}
-        <Table.Root variant="outline">
+        <Table.Root>
           <Table.Header>
             <Table.Row>
               <Table.Head fit>

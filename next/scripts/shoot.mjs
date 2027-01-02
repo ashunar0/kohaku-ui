@@ -22,6 +22,8 @@ const APPS = {
   hono: { label: "Kerf（Hono）", title: "kohaku compare: hono" },
 };
 const THEMES = ["light", "dark"];
+// 今の kohaku にない種類の見本。Kerf だけで撮影する
+const KERF_ONLY = ["table-plain", "tabs-subtle"];
 // カレンダーの「今日」の印が、撮影した日によって変わらないようにする
 const NOW = Date.parse("2026-11-10T09:00:00+09:00");
 
@@ -319,7 +321,7 @@ function writeIndex() {
   const order = new Map(apps.flatMap(({ shots }) => [...shots.values()].map(({ name, title }) => [name, title])));
   const figure = ({ app, label, shots }, name, theme) => {
     const size = shots.get(name)?.[theme];
-    if (!size) return `<div class="none">画像なし</div>`;
+    if (!size) return `<div class="none">${app === "current" && KERF_ONLY.includes(name) ? "今の kohaku にはない種類" : "画像なし"}</div>`;
     const src = `${app}/${name}-${theme}.png`;
     return `<a href="${src}"><img src="${src}" width="${size.width}" height="${size.height}" loading="lazy" alt="${label}"></a>`;
   };
@@ -363,7 +365,10 @@ ${sections.join("\n")}
   );
   // アプリによって撮影した種類が違うと、並べて比べられない
   const taken = apps.filter(({ app, shots }) => app !== "before" && shots.size > 0);
-  return taken.flatMap(({ app, shots }) => [...order.keys()].filter((name) => !shots.has(name)).map((name) => `${app} に ${name} の画像がありません`));
+  const isMissing = (app, shots, name) => !shots.has(name) && !(app === "current" && KERF_ONLY.includes(name));
+  return taken.flatMap(({ app, shots }) =>
+    [...order.keys()].filter((name) => isMissing(app, shots, name)).map((name) => `${app} に ${name} の画像がありません`),
+  );
 }
 
 if (before) {
