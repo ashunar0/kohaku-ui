@@ -1,6 +1,6 @@
 # design-css への載せ替え
 
-kohaku を、design-css のコンポーネントに今の kohaku のデザインを付けたライブラリ「Kerf」にする計画（2027-01-02）。載せ替えは決定済みで、今は公開前の準備の段階。今の `packages/` は変更していない。使い方は [next/packages/react](../next/packages/react/README.md) と [next/packages/hono](../next/packages/hono/README.md) の README にある。
+kohaku を、design-css のコンポーネントに今の kohaku のデザインを付けたライブラリ「Kerf」にする計画（2027-01-02）。載せ替えは決定済みで、今は公開前の準備の段階。design-css は 0.2.0 を使っている。今の `packages/` は変更していない。使い方は [next/packages/react](../next/packages/react/README.md) と [next/packages/hono](../next/packages/hono/README.md) の README にある。
 
 ## 構成
 
@@ -23,8 +23,9 @@ import { Button, Dialog, Field } from "@kerf-ui/react"; // Hono は "@kerf-ui/ho
 |---|---|
 | `next/packages/react` | design-css の React 版を、すべて公開し直す |
 | `next/packages/hono` | 同じものの Hono 版 |
-| `next/packages/css/design.css` | Kerf のデザイン。色・書体・角丸などの値 |
-| `next/packages/css/adjustments.css` | 値では表せない Kerf の見た目。アイコンの形、文字の位置の補正など |
+| `next/packages/css/design.css` | Kerf のデザイン。色・書体・角丸など、コンポーネント全般に共通する値だけを書く |
+| `next/packages/css/button.css` など | コンポーネントごとの、design-css の標準と違うところ。`@layer ui.design` に書く。今は `button`・`checkbox`・`dialog`・`heading`・`input`・`pagination`・`switch` の 7 つ |
+| `next/packages/css/styles.css` | 上の CSS を読み込む入口 |
 | `next/scripts/build-packages.mjs` | ビルドと `.tgz` の作成 |
 
 `next/` は独立した pnpm のワークスペースで、ルートの `package.json` とロックファイルには影響しない。CSS は、ビルドのときに React 版と Hono 版の両方のパッケージに入れる。
@@ -35,15 +36,15 @@ Kerf だけのコンポーネントがまだないので、hisui にある `comp
 
 ### デザインの値
 
-`design.css` の 140 の変数を、今の `packages/styles/src` の値と light・dark の両方で照合した（280 件）。**違う値はなかった。** 対応する値が今の kohaku にない変数（`xl` の大きさなど）は、照合の対象に入れていない。
+色・書体・角丸などの値は、今の `packages/styles/src` と同じ。0.1.2 のときに 140 の変数を light・dark の両方で照合し（280 件）、違う値はなかった。0.2.0 では変数の名前と書く場所だけを変え、値は変えていない。0.2.0 で加わった Heading の大きさは、design-css の `designs/kohaku/` の値を使っている。
 
-### 合わせていない見た目
+### 見た目と動作
 
-今の kohaku と画像で比べ、`design.css` と `adjustments.css` で合わせられるものは合わせた。残っているのは、design-css で決定済みの動作によるものと、CSS では変えられないもの。一覧、画像の一致した数、判断が必要なものは、[確認用アプリの README](../next/examples/README.md#今の-kohaku-との違い) にある。
+細部は今の kohaku に合わせない。大きさ・色・余白の違いは[変わった見た目の一覧](#変わった見た目の一覧)、配置・動作・文言の違いと、画像の一致した数は[確認用アプリの README](../next/examples/README.md#今の-kohaku-との違い) にある。
 
 ### design-css にないもの
 
-Vue 版、並べるためのコンポーネント（Stack・VStack・HStack・Group）、Affix、Collapsible、Fieldset がない。props では、Input の `numeric`、`Field.Select`、IconButton の `indicator`、Card の `divided` などがない。
+Vue 版と、並べるためのコンポーネント（Stack・VStack・HStack・Group）がない。Affix・Collapsible・Fieldset は 0.2.0 で加わった。props では、Input の `numeric`、`Field.Select`、IconButton の `indicator`、Card の `divided` などがない。
 
 使用箇所の数と、書き方の対応は、[コンポーネントの対応表](design-css-components.md) にある。
 
@@ -57,105 +58,100 @@ Vue 版、並べるためのコンポーネント（Stack・VStack・HStack・Gr
 
 `styles.css` を読み込む位置も変わる。今の kohaku は Tailwind の後に `layer(components)` で読み込み、next は Tailwind より先に読み込む。
 
-Tailwind のクラス名は、次のように変わる。**太字の 3 行は、同じ名前のまま別の値になる。** ビルドのエラーにならないので、載せ替えるときに先に置き換える。
+Tailwind のクラス名は、次のように変わる。**太字の行は、同じ名前のまま別の大きさになる。** ビルドのエラーにならないので、載せ替えるときに先に置き換える。
 
 | 今の kohaku | next | 注意 |
 |---|---|---|
 | **`text-sm`（12px）・`text-base`（14px）・`text-lg`（16px）** | `text-xs`・`text-sm`・`text-base` | next の `text-sm` は 14px、`text-base` は 16px、`text-lg` は 18px |
-| **`accent-fg`** | `accent-solid-fg` | next の `accent-fg` は、淡い背景の上の文字の色 |
-| **`accent-subtle`** | `selected` | next の `accent-subtle` は、1 段濃い青 |
-| `accent`・`accent-hover` | `accent-solid`・`accent-solid-hover` | |
-| `accent-soft`・`accent-deep` | `accent-subtle`・`accent-fg` | |
+| `accent`・`accent-hover`・`accent-fg` | `primary-solid`・`primary-solid-hover`・`primary-solid-fg` | |
+| `accent-soft`・`accent-deep` | `primary-subtle`・`primary-fg` | |
+| `accent-subtle` | `selected` | |
 | `canvas` | `bg` | |
 | `fg-body`・`fg-faint` | `fg-soft`・`fg-subtle` | |
 | `neutral-soft` | `surface-sunken` | |
 | `danger`・`danger-soft`・`danger-deep` | `danger-solid`・`danger-subtle`・`danger-fg` | `success`・`warning`・`info` も同じ |
 
-## 調整の一覧
+## 変わった見た目の一覧
 
-`adjustments.css` の内容。今の kohaku に合わせるために 30 以上のコンポーネントの細部を変えていて、hisui の 2 か所と比べて多い。次のバージョンでなくす（[決まったこと](#決まったこと)）。下の表は、なくしたときに変わる見た目の一覧として残す。
+design-css 0.1.2 から 0.2.0 に上げたときに、細部を今の kohaku に合わせるための `adjustments.css` を削除した。それによって変わった見た目をまとめる。「変更前」は今の kohaku とほぼ同じ見た目で、「変更後」は design-css の標準の見た目。light・dark の画像（Chromium）を目で見て確認した。
 
-`adjustments.css` がある場合とない場合を、同じ画面の画像（light・dark、Chromium）で比べて分類した。
+文字が読めない、操作できないという問題はなかった。コントラストが足りない文字は 2 か所ある（[一覧](#コントラストが-451-に届かない文字)）。
 
-### 外すと見た目の違いがわかるもの
+### 見た目の違いがわかるもの
 
-| コンポーネント | 調整 | 外した場合 |
+| コンポーネント | 変更前 | 変更後 |
 |---|---|---|
-| Spinner | 大きさ、色、弧が伸び縮みする形 | 24px の青い弧が、16px の灰色の輪になる |
-| Button（処理中） | Spinner と同じ形 | 弧の長さと動きが変わる |
-| Alert | アイコンの大きさ・色・形、`surface` の neutral の背景 | アイコンが 16px から 20px になり、warning が黄から茶、danger が × から ! になる。neutral の灰色の背景が白になる |
-| Toast | アイコンの色・形、ボタンの大きさ | danger が × から ! になる。× が小さくなり、操作のボタンが 4px 高くなる |
-| Badge | 文字の大きさ、余白、角丸 | 文字が 12px から 14px になる。表の中で目立つ |
-| Tag | 枠の色、× の形 | 枠が薄くなり、丸付きの × が小さい × になる |
-| Avatar | 標準の大きさ | 32px から 40px になる |
-| Field | 「必須」「任意」の大きさと位置 | 文字が 10px から 12px になる |
-| Textarea | 上下の余白 | 12px から 8px になる |
-| Select | 未選択の文字の色 | 黒から灰色になり、未選択とわかりやすくなる |
-| Tabs | 内容の上下の余白 | 余白がなくなり、タブの線と内容が接する |
-| Pagination | 数字の色 | 灰色から黒になる |
-| Timeline | 輪と線の太さ、輪の背景 | 2px から 1px になる |
-| Progress | 値の文字の大きさと色 | ラベルがある場合は 12px から 14px、ない場合は濃い色から灰色になる |
-| FileUpload | 文字の大きさ、無効の表示、ファイルの間隔 | 文字が 12px から 14px になる。無効の場合は、薄くなる代わりに灰色の背景になる |
-| Table | 「該当なし」の文字の大きさ、選択中の行のボタンの色 | 文字が 12px から 14px になる。選択中の行の「…」が薄くなる |
-| Dialog | ボタンの上の余白 | 16px から 24px になる |
-| Tooltip | 文字の太さと位置 | 文字が太くなり、約 1.5px 上に寄る |
-| Breadcrumbs | 現在のページの太さ、上下の余白 | 現在のページが太くなり、高さが 4px 増える |
-| Sidebar | 現在のページの太さ、見出しの行間 | 現在のページが太くなり、見出しの高さが 3px 減る |
+| Spinner | 24px の青い弧。伸び縮みする | 16px の灰色の弧。長さは一定で、`sm`・`lg` も小さい |
+| Button（処理中） | 弧が太く、伸び縮みする | 弧が細く、長さは一定 |
+| Badge | 文字 12px | 文字 14px、高さは約 2px 増える。表の中で目立つ |
+| Avatar | 32px | 40px |
+| Tag | 枠が濃い。丸付きの × | 枠が薄い。小さい × |
+| Alert | アイコン 16px。warning は黄、danger は × | アイコン 20px。warning は茶、danger は !。`surface` の neutral は、背景が灰色から白になる |
+| Toast | danger は ×。1 行のときの高さ 56px、通知の間隔 16px | danger は !。× が小さく、操作のボタンが 4px 高い。1 行のときの高さは 55px |
+| dark の Alert・Toast のアイコン | 背景とのコントラストが 3:1 に届かない色（[notes.md](notes.md) の既知の課題） | 明るい色になり、見やすい |
+| Field・Fieldset の「必須」「任意」 | 文字 10px | 文字 12px |
+| Textarea | 上下の余白 12px | 上下の余白 8px |
+| Select（未選択） | 黒 | 灰色。未選択とわかりやすい |
+| 無効な入力欄のプレースホルダー | 有効なときと同じ濃さ | 薄くなる |
+| RadioGroup（横並び） | 見出しの下 16px | 見出しの下 8px |
+| FileUpload | 文字 12px。無効の場合は全体が薄くなる | 文字 14px。無効の場合は灰色の背景になる。× が小さく、ファイルの間隔が狭い |
+| Progress | 値の文字 12px。ラベルがない場合の値は濃い色 | 値の文字 14px。ラベルがない場合の値は灰色 |
+| Tabs | 内容の上下に余白がある | 余白がなく、タブの線のすぐ下に内容が続く |
+| Pagination | 数字と矢印が灰色 | 黒（dark では白） |
+| Timeline | 輪と線の太さ 2px | 1px |
+| Table | 「該当なし」の文字 12px | 14px。選択中の行の「…」が薄くなる |
+| Table（選択中の行に重ねたとき） | 灰色 | 選択中の色より濃い青 |
+| Dialog | ボタンの上の余白 16px | 24px。説明の行間が狭い |
+| Tooltip | 文字の太さは標準 | 文字が太く、約 1.5px 上に寄る |
+| Breadcrumbs | 現在のページの太さは標準 | 太くなる。高さは 4px 増える |
+| Sidebar | 現在のページの太さ 500 | 600。見出しの高さが 3px 減る |
+| DatePicker | 選択した日の太さは標準 | 太くなる |
 
-dark の Alert と Toast のアイコンは、外したほうが見やすい。今の kohaku の色は背景とのコントラストが 3:1 に届かず（success 2.00:1、info 2.55:1、danger 2.61:1。[notes.md](notes.md) の既知の課題）、design-css の標準は明るい色になる。
+### 1px 前後だけ変わるもの
 
-### 外しても 1px 前後しか変わらないもの
-
-| コンポーネント | 調整 |
+| コンポーネント | 変更後 |
 |---|---|
-| Button・Select・Tabs・Pagination・Tag | 文字を 1px 上げる |
-| Button（アイコン付き） | アイコンの位置と、`xs`・`sm`・`lg` での大きさ（2px の差） |
-| Input・Combobox・NumberInput・PasswordInput | 文字の位置。和文は 0.5px 下、数字は 0.5px 上 |
-| Input（アイコン付き） | アイコンの位置 |
-| PasswordInput・DatePicker | 右端のアイコンの位置。「〜」の位置 |
-| Checkbox・Steps・Timeline | チェックの線の太さ（3 から 2） |
-| Card・Dialog・Popover | 説明文の行間。本文の色（黒から、わずかに薄い黒） |
-| Table | 本文の色 |
-| Toast | タイトルと説明の間隔（2px） |
+| Button・Select・Tabs・Pagination・Tag | 文字が約 1px 下がる |
+| Button（アイコン付き） | アイコンの位置が約 1px、`xs`・`sm`・`lg` での大きさが約 2px 変わる |
+| Input・Combobox・NumberInput・PasswordInput | 文字の位置が 0.5px 変わる |
+| Input（アイコン付き）・PasswordInput・DatePicker | アイコンの位置が 1〜4px 変わる |
+| Checkbox・Steps・Timeline | チェックの線の太さが 2 から 3 になる |
+| Card・Popover | 説明の行間が狭く、本文の色がわずかに濃い |
 
-### 比較した画像では違いがないもの
+### 確認していないもの
 
-操作中だけに表示されるものと、比較した画面にない組み合わせ。外した場合の見た目は確認していない。
+確認用アプリの画像に含まれないので、変更後の見た目を見ていない。
 
-| コンポーネント | 調整 |
-|---|---|
-| Switch・RadioGroup・Tabs | 切り替えるときの動きの速さ |
-| DatePicker | 選択した日の太さ、ボタンのフォーカスの枠 |
-| PasswordInput・Alert | フォーカスの枠の位置 |
-| Select・Combobox・Menu | 無効な項目の色、選択中の項目の色 |
-| Button（neutral の `solid`） | ホバーしても色を変えない |
-| Table | 選択中の行のホバーの色、合計の行の太さ |
-| Badge（`outline` の accent・danger）、Alert（`surface` の中のリンク） | 文字の色 |
-| Sidebar・Tabs・Menu | アイコンの大きさ（16px から 14px） |
-| 無効な入力欄 | プレースホルダーの色 |
-| Link | 下線の太さを 1px に固定する。Chromium では外しても変わらない |
+- Switch・RadioGroup・Tabs を切り替えるときの動き
+- Select・Combobox の無効な項目の色
+- Badge（`outline` の primary・danger）と、Alert（`surface`）の中のリンクの色
+- Table の合計の行の太さ
+- Menu・Tabs・Sidebar のアイコンの大きさ
 
 ## 決まったこと
 
-2027-01-02 にあさひが決めた。反映は、design-css の次のバージョンに上げるときに行う。
+2027-01-02 にあさひが決めた。design-css 0.2.0 に上げたときに、すべて反映した。
 
 | 項目 | 内容 |
 |---|---|
 | 見た目の合わせ方 | 今の kohaku と細部まで同じにはしない。`adjustments.css` はなくし、デザインの違いは `design.css` とコンポーネントごとの CSS だけで表す |
-| 合わせていない見た目 | [判断が必要なもの](../next/examples/README.md#判断が必要なもの)の 5 件は、design-css に合わせる |
+| 配置・文言の違い | NumberInput の単位の位置、DatePicker のプレースホルダー、1 行の Toast の高さ、FileUpload のエラーの文、Dialog の最後のボタンで Tab を押したときの動作は、design-css に合わせる |
 | dark の Alert と Toast のアイコンの色 | design-css の明るい色にする |
 | Vue 版 | 今の `packages/vue` をそのまま残し、コンポーネントは増やさない。design-css に Vue 版は作らない |
 
-## design-css の次のバージョンで必要な変更
+## design-css 0.2.0 への対応
 
-design-css の main（bd60be9、npm には未公開）に入った変更への対応。決定の一覧は、design-css の `docs/decisions.md` の「CSS を書く場所」にある。
+| 変更点 | 対応 |
+|---|---|
+| `emphasis` が `variant` に、`data-emphasis` が `data-variant` に変わった | 確認用アプリを書き換えた。値は同じ |
+| `accent` が `primary` に変わった（`tone`、`--ui-color-*`、Tailwind のクラス） | `design.css` と確認用アプリを書き換えた |
+| `--ui-input-border` が `--ui-color-input` に変わった | `design.css` を書き換えた |
+| `--ui-alert-emphasis`・`--ui-table-emphasis`・`--ui-tabs-emphasis`・`--ui-input-ring-width` が廃止された | 削除した。フォーカスの枠の太さは `--ui-ring-width` で決まる |
+| コンポーネントだけの変数は、`design.css` に書かない | `button.css` など 7 つのファイルに分け、`@layer ui.design` に書いた |
+| `variant` を省略したときの見た目を、デザイン側で変えられなくなった | Alert は `surface`、Table は `plain`、Tabs は `subtle` になる。今の kohaku と同じ種類にする画面では `variant` を指定する（[対応](../next/examples/README.md#種類を省略したときの見た目)） |
+| コンポーネントが 39 個から 61 個に増えた | すべて同じ名前で使える。Kerf の画像で確認したのは Fieldset だけ |
 
-- `emphasis` を `variant` に、`data-emphasis` を `data-variant` に変える。値は同じ
-- `accent` を `primary` に変える（`--ui-color-accent-*`、`tone="accent"`、Tailwind のクラス）。`--ui-input-border` は `--ui-color-input` に変える
-- 廃止された変数を削除する: `--ui-button-bg`・`-bg-hover`・`-fg`、`--ui-checked-*`、`--ui-tabs-emphasis`・`--ui-alert-emphasis`・`--ui-table-emphasis`
-- コンポーネントだけの変数を `design.css` から外し、`button.css` などに `@layer ui.design` で書く。design-css の `designs/kohaku/` に例がある
-- `variant` を省略したときの見た目が変わる（Alert は色付きの背景、Table は枠なし、Tabs は背景付き）。今と同じ見た目にする画面では `variant` を指定する
-- Fieldset は design-css のものを使う（動作は未確認）
+選択中の項目や処理中のボタンの色を `@layer ui.design` で変える場合は、`@media not (forced-colors: active)` で囲む。囲まないと、ハイコントラスト表示で文字が読めなくなることがある。今の 7 つのファイルは、design-css の `designs/kohaku/` と同じ変数と値で、こうした色の上書きはない。
 
 ## 決まっていないこと
 
@@ -166,7 +162,20 @@ design-css の main（bd60be9、npm には未公開）に入った変更への�
 | Tailwind のクラス名 | 今の名前も使えるようにするか、アプリを書き換えるか。同じ名前で値が違うものは、両方の名前を残せない |
 | 公開 | npm で公開する時期と手順 |
 
+## コントラストが 4.5:1 に届かない文字
+
+確認用アプリのコンポーネントの一覧と 2 つの画面で、無効なものを除くすべての文字を計測した（light・dark、Chromium）。読めないほどではないが、目標の WCAG 2.2 AA に届かない。今回は CSS を足さず、記録だけにした。
+
+| 場所 | コントラスト | 原因 |
+|---|---|---|
+| Table の選択中の行に重ねたときのリンク | light 3.67:1、dark 3.88:1 | 行の背景の `--ui-color-selected-hover`（light `#aac8ff`、dark `#23418c`）。変更前は灰色だった。今の kohaku でも、dark は 3.99:1 |
+| `variant` を省略した Tabs の、選択していないタブ | light 4.29:1 | 文字の `--ui-color-fg-muted` と、背景の `--ui-color-surface-sunken` の組み合わせ |
+
+1 つ目は `--ui-color-selected-hover` を選択中の色（`#dce8ff`）に近づけると解消する。同じ値は design-css の `designs/kohaku/` にもある。
+
 ## design-css に必要な修正
+
+0.2.0 でも、次の 4 件は残っている。
 
 ### 最初の表示の直後に呼んだ通知が表示されない（React 版）
 
@@ -211,7 +220,7 @@ return store.subscribe((toast) => { /* … */ });  // 149 行目
 **修正案**: どちらも、ビルドのときにコードを置き換えて試し、上の表の React 版の呼び方（`setTimeout` は 100 ミリ秒）で通知が表示されることを確認した。
 
 1. Zag.js を修正する。`store.subscribe` を先に呼び、そのあとで `context.set("toasts", store.getVisibleToasts())` を呼ぶ。今の kohaku も、この修正で解消する
-2. Zag.js の修正を待たない場合は、design-css の `packages/react/src/components/toast/toast.tsx` の 172 行目で、`Group` に渡す `store` の `subscribe` だけを置き換える。受け取り始めた直後に、表示中の通知を古い順に渡す。同じ通知が 2 回届いても、Zag.js は `id` を見て上書きするので、重複しない
+2. Zag.js の修正を待たない場合は、design-css の `packages/react/src/components/toast/toast.tsx` で、`Group` に渡す `store` の `subscribe` だけを置き換える。受け取り始めた直後に、表示中の通知を古い順に渡す。同じ通知が 2 回届いても、Zag.js は `id` を見て上書きするので、重複しない
 
 ```ts
 const groupStore = {
@@ -254,7 +263,7 @@ React では、`context.set` の値は次の描画まで読めない。ガード
 
 ### Toast どうしの間隔を指定できない
 
-`toaster` が組み込みになっていて、間隔（`gap`）を変える方法がない。`toast.tsx` の `createNeutralToaster` は `gap` を指定していないので、Zag.js の標準の 16px になる。表示の位置と同じように、CSS 変数で変えることはできない（位置を JavaScript で計算するため）。今の kohaku の 12px に合わせる場合は、design-css に指定の方法を足す必要がある。
+`toaster` が組み込みになっていて、間隔（`gap`）を変える方法がない。`toast.tsx` の `createNeutralToaster` は `gap` を指定していないので、Zag.js の標準の 16px になる。表示の位置と同じように、CSS 変数で変えることはできない（位置を JavaScript で計算するため）。今の kohaku は 12px。変えられるようにするには、design-css に指定の方法を足す必要がある。
 
 ### AppShell の幅と余白を変えられない
 
@@ -263,10 +272,11 @@ React では、`context.set` の値は次の描画まで読めない。ガード
 ## 確認した内容
 
 - リポジトリの外のアプリで、インストール、型チェック、ビルドができる（React 版と Hono 版、pnpm と npm）。Hono のアプリに `react`・`react-dom`・`@zag-js/react` は入らない
-- 今の kohaku・React 版・Hono 版の画像（light・dark、Chromium）。React 版と Hono 版は 144 枚すべて一致する
+- 今の kohaku・変更前・変更後の画像（light・dark、Chromium）。React 版と Hono 版は 154 枚すべて一致する
 - Dialog・Popover・Select・Combobox・DatePicker・Menu・Toast の開閉、キーボードの操作、フォーカスの戻り（Chromium）。React 版と Hono 版の違いは、上の DatePicker の 1 件だけ
+- 上の Toast（`useEffect`）と DatePicker の問題が、0.2.0 の React 版でも起きること
 
-画像と操作の確認は、どちらも最後の `adjustments.css` で行った。方法と結果は[確認用アプリの README](../next/examples/README.md#確認の結果) にある。
+方法と結果は[確認用アプリの README](../next/examples/README.md#確認の結果) にある。
 
 ## 未確認の内容
 
@@ -274,3 +284,4 @@ React では、`context.set` の値は次の描画まで読めない。ガード
 - Firefox・WebKit、実機の Safari・iPhone・Android、読み上げソフト
 - サーバーでの描画
 - 実際のアプリの載せ替え
+- 0.2.0 で加わった、Fieldset 以外のコンポーネントの Kerf での見た目

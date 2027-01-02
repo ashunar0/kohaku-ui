@@ -5,9 +5,9 @@ kohaku の土台を design-css に替えた場合に、今の書き方がどう�
 | 項目 | 内容 |
 |---|---|
 | kohaku | `@kohaku/react` / `@kohaku/vue` / `@kohaku/styles` の `f888677` の時点。Ark UI 5.40 |
-| design-css | 0.1.2（タグ `v0.1.2`）。コンポーネントは 39 個。React 版と Hono 版があり、Vue 版はない |
-| デザイン | design-css のリポジトリにある `designs/kohaku.css` を使う前提で比べる |
-| 調べ方 | 両方のソース（TSX と CSS）を読んで比べた。design-css の書き方の例と、ないと書いた props の大部分は、0.1.2 の型定義で型チェックした。画面での比較の結果は[確認用アプリの README](../next/examples/README.md) にある |
+| design-css | 0.2.0（タグ `v0.2.0`）。コンポーネントは 61 個。React 版と Hono 版があり、Vue 版はない |
+| デザイン | Kerf のデザイン（`next/packages/css`）を使う前提で比べる。値は、design-css のリポジトリにある `designs/kohaku/` と同じ |
+| 調べ方 | 両方のソース（TSX と CSS）を読んで比べた。design-css の書き方の例は 0.1.2 の型定義で、ないと書いた主な props と、0.2.0 で変わった名前は 0.2.0 の型定義で確認した。画面での比較の結果は[確認用アプリの README](../next/examples/README.md) にある |
 
 ## 使用箇所の数え方
 
@@ -19,10 +19,11 @@ kohaku の土台を design-css に替えた場合に、今の書き方がどう�
 
 ## 結果の概要
 
-- design-css に対応するものがないコンポーネントは、Stack・VStack・HStack・Group・Affix・Collapsible・Fieldset・Portal・Toast・`createToaster`・`parseDate`。このうち examples で使っているのは、VStack（30）・HStack（12）・Group（7）・Affix（5）・Fieldset（3）と、`createToaster`（2）・`parseDate`（2）
+- design-css に対応するものがないコンポーネントは、Stack・VStack・HStack・Group・Portal・Toast・`createToaster`・`parseDate`。このうち examples で使っているのは、VStack（30）・HStack（12）・Group（7）と、`createToaster`（2）・`parseDate`（2）。Affix・Collapsible・Fieldset は 0.2.0 で加わった
 - props の単位でないもののうち、examples で使っているのは、Input の `numeric`（5）、`Field.Select`（1）、IconButton の `indicator`（1）、FileUpload の `label`（3）、DatePicker の `label`（1）、Dialog の `onExitComplete`（1）など
 - design-css は、並べるためのコンポーネントの代わりに Tailwind の `flex` と `gap` を使う方針。**examples・playground・storybook では Tailwind を使っていない**（hisui と見比べるページの CSS を除く）ので、移行するときに Tailwind を入れるか、アプリの CSS に書くかを決める必要がある
 - 書き方の変更が多いのは、フォームのコンポーネント（Checkbox・Switch・RadioGroup・Select・Combobox・DatePicker）、Dialog、Tag、Toaster
+- 名前の変更が 2 つある。見た目の種類の `emphasis` は `variant` に、`tone` の `accent` は `primary` になる。影響するコンポーネントは[一覧](#variant-と-primary-への改名)にまとめた
 
 ## 同じ書き方で使えるもの
 
@@ -31,14 +32,13 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 | コンポーネント | 使用箇所 | 増えるもの | 注意点 |
 |---|---|---|---|
 | `Actions` | 17 / 4 / 1 / 13 | なし | `align` の値も、標準の右寄せも同じ |
-| `AppShell`（`Root`・`Sidebar`・`Main`・`Panel`・`Header`・`Body`） | 2 / 1 / 1 / 2 | なし | 幅を変える CSS 変数がない。[CSS 変数](#css-変数)を参照 |
-| `Avatar` | 5 / 6 / 6 / 7 | `size`（`xs`〜`2xl`）、`loading` | 標準の大きさは同じ 32px（`@kerf-ui` の `adjustments.css` で合わせた）。`size="md"` は 40px で、標準と一致しない。単独で置く場合は `aria-label` だけでよく、`aria-hidden={false}` は不要 |
+| `AppShell`（`Root`・`Sidebar`・`Main`・`Panel`・`Header`・`Body`） | 2 / 1 / 1 / 2 | `sidebarDrawer`（狭い画面で左の欄をボタンで開閉する） | 幅を変える CSS 変数がない。[CSS 変数](#css-変数)を参照 |
+| `Avatar` | 5 / 6 / 6 / 7 | `size`（`xs`〜`2xl`）、`loading` | 標準の大きさが 32px から 40px になる。32px にする場合は `size="sm"` を指定する。単独で置く場合は `aria-label` だけでよく、`aria-hidden={false}` は不要 |
 | `Breadcrumbs`（`Item`・`Link`） | 1 / 5 / 2 / 4 | なし | `href`・`current`・`asChild` と、名前「現在の位置」が同じ |
-| `Button` | 32 / 50 / 30 / 76 | なし | `tone`・`emphasis`・`size` の値は同じ。`emphasis` と `size` の一部は、kohaku では CSS がなく見た目が変わらなかったが、design-css では変わる（[見た目の違い](#見た目の違い)） |
 | `DescriptionList`（`Item`） | 1 / 3 / 1 / 1 | なし | `term`・`align` が同じ |
 | `Link` | 9 / 4 / 2 / 12 | なし | |
 | `Sidebar`（`Content`・`Group`・`MenuItem`・`MenuButton`・`MenuLabel`） | 2 / 1 / 1 / 5 | `size="md"` | 「メインメニュー」「未読あり」の読み上げも同じ |
-| `Spinner` | 0 / 6 / 4 / 5 | `xs`・`xl` が見た目に反映される | 標準の大きさは同じ 24px（`@kerf-ui` の `adjustments.css` で合わせた） |
+| `Spinner` | 0 / 6 / 4 / 5 | `xs`・`xl` が見た目に反映される | 標準の大きさが 24px から 16px に、色が青から灰色になる |
 | `Steps`（`Content`） | 1 / 1 / 1 / 2 | なし | `steps`・`step`・`onStepChange`・`linear` が同じ。完了した段階に「完了」の読み上げが付く。組み立て用のコンポーネントは[一部がない](#組み立て用のコンポーネント) |
 | `Textarea` | 0 / 2 / 0 / 8 | `size="xs"`、`invalid` | |
 | `Timeline`（`Item`） | 1 / 3 / 1 / 2 | なし | `state` の 4 つの値が同じ |
@@ -50,21 +50,41 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 
 ## 書き方が変わるもの
 
+### variant と primary への改名
+
+| 今 | design-css | 対象 |
+|---|---|---|
+| `emphasis` | `variant` | Button・IconButton・Badge・Alert |
+| `tone="accent"` | `tone="primary"` | Button・IconButton・Badge・Alert |
+| `data-emphasis` | `data-variant` | CSS のセレクタに書いている場合 |
+
+Alert・Table・Tabs は、`variant` を省略したときの見た目が今の kohaku と違う。今と同じ種類にするには、次のように指定する。
+
+| コンポーネント | 省略した場合 | 今と同じ種類にする指定 |
+|---|---|---|
+| Alert | 色の付いた背景（`surface`） | `variant="outline"` |
+| Table | 枠なし（`plain`） | `variant="outline"` |
+| Tabs | 灰色の背景の上に並べる（`subtle`） | `variant="plain"` |
+
 ### 一覧
 
 | コンポーネント | 使用箇所 | 主な変更 |
 |---|---|---|
-| `Alert` | 簡易形 0 / 5 / 5 / 12、`Alert.Root` 4 / 9 / 0 / 3 | `icon` が真偽値になる。ほかは同じ |
-| `Badge` | 7 / 21 / 4 / 14 | `emphasis` は 3 つ、`size` は 3 つだけ受け取る |
+| `Affix` | 5 / 5 / 2 / 10 | 入力欄を中に入れ、`before`・`after` で渡す |
+| `Alert` | 簡易形 0 / 5 / 5 / 12、`Alert.Root` 4 / 9 / 0 / 3 | `icon` が真偽値になる。種類の指定が変わる |
+| `Badge` | 7 / 21 / 4 / 14 | `variant` は 3 つ、`size` は 3 つだけ受け取る |
+| `Button` | 32 / 50 / 30 / 76 | `emphasis` → `variant`、`tone="accent"` → `tone="primary"`。ほかは同じ |
 | `Card` | 6 / 13 / 1 / 6 | `divided`・`emphasis`・`size` がない |
 | `Checkbox` | 6 / 12 / 13 / 20 | `onCheckedChange` → `onChange`、`indeterminate` が別の prop |
+| `Collapsible` | 0 / 1 / 1 / 4 | `Root`・`Trigger`・`Content` の 3 つになる |
 | `Combobox` | 2 / 2 / 2 / 2 | 短い書き方か、`Control`・`Trigger`・`Empty` を自分で置く書き方になる |
 | `DatePicker` | 2 / 3 / 3 / 6 | 1 つのタグで書けなくなる。値が文字列になる |
 | `Dialog` | 5 / 1 / 1 / 9 | × と本文の余白を自分で置く。閉じる操作の指定が変わる |
 | `Field` | 33 / 15 / 7 / 44 | 任意の印、数字の欄、標準の select |
+| `Fieldset` | 3 / 1 / 0 / 4 | 必須と任意の印の指定が変わる |
 | `FileUpload` | 3 / 3 / 3 / 4 | `label` を `Field.Label` で付ける。エラー文が変わる |
 | `Icon` | 16 / 10 / 8 / 14 | `asChild` がなくなり、svg を中に置くだけになる |
-| `IconButton` | 10 / 10 / 6 / 19 | `indicator` がない |
+| `IconButton` | 10 / 10 / 6 / 19 | `indicator` がない。`emphasis` → `variant` |
 | `Input` | 4 / 16 / 7 / 12 | `numeric` がない |
 | `Menu` | 3 / 1 / 1 / 4 | `variant="danger"` → `tone="danger"` |
 | `Pagination` | 1 / 4 / 5 / 5 | `Pagination.Root` になる。`showEdges`・`type`・`translations` がない |
@@ -74,13 +94,30 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 | `RadioGroup` | 3 / 2 / 3 / 3 | `items` で渡す。`onValueChange` → `onChange` |
 | `Select` | 10 / 1 / 1 / 4 | 短い書き方になる。組み立てる場合は `Control` を自分で置く |
 | `Switch` | 2 / 4 / 5 / 13 | `onCheckedChange` → `onChange` |
-| `Table` | 6 / 4 / 1 / 10 | 該当なしの行が `Table.Empty` になる |
-| `Tabs` | 3 / 1 / 1 / 3 | `Tabs.Indicator` を置く |
+| `Table` | 6 / 4 / 1 / 10 | 該当なしの行が `Table.Empty` になる。枠を付けるには `variant` を指定する |
+| `Tabs` | 3 / 1 / 1 / 3 | `Tabs.Indicator` を置く。下線にするには `variant` を指定する |
 | `Tag` | 1 / 9 / 5 / 7 | `Tag.Root`・`Tag.Type`・`Tag.Remove` に分かれる |
 | `Toaster` | 3 / 1 / 1 / 2 | `toaster` が組み込みになる |
 | `Tooltip` | 1 / 2 / 2 / 5 | 大部分は同じ。`positioning` は `placement` だけになり、`interactive` がない |
 
 以下の表では、左が今の書き方、右が design-css の書き方。「—」は対応するものがないことを示す。
+
+### Affix
+
+```tsx
+// 今
+<Group>
+  <Field.Input numeric />
+  <Affix>年</Affix>
+</Group>
+
+// design-css
+<Affix after="年">
+  <Field.Input inputMode="numeric" />
+</Affix>
+```
+
+`before` と `after` に文字を渡すと、入力欄の説明として読み上げる。入力欄の `size` を変える場合は、`Affix` にも同じ `size` を指定する。金額は `<NumberInput unit="円">` でもよい。この場合の単位は、枠の内側の右に表示する。
 
 ### Alert
 
@@ -89,8 +126,8 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 | `<Alert icon={<Foo />} tone="info">` | `<Alert.Root tone="info"><Alert.Icon><Foo /></Alert.Icon>…</Alert.Root>` |
 | 簡易形でアイコンだけを消す指定はない | `<Alert icon={false}>` |
 | `<Alert.Actions>` を組み立てて置く | 同じ。簡易形でも `<Alert actions={<Button size="sm">確認</Button>}>` と書ける |
-| `emphasis="surface"`（型は 6 つの値を受け取る） | 同じ。ただし型は `surface` と `outline` だけ |
-| 指定なし（中立の背景） | 同じ見た目（`designs/kohaku.css` が標準を `outline` にしている） |
+| `emphasis="surface"`（型は 6 つの値を受け取る） | `variant="surface"`。受け取るのは `surface` と `outline` だけ |
+| 指定なし（中立の背景） | `variant="outline"`。指定しない場合は `surface` になる |
 
 `Alert.Root`・`Icon`・`Title`・`Description`・`List`・`Actions` の名前は同じ。`role` を付けないことも同じ。`Alert.List` に `as="ol"` が増える。
 
@@ -98,7 +135,7 @@ kohaku の props がすべてそのまま通るもの。「増えるもの」は
 
 | 今 | design-css |
 |---|---|
-| `emphasis="subtle" / "solid" / "outline"` | 同じ |
+| `emphasis="subtle" / "solid" / "outline"` | `variant` に同じ値を指定する |
 | `emphasis="surface" / "ghost" / "plain"`（CSS がなく、標準と同じ見た目） | 型エラー |
 | `size="sm" / "md" / "lg"`（CSS がなく、大きさは変わらない） | 同じ値で、大きさが変わる |
 | `size="xs" / "xl"`（CSS がなく、大きさは変わらない） | 型エラー |
@@ -125,6 +162,10 @@ examples で `emphasis` と `size` を指定している Badge はない。
 | `indicator={…}`・`indeterminateIndicator={…}` | — |
 | `description="…"`、`children` がラベル、`aria-label` | 同じ |
 | 属性はラベルを含む全体（`<label>`）に付く | `className` と `style` だけが全体に付き、ほかは `<input>` に付く |
+
+### Collapsible
+
+kohaku は Ark の Collapsible をそのまま公開している。design-css にあるのは `Root`・`Trigger`・`Content` だけで、`open`・`defaultOpen`・`onOpenChange`・`disabled` は同じ。
 
 ### Combobox
 
@@ -263,6 +304,15 @@ const approver = useComboboxCollection({ items: approvers, keywords: (a) => a.ka
 
 `Root`（`required`・`invalid`・`disabled`・`readOnly`・`id`）・`HelperText`・`Input`・`Textarea` は同じ。
 
+### Fieldset
+
+| 今 | design-css |
+|---|---|
+| `<Fieldset.Legend data-required>氏名</Fieldset.Legend>` | `<Fieldset.Root required>` の中に `<Fieldset.Legend>氏名<Fieldset.RequiredIndicator /></Fieldset.Legend>` |
+| `<Fieldset.Legend data-optional>` | `<Fieldset.Legend optional>` |
+| `<Fieldset.Root invalid disabled>`・`HelperText`・`ErrorText` | 同じ。`disabled` は中の入力欄にも伝わる。`invalid` と `required` は、中の入力欄にも指定する |
+| 中の入力欄を `Group` で並べる | `Group` がないので、間隔は `Fieldset.Root` に任せる |
+
 ### FileUpload
 
 | 今 | design-css |
@@ -292,7 +342,8 @@ const approver = useComboboxCollection({ items: approvers, keywords: (a) => a.ka
 | 今 | design-css |
 |---|---|
 | `<IconButton indicator>` | —（[値と props](#値と-props)） |
-| `label`・`size`・`tone`・`emphasis`・`loading`・`asChild` | 同じ。`emphasis` の標準も同じ `ghost` |
+| `label`・`size`・`tone`・`loading`・`asChild` | 同じ |
+| `emphasis` | `variant`。標準も同じ `ghost` |
 
 ### Input
 
@@ -426,13 +477,15 @@ const roles = createListCollection({ items })
 | 今 | design-css |
 |---|---|
 | `<Table.Row empty><Table.Cell colSpan={7}>該当する申請はありません</Table.Cell></Table.Row>`（examples 3） | `<Table.Empty colSpan={7}>該当する申請はありません</Table.Empty>` |
+| 指定なし（枠あり） | `<Table.Root variant="outline">` |
 | `numeric`・`fit`・`align`・`selected`・`RowHeader`・`Footer` | 同じ |
 
 ### Tabs
 
 | 今 | design-css |
 |---|---|
-| `<Tabs.List><Tabs.Trigger>…` | `<Tabs.List>` の直下に `<Tabs.Indicator />` を足す。置かないと、選択中の線が表示されない |
+| 指定なし（下線） | `<Tabs.Root variant="plain">` |
+| `<Tabs.List><Tabs.Trigger>…` | `<Tabs.List>` の直下に `<Tabs.Indicator />` を足す。置かないと、選択中の印が表示されない |
 | `lazyMount`・`unmountOnExit`・`loopFocus`・`deselectable` | — |
 | `value`・`defaultValue`・`onValueChange`・`orientation`・`activationMode` | 同じ |
 
@@ -472,14 +525,15 @@ const roles = createListCollection({ items })
 | 今 | design-css |
 |---|---|
 | `ButtonProps` `IconButtonProps` `BadgeProps` `LinkProps` `BreadcrumbsProps` `BreadcrumbsItemProps` `BreadcrumbsLinkProps` `AlertProps` `InputProps` `PasswordInputProps` `TextareaProps` `ActionsProps` `CheckboxProps` `SwitchProps` `RadioGroupProps` `AvatarProps` `DescriptionListProps` `DescriptionListItemProps` `ProgressProps` `TimelineProps` `TimelineItemProps` `StepsProps` `FileUploadProps` | 同じ名前で公開している。中身は、上の props の違いに応じて変わる |
-| `Tone` | `ButtonTone`・`BadgeTone`・`AlertTone`（6 つの値は同じ） |
-| `Emphasis` | `ButtonEmphasis`・`BadgeEmphasis`・`AlertEmphasis`・`TableEmphasis`・`TabsEmphasis` |
+| `Tone` | `ButtonTone`・`BadgeTone`・`AlertTone`（`accent` が `primary` になり、ほかの 5 つは同じ） |
+| `Emphasis` | `ButtonVariant`・`BadgeVariant`・`AlertVariant`・`TableVariant`・`TabsVariant` |
 | `Size` | `ButtonSize`・`BadgeSize`・`AvatarSize`・`TableSize` |
 | `FieldSize` | `InputSize`（`xs` が増える） |
 | `DatePickerProps` | `DatePickerRootProps` |
 | `TimelineState` | `TimelineItemProps["state"]` |
 | `AlertRootProps` `CardRootProps` `CardTitleProps` `TableRootProps` `TableRowProps` `TableHeadProps` `TableCellProps` `SidebarContentProps` `SidebarGroupProps` `SidebarMenuButtonProps` `DialogContentProps` `SelectTriggerProps` `SelectContentProps` `ComboboxRootProps` `ComboboxInputProps` `ComboboxContentProps` `TooltipRootProps` `TooltipContentProps` `PopoverContentProps` `MenuContentProps` `MenuItemProps` `PaginationProps` `TagProps` `ToasterProps` `RadioGroupItemProps` `SpinnerProps` `IconProps` `VisuallyHiddenProps` | 公開していない。`ComponentProps<typeof Card.Root>` のように取り出す |
-| `StackProps` `VStackProps` `HStackProps` `GroupProps` `AffixProps` `Gap` | コンポーネントごとない |
+| `StackProps` `VStackProps` `HStackProps` `GroupProps` `Gap` | コンポーネントごとない |
+| `AffixProps` | 同じ名前で公開している。中身は違う |
 
 `RadioGroupItem` という型は design-css にもあるが、`items` に渡す値の型で、`RadioGroupItemProps` とは別のもの。
 
@@ -493,9 +547,6 @@ const roles = createListCollection({ items })
 | `HStack` | 横に並べ、間隔を決める | 12 / 13 / 8 / 13 | `flex items-center gap-2`。`wrap` は `flex-wrap`、`justify="between"` は `justify-between` |
 | `Stack` | 縦横を `direction` で決める | 0 / 7 / 0 / 0 | 同上。ほかに examples の 6 つの画面で、`header` に `data-scope="stack"` を直接書いている |
 | `Group` | 入力欄とボタンを横に並べる。`size` で高さをまとめて指定し、`attached` で隙間なくつなげる | 7 / 8 / 5 / 24 | `flex items-center gap-2`。大きさは、中のコンポーネントにそれぞれ `size` を付ける。つなげる場合は、角丸と枠の重なりを CSS で書く |
-| `Affix` | 入力欄の枠の外に添える単位 | 5 / 5 / 2 / 10 | 金額（examples 2）は `<NumberInput unit="円">`。表示は枠の内側の右になり、単位を説明として読み上げる。年・月・日（examples 3）は `<span aria-hidden="true">年</span>` |
-| `Fieldset` | 複数の入力欄を 1 つの問いにまとめ、見出し・補足文・エラー文を付ける | 3 / 1 / 0 / 4 | 標準の `<fieldset>` と `<legend>` を書き、見た目と、エラー文の `aria-describedby` を自分で付ける。Checkbox をまとめるだけなら `Field.Root` と `Checkbox.Group` |
-| `Collapsible` | 見出しを押すと中身を開閉する | 0 / 1 / 1 / 4 | 標準の `<details>` と `<summary>`。見た目は自分で書く |
 | `Portal` | 中身を `body` の直下に描画する | 0 / 0 / 0 / 0 | React の `createPortal`。Dialog や一覧は最前面に表示されるので、そのための指定は不要 |
 | `Toast` | `Toaster` の中身を自分で組み立てるときのコンポーネント | 0 / 0 / 0 / 0 | なし。通知の中身は `title`・`description`・`action` に限られる |
 | `createToaster` | 通知を表示する `toaster` を作る | 2 / 1 / 1 / 1 | 組み込みの `toaster` |
@@ -518,12 +569,11 @@ const roles = createListCollection({ items })
 
 | 名前 | 役割 | 使用箇所 | 代わりの書き方 |
 |---|---|---|---|
-| Input・`Field.Input` の `numeric` | 右寄せ、等幅の数字、数字のキーボード | `Input` 0 / 4 / 2 / 1、`Field.Input` 5 / 2 / 0 / 1 | 金額（examples 2）は `NumberInput`。年・月・日（examples 3）は [Input](#input) を参照 |
+| Input・`Field.Input` の `numeric` | 右寄せ、等幅の数字、数字のキーボード | `Input` 0 / 4 / 2 / 1、`Field.Input` 5 / 2 / 0 / 1 | 金額（examples 2）は `NumberInput`。年・月・日（examples 3）は [Affix](#affix) を参照 |
 | `Field.Select` | ブラウザ標準の select を、入力欄と同じ見た目で表示する。スマートフォンでは OS の選択画面が開き、ブラウザの自動入力も使える | 1 / 1 / 0 / 2 | `Select`。examples では都道府県の欄で `autoComplete="address-level1"` と一緒に使っている。`Select` で自動入力が動くかは未確認 |
 | IconButton の `indicator` | 右上に点を表示する（未読など） | 1 / 2 / 1 / 2 | `position: relative` の要素で囲み、点を自分で重ねる。examples ではヘッダーの通知のボタンで使っている |
 | Card の `divided` | 見出し・ボタンの行と本文の間に線を引く | 0 / 2 / 0 / 0 | `Card.Header` などに `className` で線を付ける |
 | `data-label-position="side"`（Field・Fieldset、または囲む要素） | ラベルを入力欄の左に置く。狭い幅では上に戻す | 0 / 0 / 0 / 4 | なし。`Field.Root` の `className` で grid にする |
-| Fieldset の `data-required`・`data-optional` | 問い全体に「必須」「任意」の印を付ける | `data-required` 3 / 1 / 0 / 2 | `Field.RequiredIndicator` は `Field.Root` の中でしか表示されない。印を自分で書く |
 | Pagination の `showEdges` | 最初と最後のページへのボタン | 0 / 1 / 1 / 1 | `FirstTrigger` と `LastTrigger` を並べる |
 | DatePicker を 1 つのタグで書く形、`label` | 欄とカレンダーの組み立てを省く | 2 / 3 / 3 / 6 | [DatePicker](#datepicker) の形。アプリの中で 1 つのコンポーネントにまとめる |
 | DatePicker の `closeOnSelect`・`defaultOpen` | 選択しても閉じない、最初から開く | 0 / 0 / 0 / 1 | なし |
@@ -552,7 +602,7 @@ kohaku が Ark から再公開しているもののうち、design-css にない
 | Combobox | `RawRoot` `RawInput` `RawContent` `Positioner` `List` `Context` `ItemContext` `RootProvider` |
 | Popover | `Arrow` `ArrowTip` `Indicator` `Positioner` `RawContent` `Context` `RootProvider` |
 | Tooltip | `Arrow` `ArrowTip` `Positioner` `RawRoot` `RawContent` `Context` `RootProvider` |
-| Menu | `Arrow` `ArrowTip` `ContextTrigger` `Indicator` `ItemIndicator` `Positioner` `RawContent` `RawItem` `Context` `ItemContext` `RootProvider` |
+| Menu | `Arrow` `ArrowTip` `Indicator` `ItemIndicator` `Positioner` `RawContent` `RawItem` `Context` `ItemContext` `RootProvider` |
 | Field | `Context` `Item` `RootProvider` |
 | DatePicker | `ClearTrigger` `Positioner` `Context` `Calendar` `translations` |
 | PasswordInput | `Root` `Label` `Control` `Input` `VisibilityTrigger` `Indicator` `Context` `translations` |
@@ -583,13 +633,15 @@ Tailwind のクラスは、**同じ名前で大きさが変わるもの**があ�
 | `text-sm` は 12px | `text-xs` が 12px、`text-sm` は 14px |
 | `text-base` は 14px | `text-sm` が 14px、`text-base` は 16px |
 | `text-fg-body` | `text-fg-soft` |
-| `bg-accent` | `bg-accent-solid` |
-| `bg-accent-soft` / `text-accent-deep` | `bg-accent-subtle` / `text-accent-fg` |
+| `bg-accent` | `bg-primary-solid` |
+| `bg-accent-soft` / `text-accent-deep` | `bg-primary-subtle` / `text-primary-fg` |
 
 ## design-css にしかないもの
 
 | コンポーネント | 内容 |
 |---|---|
+| 0.2.0 で加わったもの（19 個） | `Accordion`・`Clipboard`・`Command`・`Drawer`・`Empty`・`Heading`・`HoverCard`・`Kbd`・`PinInput`・`SegmentGroup`・`Separator`・`Skeleton`・`Slider`・`Splitter`・`TagsInput`・`TimeInput`・`Toggle`・`ToggleGroup`・`TreeView` |
+| AppShell | `sidebarDrawer`、`SidebarTrigger`、`SidebarCloseTrigger` |
 | `NumberInput` | 金額や数量の欄。桁区切り、単位、`min`・`max`、小数、マイナス、全角の入力 |
 | Alert | 簡易形の `actions`、`icon={false}`、`Alert.List as="ol"` |
 | Avatar | `size`、`loading="lazy"` |
@@ -603,18 +655,18 @@ Tailwind のクラスは、**同じ名前で大きさが変わるもの**があ�
 | 入力欄のすべて | `size="xs"` |
 | Popover | `anchor`（1 つの Popover を複数のボタンで共用する） |
 | RadioGroup | `items`、選択肢ごとの `description` |
-| Table | `SortableHead`（並べ替え）、`Empty`、`size="sm"`、`maxHeight`（見出しの固定）、`pinnedColumns`（列の固定）、`emphasis` |
-| Tabs | `emphasis`（`subtle` / `plain`） |
+| Table | `SortableHead`（並べ替え）、`Empty`、`size="sm"`、`maxHeight`（見出しの固定）、`pinnedColumns`（列の固定）、`variant` |
+| Tabs | `variant`（`subtle` / `plain`） |
 | Tag | `Group`（外したあとのフォーカスの移動） |
 | `toaster` | 組み込み。Dialog を開いている間は、Dialog の中に表示する |
 | `@design-css/react/functions` | `focusFirstInvalid`（エラーの欄への移動）、`useSubmitGuard`（二重送信の防止）、`useLeaveWarning`（離脱の警告）、`useCopy`、`useHotkey`、`useVisible`、`useCurrentHeading`、`isComposing`、`readStorage`・`writeStorage` |
-| `@design-css/hono` | Hono JSX 版。39 個すべて |
+| `@design-css/hono` | Hono JSX 版。61 個すべて |
 
 ## 見た目の違い
 
-CSS を読んでわかるもの。左が今の kohaku、右が design-css に `designs/kohaku.css` を当てたもの。「決定」は、design-css の `docs/decisions.md` に理由が書かれていて、デザインの側では変えられないもの。
+CSS を読んでわかるもの。左が今の kohaku、右が Kerf（design-css に Kerf のデザインを付けたもの）。「決定」は、design-css の `docs/decisions.md` に理由が書かれていて、デザインの側では変えられないもの。
 
-**`@kerf-ui` では、この違いの多くを `adjustments.css` で今の kohaku に合わせてある。** 合わせた項目は[計画書の調整の一覧](design-css-plan.md#調整の一覧)、残っている違いは[確認用アプリの README](../next/examples/README.md#今の-kohaku-との違い) にある。標準の大きさも合わせたので、Avatar は 32px、Spinner は 24px のまま変わらない。
+画面で確認した違いは、計画書の[変わった見た目の一覧](design-css-plan.md#変わった見た目の一覧)にある。
 
 ### 配置が変わるもの
 
@@ -623,7 +675,7 @@ CSS を読んでわかるもの。左が今の kohaku、右が design-css に `d
 | Switch | ラベルが左、スイッチは右端 | スイッチが左、ラベルはその右 | ○ |
 | Alert | ボタンは文の右 | ボタンは文の下 | ○ |
 | Dialog（長い場合） | Dialog ごと画面の中でスクロールする | 画面に収まる高さにし、Dialog の中でスクロールする | ○ |
-| Affix → NumberInput | 単位は枠の外 | 単位は枠の内側の右 | |
+| Affix → NumberInput | 単位は枠の外 | 単位は枠の内側の右。`Affix` を使う場合は枠の外 | |
 | DatePicker | 幅は中身に合わせる | 幅は親の幅いっぱい | |
 | Toast | 重ねて表示できる（`overlap`） | 重ねずに 3 つまで並べる | ○ |
 | FileUpload | 長いファイル名は「…」で省略する | 折り返す | ○ |
@@ -635,6 +687,8 @@ CSS を読んでわかるもの。左が今の kohaku、右が design-css に `d
 | コンポーネント | 今 | design-css | 決定 |
 |---|---|---|---|
 | Card | 外側 16px、区画の間 12px | 外側 24px、区画の間 16px | ○ |
+| Avatar（標準） | 32px | 40px | |
+| Spinner（標準） | 24px | 16px | |
 | Alert のアイコン | 16px | 20px | |
 | Badge | 角丸 6px、左右の余白 8px | 角丸 8px、左右の余白 6px | |
 | Textarea | 上下の余白 12px | 上下の余白 8px | |
@@ -673,7 +727,7 @@ CSS を読んでわかるもの。左が今の kohaku、右が design-css に `d
 
 ### 和文の位置の補正
 
-kohaku には、和文の文字が箱の中心より上に見えるのを補正する変数がある（`--kh-icon-optical-shift`・`--kh-field-optical-shift`・`--kh-badge-optical-shift` など）。design-css には補正がない。Button のアイコン、入力欄の文字、Badge、Tag、Tooltip で、文字とアイコンの上下の位置が 1px 前後変わる可能性がある。実際のずれは画面で測って確認する。
+kohaku には、和文の文字が箱の中心より上に見えるのを補正する変数がある（`--kh-icon-optical-shift`・`--kh-field-optical-shift`・`--kh-badge-optical-shift` など）。design-css には補正がない。Button のアイコン、入力欄の文字、Badge、Tag、Tooltip で、文字とアイコンの上下の位置が 1px 前後変わる。
 
 ### 同じもの
 
@@ -703,24 +757,29 @@ Vue 版だけの書き方は次のとおり。
 
 **design-css には Vue 版がない。** 土台を design-css に替えると、`@kohaku/vue` に当たるものがなくなる。design-css の CSS は `data-scope` と `data-part` に当たるので、同じ HTML を出力すれば Vue でも見た目は使えるが、動作（フォーカス、開閉、キーボードの操作）は作り直しになる。
 
-## design-css の 39 個との対応
+## design-css のコンポーネントとの対応
+
+0.2.0 で加わった 19 個（[一覧](#design-css-にしかないもの)）は、kohaku に対応するものがない。残りの 42 個の対応は次のとおり。
 
 | design-css | kohaku | 分類 |
 |---|---|---|
 | Actions | Actions | 同じ |
+| Affix | Affix | 変わる |
 | Alert | Alert | 変わる |
 | AppShell | AppShell | 同じ |
 | Avatar | Avatar | 同じ |
 | Badge | Badge | 変わる |
 | Breadcrumbs | Breadcrumbs | 同じ |
-| Button | Button | 同じ |
+| Button | Button | 変わる |
 | Card | Card | 変わる |
 | Checkbox | Checkbox | 変わる |
+| Collapsible | Collapsible | 変わる |
 | Combobox | Combobox | 変わる |
 | DatePicker | DatePicker | 変わる |
 | DescriptionList | DescriptionList | 同じ |
 | Dialog | Dialog | 変わる |
 | Field | Field | 変わる |
+| Fieldset | Fieldset | 変わる |
 | FileUpload | FileUpload | 変わる |
 | Icon | Icon | 変わる |
 | IconButton | IconButton | 変わる |
@@ -751,5 +810,6 @@ Vue 版だけの書き方は次のとおり。
 
 - design-css の `Select` で、ブラウザの住所の自動入力が動くか
 - Popover の `onOpenChange` を無視して、外側を押しても閉じないようにできるか
-- `Fieldset` と `Group attached` の代わりの書き方の見た目
+- `Group attached` の代わりの書き方の見た目
+- Affix と Collapsible の、Kerf での見た目
 - `Select`・`Combobox`・`Menu` で、Zag.js の props のうち、この文書に書いていないものの動作

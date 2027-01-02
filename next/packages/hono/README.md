@@ -26,7 +26,7 @@ pnpm build:packages --pack
 
 - `hono` は 5.0.6 以上にする。それより前のバージョンでは、入力中に Dialog が閉じることがある
 - `tsconfig.json` に `"jsx": "react-jsx"` と `"jsxImportSource": "hono/jsx"` を指定する
-- `.tgz` を作り直したときは、アプリの `node_modules` とロックファイルを削除してからインストールする。バージョンが 0.0.0 のまま変わらないので、前の内容が残ることがある
+- `.tgz` を作り直したときは、`pnpm update @kerf-ui/hono` を実行する。バージョンが 0.0.0 のまま変わらないので、`pnpm install` だけでは前の内容が残る。npm の場合は、`node_modules` とロックファイルを削除してからインストールする
 
 ## 使い方
 
@@ -77,6 +77,19 @@ export function NameForm() {
 design-css のコンポーネントと関数は、すべて同じ名前で使える。一覧と使い方は、[@design-css/hono の README](https://github.com/ashunar0/design-css/tree/main/packages/hono#readme) にある。
 
 Kerf で追加しているものは、まだない。
+
+## 見た目の変更
+
+`styles.css` のあとに読み込む CSS の `@layer ui.design` で、CSS 変数の値を変える。変数の一覧は、[@design-css/styles の README](https://github.com/ashunar0/design-css/tree/main/packages/styles#readme) にある。
+
+```css
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-button-radius: 9999px;
+  }
+}
+```
 
 ## 今の kohaku との違い
 
