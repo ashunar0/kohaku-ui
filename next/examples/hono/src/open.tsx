@@ -22,7 +22,7 @@ const views: Record<c.OverlayName, () => Child> = {
           </Field.Root>
         </Dialog.Body>
         <Dialog.Footer>
-          <Dialog.CloseTrigger asChild><Button emphasis="outline">{c.text.cancel}</Button></Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild><Button variant="outline">{c.text.cancel}</Button></Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild><Button>{c.text.save}</Button></Dialog.CloseTrigger>
         </Dialog.Footer>
       </Dialog.Content>
@@ -35,7 +35,7 @@ const views: Record<c.OverlayName, () => Child> = {
         <Dialog.Title>{c.deleteDialog.title}</Dialog.Title>
         <Dialog.Description>{c.deleteDialog.description}</Dialog.Description>
         <Dialog.Footer>
-          <Dialog.CloseTrigger asChild><Button emphasis="outline">{c.text.cancel}</Button></Dialog.CloseTrigger>
+          <Dialog.CloseTrigger asChild><Button variant="outline">{c.text.cancel}</Button></Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild><Button tone="danger">{c.deleteDialog.action}</Button></Dialog.CloseTrigger>
         </Dialog.Footer>
       </Dialog.Content>
@@ -47,7 +47,7 @@ const views: Record<c.OverlayName, () => Child> = {
   "date-picker": () => <div style={{ width: "fit-content" }}><Dates label={c.dates.rangeLabel} range value={c.dates.range} /></div>,
   menu: () => (
     <Menu.Root positioning={{ placement: "bottom-start" }}>
-      <Menu.Trigger asChild><Button emphasis="outline">{c.menu.trigger}</Button></Menu.Trigger>
+      <Menu.Trigger asChild><Button variant="outline">{c.menu.trigger}</Button></Menu.Trigger>
       <Menu.Content>
         <Menu.Item value="view">{c.menu.view}</Menu.Item>
         <Menu.Item value="copy">{c.menu.copy}</Menu.Item>
@@ -59,7 +59,7 @@ const views: Record<c.OverlayName, () => Child> = {
   ),
   popover: () => (
     <Popover.Root positioning={{ placement: "bottom-start" }}>
-      <Popover.Trigger asChild><Button emphasis="outline">{c.popover.trigger}</Button></Popover.Trigger>
+      <Popover.Trigger asChild><Button variant="outline">{c.popover.trigger}</Button></Popover.Trigger>
       <Popover.Content>
         <Popover.Title>{c.popover.title}</Popover.Title>
         <Popover.Description>{c.popover.description}</Popover.Description>
@@ -72,7 +72,7 @@ const views: Record<c.OverlayName, () => Child> = {
   tooltip: () => (
     <div class="open-center">
       <Tooltip.Root positioning={{ placement: "bottom" }}>
-        <Tooltip.Trigger asChild><Button emphasis="outline">{c.tooltip.trigger}</Button></Tooltip.Trigger>
+        <Tooltip.Trigger asChild><Button variant="outline">{c.tooltip.trigger}</Button></Tooltip.Trigger>
         <Tooltip.Content>{c.tooltip.body}</Tooltip.Content>
       </Tooltip.Root>
     </div>
@@ -80,7 +80,7 @@ const views: Record<c.OverlayName, () => Child> = {
   toast: () => (
     <>
       <Button
-        emphasis="outline"
+        variant="outline"
         onClick={() => {
           toaster.create({ title: c.toasts.plain.title, action: { label: c.toasts.plain.action, onClick: () => {} } });
           toaster.success(c.toasts.success);

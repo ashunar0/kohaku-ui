@@ -1,9 +1,11 @@
 // examples の 3 つのアプリ（current・react・hono）を、light・dark で撮影し、横に並べて見る index.html を作る。
 //   node scripts/shoot.mjs --out <保存先>                 3 つとも撮影する
 //   node scripts/shoot.mjs --out <保存先> current react   指定したアプリだけを撮影する
+//   node scripts/shoot.mjs --out <保存先> --before <前の保存先>/react
+//                                                         前に撮影した画像を、変更前として今の kohaku と Kerf の間に並べる
 // アプリはビルドしてから撮影する。撮影していないアプリは、前に撮影した画像をそのまま並べる。
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { extname, join, resolve, sep } from "node:path";
@@ -24,12 +26,18 @@ const THEMES = ["light", "dark"];
 const NOW = Date.parse("2026-11-10T09:00:00+09:00");
 
 const args = process.argv.slice(2);
-const outIndex = args.indexOf("--out");
-const out = outIndex >= 0 && args[outIndex + 1] ? resolve(args[outIndex + 1]) : undefined;
-const names = args.filter((_, index) => outIndex < 0 || (index !== outIndex && index !== outIndex + 1));
+/** --out のように、次の引数に値を書くもの。読んだ分は args から取り除く */
+const takePath = (option) => {
+  const index = args.indexOf(option);
+  const [, path] = index >= 0 ? args.splice(index, 2) : [];
+  return path && resolve(path);
+};
+const out = takePath("--out");
+const before = takePath("--before");
+const names = args;
 const unknown = names.filter((name) => !Object.hasOwn(APPS, name));
 if (!out || unknown.length > 0) {
-  console.error(`使い方: node scripts/shoot.mjs --out <保存先> [${Object.keys(APPS).join(" ")}]`);
+  console.error(`使い方: node scripts/shoot.mjs --out <保存先> [--before <変更前の画像のフォルダ>] [${Object.keys(APPS).join(" ")}]`);
   process.exit(1);
 }
 const targets = names.length > 0 ? names : Object.keys(APPS);
@@ -299,7 +307,11 @@ function compareReactAndHono() {
 
 /** 3 つを横に並べて見るページ。画像だけを参照するので、ファイルを直接開いて表示できる */
 function writeIndex() {
-  const apps = Object.entries(APPS).map(([app, { label }]) => {
+  // 変更前があれば、React 版と Hono 版の代わりに、変更前と変更後を並べる。Hono 版との違いは compareReactAndHono で調べる
+  const columns = existsSync(join(out, "before"))
+    ? { current: APPS.current.label, before: "変更前の Kerf", react: "変更後の Kerf" }
+    : Object.fromEntries(Object.entries(APPS).map(([app, { label }]) => [app, label]));
+  const apps = Object.entries(columns).map(([app, label]) => {
     const file = join(out, app, "shots.json");
     const shots = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).shots : [];
     return { app, label, shots: new Map(shots.map((shot) => [shot.name, shot])) };
@@ -350,8 +362,14 @@ ${sections.join("\n")}
 `,
   );
   // アプリによって撮影した種類が違うと、並べて比べられない
-  const taken = apps.filter(({ shots }) => shots.size > 0);
+  const taken = apps.filter(({ app, shots }) => app !== "before" && shots.size > 0);
   return taken.flatMap(({ app, shots }) => [...order.keys()].filter((name) => !shots.has(name)).map((name) => `${app} に ${name} の画像がありません`));
+}
+
+if (before) {
+  if (!existsSync(join(before, "shots.json"))) throw new Error(`${before} に shots.json がありません`);
+  rmSync(join(out, "before"), { recursive: true, force: true });
+  cpSync(before, join(out, "before"), { recursive: true });
 }
 
 const browser = await chromium.launch();

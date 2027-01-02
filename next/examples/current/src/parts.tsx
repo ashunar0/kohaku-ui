@@ -1,6 +1,6 @@
 import {
-  Actions, Affix, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, FileUpload, Group,
-  IconButton, Input, Link, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs,
+  Actions, Affix, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, Fieldset, FileUpload,
+  Group, IconButton, Input, Link, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs,
   Tag, Textarea, Timeline,
 } from "@kohaku/react";
 import type { ReactNode } from "react";
@@ -18,6 +18,9 @@ function Shot({ name, children }: { name: c.PartName; children: ReactNode }) {
 }
 
 const noop = () => {};
+
+/** Kerf の primary は、今の kohaku では accent */
+const toneOf = <T extends string>(tone: T) => (tone === "primary" ? "accent" : tone) as Exclude<T, "primary"> | "accent";
 
 export const ExpenseRows = ({ selected, target }: { selected?: string; target?: string }) => (
   <Table.Root>
@@ -46,15 +49,49 @@ export const ExpenseRows = ({ selected, target }: { selected?: string; target?: 
   </Table.Root>
 );
 
+const ProfileTabs = () => (
+  <Tabs.Root defaultValue="profile">
+    <Tabs.List>
+      {c.tabs.map((tab) => (
+        <Tabs.Trigger key={tab.value} value={tab.value} disabled={"disabled" in tab}>{tab.label}</Tabs.Trigger>
+      ))}
+    </Tabs.List>
+    {c.tabs.map((tab) => <Tabs.Content key={tab.value} value={tab.value}>{tab.body}</Tabs.Content>)}
+  </Tabs.Root>
+);
+
+const Address = ({ optional, disabled }: { optional?: boolean; disabled?: boolean }) => {
+  const { legend, postal, street, helper } = c.fieldsets.address;
+  return (
+    <Fieldset.Root disabled={disabled}>
+      <Fieldset.Legend data-optional={optional || undefined}>{legend}</Fieldset.Legend>
+      <Group>
+        <Field.Root>
+          <Field.Label>{postal.label}</Field.Label>
+          <Field.Input defaultValue={postal.value} />
+        </Field.Root>
+      </Group>
+      <Group>
+        <Field.Root>
+          <Field.Label>{street.label}</Field.Label>
+          <Field.Input defaultValue={street.value} />
+        </Field.Root>
+      </Group>
+      {disabled && <Fieldset.HelperText>{helper}</Fieldset.HelperText>}
+    </Fieldset.Root>
+  );
+};
+
 export function Parts() {
   const { text, fields } = c;
+  const { name } = c.fieldsets;
   return (
     <div className="parts">
       <Shot name="button">
         <div className="matrix">
-          {[undefined, ...c.tones].map((tone) => [
+          {[undefined, ...c.tones.map(toneOf)].map((tone) => [
             <span key={`${tone}-name`} className="muted">{tone ?? "標準"}</span>,
-            ...c.emphases.map((emphasis) => (
+            ...c.variants.map((emphasis) => (
               <Button key={`${tone}-${emphasis}`} tone={tone} emphasis={emphasis}>{emphasis}</Button>
             )),
           ])}
@@ -70,15 +107,15 @@ export function Parts() {
       </Shot>
       <Shot name="button-state">
         <div className="row">
-          {c.emphases.map((emphasis) => <Button key={emphasis} emphasis={emphasis} disabled>{text.disabled}</Button>)}
+          {c.variants.map((emphasis) => <Button key={emphasis} emphasis={emphasis} disabled>{text.disabled}</Button>)}
           <Button tone="danger" disabled>{text.disabled}</Button>
         </div>
         <div className="row">
-          {c.emphases.map((emphasis) => <Button key={emphasis} emphasis={emphasis} loading>{text.loading}</Button>)}
+          {c.variants.map((emphasis) => <Button key={emphasis} emphasis={emphasis} loading>{text.loading}</Button>)}
           <Button tone="danger" loading>{text.loading}</Button>
         </div>
         <div className="row">
-          {c.emphases.map((emphasis) => (
+          {c.variants.map((emphasis) => (
             <Button key={emphasis} emphasis={emphasis} asChild><a href="#link">{text.asLink}</a></Button>
           ))}
         </div>
@@ -114,7 +151,7 @@ export function Parts() {
       </Shot>
       <Shot name="badge">
         <div className="row">
-          {c.badges.map(([tone, label]) => <Badge key={tone} tone={tone}>{label}</Badge>)}
+          {c.badges.map(([tone, label]) => <Badge key={tone} tone={toneOf(tone)}>{label}</Badge>)}
         </div>
         <div className="row">
           <Badge>標準</Badge>
@@ -181,6 +218,33 @@ export function Parts() {
             <Field.Input defaultValue={fields.email.readOnlyValue} />
             <Field.HelperText>{fields.email.helper}</Field.HelperText>
           </Field.Root>
+        </div>
+      </Shot>
+      <Shot name="fieldset">
+        <div className="fields">
+          <Fieldset.Root>
+            <Fieldset.Legend data-required>{name.legend}</Fieldset.Legend>
+            <div className="two">
+              <Field.Root required><Field.Input aria-label={name.last.label} defaultValue={name.last.value} /></Field.Root>
+              <Field.Root required><Field.Input aria-label={name.first.label} defaultValue={name.first.value} /></Field.Root>
+            </div>
+            <Fieldset.HelperText>{name.helper}</Fieldset.HelperText>
+          </Fieldset.Root>
+          <Address optional />
+        </div>
+      </Shot>
+      <Shot name="fieldset-state">
+        <div className="fields">
+          <Fieldset.Root invalid>
+            <Fieldset.Legend data-required>{name.legend}</Fieldset.Legend>
+            <div className="two">
+              <Field.Root required><Field.Input aria-label={name.last.label} defaultValue={name.last.value} /></Field.Root>
+              <Field.Root required invalid><Field.Input aria-label={name.first.label} /></Field.Root>
+            </div>
+            <Fieldset.HelperText>{name.helper}</Fieldset.HelperText>
+            <Fieldset.ErrorText>{name.error}</Fieldset.ErrorText>
+          </Fieldset.Root>
+          <Address disabled />
         </div>
       </Shot>
       <Shot name="input">
@@ -320,10 +384,13 @@ export function Parts() {
       </Shot>
 
       <Shot name="alert">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} title={title}>{body}</Alert>)}
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={toneOf(tone)} title={title}>{body}</Alert>)}
       </Shot>
       <Shot name="alert-surface">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} emphasis="surface" title={title}>{body}</Alert>)}
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={toneOf(tone)} emphasis="surface" title={title}>{body}</Alert>)}
+      </Shot>
+      <Shot name="alert-default">
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={toneOf(tone)} title={title}>{body}</Alert>)}
       </Shot>
       <Shot name="alert-content">
         <Alert.Root tone="warning">
@@ -366,6 +433,7 @@ export function Parts() {
         ))}
       </Shot>
       <Shot name="table"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
+      <Shot name="table-default"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
       <Shot name="table-empty">
         <Table.Root>
           <Table.Header>
@@ -403,16 +471,8 @@ export function Parts() {
       <Shot name="steps">
         {c.steps.map((name, step) => <Steps key={name} steps={c.steps} step={step} />)}
       </Shot>
-      <Shot name="tabs">
-        <Tabs.Root defaultValue="profile">
-          <Tabs.List>
-            {c.tabs.map((tab) => (
-              <Tabs.Trigger key={tab.value} value={tab.value} disabled={"disabled" in tab}>{tab.label}</Tabs.Trigger>
-            ))}
-          </Tabs.List>
-          {c.tabs.map((tab) => <Tabs.Content key={tab.value} value={tab.value}>{tab.body}</Tabs.Content>)}
-        </Tabs.Root>
-      </Shot>
+      <Shot name="tabs"><ProfileTabs /></Shot>
+      <Shot name="tabs-default"><ProfileTabs /></Shot>
       <Shot name="breadcrumbs">
         {[c.crumbs, c.longCrumbs].map((names) => (
           <Breadcrumbs key={names.length} className="narrow">

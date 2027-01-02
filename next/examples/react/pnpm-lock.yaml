@@ -36,18 +36,18 @@ importers:
 
 packages:
 
-  '@design-css/core@0.1.2':
-    resolution: {integrity: sha512-FkWDxLDfzCu7pogqmhRBbRfeSZOHxK+qkPgc6ZIf0yPjaSzLi8Gmt2lcEQuOVLGcSvbZ+ALSr6TGNa+WsevUAA==}
+  '@design-css/core@0.2.0':
+    resolution: {integrity: sha512-aN+4q686KtylDaCpTdW58ptnUUkYNyaNoZMVlTiNRPP/dli0QVsMLdASVXwbPlpWnPpRhD1AdvtFeMz4j+RVOQ==}
 
-  '@design-css/react@0.1.2':
-    resolution: {integrity: sha512-N3tRgCxZk+e3NWek3jeGLnfuRY4Avw839MZqHBUEZgEG3x/+ethNCM8qKSrqFVPO5A4ChCqC2VNWbe6DHP14TA==}
+  '@design-css/react@0.2.0':
+    resolution: {integrity: sha512-pVcxetgtTLvl5LAvr5L4yKdmVmO+RN6Y82mwNBDPURuV549FDeD0H/ud2G09r+02NGKJRFo4Fwmm6QcdDrbEaQ==}
     peerDependencies:
-      '@design-css/styles': 0.1.2
+      '@design-css/styles': 0.2.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@design-css/styles@0.1.2':
-    resolution: {integrity: sha512-MpYaV1pXy2FVVqUs5Ms2Ftu/DmqJVlGwnbJIx2yLHQeyvBpE6qecuRUN7l+7L3e0TNKbKvyLQc7zLyS+IwxsEQ==}
+  '@design-css/styles@0.2.0':
+    resolution: {integrity: sha512-zyqtf2IH2C0YkErwuejS7rErfpDiUdJXIvqiBGSQIYimN6d/94G3jq1udTmU1QzstLFJS4Crj4Ect84DG4juQA==}
 
   '@floating-ui/core@1.8.1':
     resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
@@ -62,7 +62,7 @@ packages:
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
   '@kerf-ui/react@file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz':
-    resolution: {integrity: sha512-DQ/rI2YR0hSKH6rVbZ70Zls71YH/NQ3JFU1HoQlr1vkmwBoPlX3YncdUhztjdG+1WQOQyQRI/x7rZO5ab40jYA==, tarball: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz}
+    resolution: {integrity: sha512-umgyPIqfdKhclxOLbQyIBG+pBm9lgdTSkhGEYPcTtQM3MrdZlWkeg/jM9MceS3xinEEzAFzWox/aVC1tnMGX1A==, tarball: file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       react: ^19.0.0
@@ -383,11 +383,17 @@ packages:
   '@zag-js/select@1.49.2':
     resolution: {integrity: sha512-Ue0sP1nOF6iJm3CGWpP4bXM0QopgmaqmqtnhwKeypSzSPJE4ejrrtf4e/4S35FvZD5Kg5lINMsHMTu+jFT2hFQ==}
 
+  '@zag-js/splitter@1.49.2':
+    resolution: {integrity: sha512-ZGcv117ZSrd6o1n1Ac5ER2QKYMfGBS19ce6yRim7fnIDZ0ZDvz/6qLjRNdERq5Ret5E6ImMjjlZvYB+UZgTkaw==}
+
   '@zag-js/store@1.49.2':
     resolution: {integrity: sha512-7dO1Xd09kgX+OXUSxIZgpVGOGDVwe3Lx+4I49rwd4CLvZbGqe4DINE4fDEMkIS0Uk+taoxue3N1y0PkJWD0Vww==}
 
   '@zag-js/toast@1.49.2':
     resolution: {integrity: sha512-T0ecvfeiSN+iYhoZYzlwZtWNe2kQ1ieYJAdxxlos0muIALO2CqEv9xZsfsFMC9M5fVWBPVhQ/YPJCpDc+HJXQA==}
+
+  '@zag-js/tree-view@1.49.2':
+    resolution: {integrity: sha512-2VVnKk2moSXOX6Mtd8b4o+DNOPPDEtfCxBeX2p7h3IRAHRCF3xPDaFOZTEihwijtaIlmKnAWTHufNKXdll7S0A==}
 
   '@zag-js/types@1.49.2':
     resolution: {integrity: sha512-GaoYo1DjxHpf5VFM0Suh3t1g+ZQ7a8lV94lm+syg4KLyDMPD4npPYTIRV6EIeLJKG4lVOniY44f+th5NDu8EYQ==}
@@ -590,15 +596,15 @@ packages:
 
 snapshots:
 
-  '@design-css/core@0.1.2':
+  '@design-css/core@0.2.0':
     dependencies:
       '@zag-js/store': 1.49.2
       '@zag-js/toast': 1.49.2
 
-  '@design-css/react@0.1.2(@design-css/styles@0.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@design-css/react@0.2.0(@design-css/styles@0.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@design-css/core': 0.1.2
-      '@design-css/styles': 0.1.2
+      '@design-css/core': 0.2.0
+      '@design-css/styles': 0.2.0
       '@internationalized/date': 3.12.4
       '@zag-js/collection': 1.49.2
       '@zag-js/combobox': 1.49.2
@@ -607,12 +613,14 @@ snapshots:
       '@zag-js/menu': 1.49.2
       '@zag-js/react': 1.49.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@zag-js/select': 1.49.2
+      '@zag-js/splitter': 1.49.2
       '@zag-js/toast': 1.49.2
+      '@zag-js/tree-view': 1.49.2
       '@zag-js/types': 1.49.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@design-css/styles@0.1.2': {}
+  '@design-css/styles@0.2.0': {}
 
   '@floating-ui/core@1.8.1':
     dependencies:
@@ -631,8 +639,8 @@ snapshots:
 
   '@kerf-ui/react@file:../../packages/.tarballs/kerf-ui-react-0.0.0.tgz(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@design-css/react': 0.1.2(@design-css/styles@0.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@design-css/styles': 0.1.2
+      '@design-css/react': 0.2.0(@design-css/styles@0.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@design-css/styles': 0.2.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -871,6 +879,14 @@ snapshots:
       '@zag-js/types': 1.49.2
       '@zag-js/utils': 1.49.2
 
+  '@zag-js/splitter@1.49.2':
+    dependencies:
+      '@zag-js/anatomy': 1.49.2
+      '@zag-js/core': 1.49.2
+      '@zag-js/dom-query': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
+
   '@zag-js/store@1.49.2':
     dependencies:
       proxy-compare: 3.0.1
@@ -880,6 +896,15 @@ snapshots:
       '@zag-js/anatomy': 1.49.2
       '@zag-js/core': 1.49.2
       '@zag-js/dismissable': 1.49.2
+      '@zag-js/dom-query': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
+
+  '@zag-js/tree-view@1.49.2':
+    dependencies:
+      '@zag-js/anatomy': 1.49.2
+      '@zag-js/collection': 1.49.2
+      '@zag-js/core': 1.49.2
       '@zag-js/dom-query': 1.49.2
       '@zag-js/types': 1.49.2
       '@zag-js/utils': 1.49.2

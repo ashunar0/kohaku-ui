@@ -9,7 +9,7 @@ export function Form() {
     <Shell name="form" crumbs={[app.home, list.title, form.title]}>
       <header class="page-head"><h1>{form.title}</h1></header>
       <form class="form" novalidate onSubmit={(event) => event.preventDefault()}>
-        <Alert tone="danger" title={form.errorTitle}>
+        <Alert tone="danger" variant="outline" title={form.errorTitle}>
           <Alert.List>
             {form.errors.map(({ id, text }) => <li key={id}><Link href={`#${id}`}>{text}</Link></li>)}
           </Alert.List>
@@ -37,7 +37,7 @@ export function Form() {
         <Approver label={form.approver.label} optional />
         <Actions align="start">
           <Button type="submit">{form.submit}</Button>
-          <Button emphasis="outline">{form.draft}</Button>
+          <Button variant="outline">{form.draft}</Button>
         </Actions>
       </form>
     </Shell>

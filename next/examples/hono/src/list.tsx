@@ -15,8 +15,8 @@ export function List() {
       <header class="page-head">
         <h1>{list.title}</h1>
         <Actions>
-          <Button emphasis="outline"><Glyph name="download" />{list.actions.csv}</Button>
-          <Button emphasis="outline">{list.actions.import}</Button>
+          <Button variant="outline"><Glyph name="download" />{list.actions.csv}</Button>
+          <Button variant="outline">{list.actions.import}</Button>
           <Button>{list.actions.create}</Button>
         </Actions>
       </header>
@@ -42,11 +42,11 @@ export function List() {
             <span>{list.selectedCount(selected.value.length)}</span>
             <Actions align="start">
               <Button size="sm">{list.approve}</Button>
-              <Button size="sm" emphasis="outline" onClick={() => (selected.value = [])}>{list.clear}</Button>
+              <Button size="sm" variant="outline" onClick={() => (selected.value = [])}>{list.clear}</Button>
             </Actions>
           </div>
         )}
-        <Table.Root>
+        <Table.Root variant="outline">
           <Table.Header>
             <Table.Row>
               <Table.Head fit>

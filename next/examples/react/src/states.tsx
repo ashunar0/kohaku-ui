@@ -19,7 +19,7 @@ export function States() {
   return (
     <div className="parts">
       <State name="focus-button"><div className="row"><Button>{text.save}</Button></div></State>
-      <State name="focus-button-outline"><div className="row"><Button emphasis="outline">{text.save}</Button></div></State>
+      <State name="focus-button-outline"><div className="row"><Button variant="outline">{text.save}</Button></div></State>
       <State name="focus-link"><p className="plain">{text.linkBefore}<Link href="#link">{text.link}</Link>{text.linkAfter}</p></State>
       <State name="focus-input"><Input aria-label={fields.company.label} defaultValue={fields.company.value} /></State>
       <State name="focus-input-invalid">
@@ -32,7 +32,7 @@ export function States() {
       </State>
       <State name="focus-switch"><Switch defaultChecked>{c.switches.on}</Switch></State>
       <State name="focus-tabs">
-        <Tabs.Root defaultValue="profile">
+        <Tabs.Root variant="plain" defaultValue="profile">
           <Tabs.List>
             {c.tabs.map((tab) => <Tabs.Trigger key={tab.value} value={tab.value}>{tab.label}</Tabs.Trigger>)}
             <Tabs.Indicator />
@@ -41,10 +41,10 @@ export function States() {
       </State>
       <State name="hover-button"><div className="row"><Button data-target="">{text.save}</Button></div></State>
       <State name="hover-button-outline">
-        <div className="row"><Button emphasis="outline" data-target="">{text.save}</Button></div>
+        <div className="row"><Button variant="outline" data-target="">{text.save}</Button></div>
       </State>
       <State name="hover-button-ghost">
-        <div className="row"><Button emphasis="ghost" data-target="">{text.save}</Button></div>
+        <div className="row"><Button variant="ghost" data-target="">{text.save}</Button></div>
       </State>
       <State name="hover-button-danger">
         <div className="row"><Button tone="danger" data-target="">{text.save}</Button></div>
@@ -53,8 +53,8 @@ export function States() {
         <p className="plain">{text.linkBefore}<Link href="#link" data-target="">{text.link}</Link>{text.linkAfter}</p>
       </State>
       <State name="hover-checkbox"><div className="row"><Checkbox data-target="">{c.checks.off}</Checkbox></div></State>
-      <State name="hover-table-row"><ExpenseRows selected={c.expenses[3]!.id} target={c.expenses[4]!.id} /></State>
-      <State name="hover-table-row-selected"><ExpenseRows selected={c.expenses[3]!.id} target={c.expenses[3]!.id} /></State>
+      <State name="hover-table-row"><ExpenseRows variant="outline" selected={c.expenses[3]!.id} target={c.expenses[4]!.id} /></State>
+      <State name="hover-table-row-selected"><ExpenseRows variant="outline" selected={c.expenses[3]!.id} target={c.expenses[3]!.id} /></State>
       <State name="hover-sidebar"><Channels target={c.channels.items[2]!.label} /></State>
     </div>
   );

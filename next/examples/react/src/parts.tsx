@@ -1,6 +1,6 @@
 import {
-  Actions, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, FileUpload, IconButton, Input,
-  Link, NumberInput, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs, Tag,
+  Actions, Alert, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, DescriptionList, Field, Fieldset, FileUpload, IconButton,
+  Input, Link, NumberInput, Pagination, PasswordInput, Progress, RadioGroup, Sidebar, Spinner, Steps, Switch, Table, Tabs, Tag,
   Textarea, Timeline,
 } from "@kerf-ui/react";
 import type { ReactNode } from "react";
@@ -17,8 +17,8 @@ function Shot({ name, children }: { name: c.PartName; children: ReactNode }) {
   );
 }
 
-export const ExpenseRows = ({ selected, target }: { selected?: string; target?: string }) => (
-  <Table.Root>
+export const ExpenseRows = ({ variant, selected, target }: { variant?: "outline"; selected?: string; target?: string }) => (
+  <Table.Root variant={variant}>
     <Table.Header>
       <Table.Row>
         <Table.Head fit><Checkbox aria-label={c.list.selectAll} indeterminate /></Table.Head>
@@ -44,16 +44,48 @@ export const ExpenseRows = ({ selected, target }: { selected?: string; target?: 
   </Table.Root>
 );
 
+/** 種類を省略すると、design-css の標準の見た目になる */
+const ProfileTabs = ({ variant }: { variant?: "plain" }) => (
+  <Tabs.Root variant={variant} defaultValue="profile">
+    <Tabs.List>
+      {c.tabs.map((tab) => (
+        <Tabs.Trigger key={tab.value} value={tab.value} disabled={"disabled" in tab}>{tab.label}</Tabs.Trigger>
+      ))}
+      <Tabs.Indicator />
+    </Tabs.List>
+    {c.tabs.map((tab) => <Tabs.Content key={tab.value} value={tab.value}>{tab.body}</Tabs.Content>)}
+  </Tabs.Root>
+);
+
+const Address = ({ optional, disabled }: { optional?: boolean; disabled?: boolean }) => {
+  const { legend, postal, street, helper } = c.fieldsets.address;
+  return (
+    <Fieldset.Root disabled={disabled}>
+      <Fieldset.Legend optional={optional}>{legend}</Fieldset.Legend>
+      <Field.Root>
+        <Field.Label>{postal.label}</Field.Label>
+        <Field.Input defaultValue={postal.value} />
+      </Field.Root>
+      <Field.Root>
+        <Field.Label>{street.label}</Field.Label>
+        <Field.Input defaultValue={street.value} />
+      </Field.Root>
+      {disabled && <Fieldset.HelperText>{helper}</Fieldset.HelperText>}
+    </Fieldset.Root>
+  );
+};
+
 export function Parts() {
   const { text, fields } = c;
+  const { name } = c.fieldsets;
   return (
     <div className="parts">
       <Shot name="button">
         <div className="matrix">
           {[undefined, ...c.tones].map((tone) => [
             <span key={`${tone}-name`} className="muted">{tone ?? "標準"}</span>,
-            ...c.emphases.map((emphasis) => (
-              <Button key={`${tone}-${emphasis}`} tone={tone} emphasis={emphasis}>{emphasis}</Button>
+            ...c.variants.map((variant) => (
+              <Button key={`${tone}-${variant}`} tone={tone} variant={variant}>{variant}</Button>
             )),
           ])}
         </div>
@@ -63,21 +95,21 @@ export function Parts() {
           {c.buttonSizes.map((size) => <Button key={size} size={size}><Glyph name="plus" />{text.add}</Button>)}
         </div>
         <div className="row">
-          {c.buttonSizes.map((size) => <Button key={size} size={size} emphasis="outline">{text.save}</Button>)}
+          {c.buttonSizes.map((size) => <Button key={size} size={size} variant="outline">{text.save}</Button>)}
         </div>
       </Shot>
       <Shot name="button-state">
         <div className="row">
-          {c.emphases.map((emphasis) => <Button key={emphasis} emphasis={emphasis} disabled>{text.disabled}</Button>)}
+          {c.variants.map((variant) => <Button key={variant} variant={variant} disabled>{text.disabled}</Button>)}
           <Button tone="danger" disabled>{text.disabled}</Button>
         </div>
         <div className="row">
-          {c.emphases.map((emphasis) => <Button key={emphasis} emphasis={emphasis} loading>{text.loading}</Button>)}
+          {c.variants.map((variant) => <Button key={variant} variant={variant} loading>{text.loading}</Button>)}
           <Button tone="danger" loading>{text.loading}</Button>
         </div>
         <div className="row">
-          {c.emphases.map((emphasis) => (
-            <Button key={emphasis} emphasis={emphasis} asChild><a href="#link">{text.asLink}</a></Button>
+          {c.variants.map((variant) => (
+            <Button key={variant} variant={variant} asChild><a href="#link">{text.asLink}</a></Button>
           ))}
         </div>
       </Shot>
@@ -85,17 +117,17 @@ export function Parts() {
         <div className="row">
           {c.buttonSizes.map((size) => <IconButton key={size} size={size} label={text.search}><Glyph name="search" /></IconButton>)}
           {c.buttonSizes.map((size) => (
-            <IconButton key={size} size={size} emphasis="outline" label={text.search}><Glyph name="search" /></IconButton>
+            <IconButton key={size} size={size} variant="outline" label={text.search}><Glyph name="search" /></IconButton>
           ))}
         </div>
         <div className="row">
-          <IconButton emphasis="solid" label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton variant="solid" label={text.search}><Glyph name="search" /></IconButton>
           <IconButton tone="danger" label={text.search}><Glyph name="search" /></IconButton>
           <IconButton disabled label={text.search}><Glyph name="search" /></IconButton>
-          <IconButton emphasis="outline" disabled label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton variant="outline" disabled label={text.search}><Glyph name="search" /></IconButton>
           <IconButton loading label={text.search}><Glyph name="search" /></IconButton>
-          <IconButton emphasis="outline" loading label={text.search}><Glyph name="search" /></IconButton>
-          <IconButton emphasis="solid" loading label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton variant="outline" loading label={text.search}><Glyph name="search" /></IconButton>
+          <IconButton variant="solid" loading label={text.search}><Glyph name="search" /></IconButton>
         </div>
       </Shot>
       <Shot name="link">
@@ -105,7 +137,7 @@ export function Parts() {
       <Shot name="actions">
         {([undefined, "start", "between"] as const).map((align) => (
           <Actions key={align ?? "end"} align={align}>
-            <Button emphasis="outline">{text.cancel}</Button>
+            <Button variant="outline">{text.cancel}</Button>
             <Button>{text.save}</Button>
           </Actions>
         ))}
@@ -116,8 +148,8 @@ export function Parts() {
         </div>
         <div className="row">
           <Badge>標準</Badge>
-          <Badge emphasis="outline">outline</Badge>
-          <Badge tone="accent" emphasis="solid">solid</Badge>
+          <Badge variant="outline">outline</Badge>
+          <Badge tone="primary" variant="solid">solid</Badge>
         </div>
       </Shot>
       <Shot name="tag">
@@ -183,6 +215,33 @@ export function Parts() {
             <Field.Input defaultValue={fields.email.readOnlyValue} />
             <Field.HelperText>{fields.email.helper}</Field.HelperText>
           </Field.Root>
+        </div>
+      </Shot>
+      <Shot name="fieldset">
+        <div className="fields">
+          <Fieldset.Root required>
+            <Fieldset.Legend>{name.legend}<Fieldset.RequiredIndicator /></Fieldset.Legend>
+            <div className="two">
+              <Field.Root required><Field.Input aria-label={name.last.label} defaultValue={name.last.value} /></Field.Root>
+              <Field.Root required><Field.Input aria-label={name.first.label} defaultValue={name.first.value} /></Field.Root>
+            </div>
+            <Fieldset.HelperText>{name.helper}</Fieldset.HelperText>
+          </Fieldset.Root>
+          <Address optional />
+        </div>
+      </Shot>
+      <Shot name="fieldset-state">
+        <div className="fields">
+          <Fieldset.Root required invalid>
+            <Fieldset.Legend>{name.legend}<Fieldset.RequiredIndicator /></Fieldset.Legend>
+            <div className="two">
+              <Field.Root required><Field.Input aria-label={name.last.label} defaultValue={name.last.value} /></Field.Root>
+              <Field.Root required invalid><Field.Input aria-label={name.first.label} /></Field.Root>
+            </div>
+            <Fieldset.HelperText>{name.helper}</Fieldset.HelperText>
+            <Fieldset.ErrorText>{name.error}</Fieldset.ErrorText>
+          </Fieldset.Root>
+          <Address disabled />
         </div>
       </Shot>
       <Shot name="input">
@@ -320,22 +379,25 @@ export function Parts() {
       </Shot>
 
       <Shot name="alert">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} title={title}>{body}</Alert>)}
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} variant="outline" title={title}>{body}</Alert>)}
       </Shot>
       <Shot name="alert-surface">
-        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} emphasis="surface" title={title}>{body}</Alert>)}
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} variant="surface" title={title}>{body}</Alert>)}
+      </Shot>
+      <Shot name="alert-default">
+        {c.alerts.map(([tone, title, body]) => <Alert key={tone} tone={tone} title={title}>{body}</Alert>)}
       </Shot>
       <Shot name="alert-content">
-        <Alert.Root tone="warning">
+        <Alert.Root tone="warning" variant="outline">
           <Alert.Icon />
           <Alert.Title>{c.alertActions.title}</Alert.Title>
           <Alert.Description>{c.alertActions.body}</Alert.Description>
           <Alert.Actions>
-            <Button size="sm" emphasis="outline">{c.alertActions.later}</Button>
+            <Button size="sm" variant="outline">{c.alertActions.later}</Button>
             <Button size="sm">{c.alertActions.now}</Button>
           </Alert.Actions>
         </Alert.Root>
-        <Alert.Root tone="danger">
+        <Alert.Root tone="danger" variant="outline">
           <Alert.Icon />
           <Alert.Title>{c.alertErrors.title}</Alert.Title>
           <Alert.Description>
@@ -359,15 +421,16 @@ export function Parts() {
             </Card.Header>
             <Card.Body>{c.card.body}</Card.Body>
             <Card.Footer>
-              <Button emphasis="outline">{c.card.cancel}</Button>
+              <Button variant="outline">{c.card.cancel}</Button>
               <Button>{c.card.action}</Button>
             </Card.Footer>
           </Card.Root>
         ))}
       </Shot>
-      <Shot name="table"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
+      <Shot name="table"><ExpenseRows variant="outline" selected={c.expenses[3]!.id} /></Shot>
+      <Shot name="table-default"><ExpenseRows selected={c.expenses[3]!.id} /></Shot>
       <Shot name="table-empty">
-        <Table.Root>
+        <Table.Root variant="outline">
           <Table.Header>
             <Table.Row>
               <Table.Head>{c.list.columns.category}</Table.Head>
@@ -403,17 +466,8 @@ export function Parts() {
       <Shot name="steps">
         {c.steps.map((name, step) => <Steps key={name} steps={c.steps} step={step} />)}
       </Shot>
-      <Shot name="tabs">
-        <Tabs.Root defaultValue="profile">
-          <Tabs.List>
-            {c.tabs.map((tab) => (
-              <Tabs.Trigger key={tab.value} value={tab.value} disabled={"disabled" in tab}>{tab.label}</Tabs.Trigger>
-            ))}
-            <Tabs.Indicator />
-          </Tabs.List>
-          {c.tabs.map((tab) => <Tabs.Content key={tab.value} value={tab.value}>{tab.body}</Tabs.Content>)}
-        </Tabs.Root>
-      </Shot>
+      <Shot name="tabs"><ProfileTabs variant="plain" /></Shot>
+      <Shot name="tabs-default"><ProfileTabs /></Shot>
       <Shot name="breadcrumbs">
         {[c.crumbs, c.longCrumbs].map((names) => (
           <Breadcrumbs key={names.length} className="narrow">

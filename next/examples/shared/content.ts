@@ -16,6 +16,8 @@ export const parts = {
   spinner: "Spinner",
   field: "Field",
   "field-state": "Field（エラー・読み取り専用・無効）",
+  fieldset: "Fieldset",
+  "fieldset-state": "Fieldset（エラー・無効）",
   input: "Input",
   "input-icon": "Input（アイコン）",
   "number-input": "金額の入力欄",
@@ -32,15 +34,18 @@ export const parts = {
   "file-upload-selected": "FileUpload（選択後）",
   alert: "Alert",
   "alert-surface": "Alert（surface）",
+  "alert-default": "Alert（種類を省略）",
   "alert-content": "Alert（ボタン・箇条書き）",
   progress: "Progress",
   card: "Card",
   table: "Table",
+  "table-default": "Table（種類を省略）",
   "table-empty": "Table（該当なし）",
   "description-list": "DescriptionList",
   timeline: "Timeline",
   steps: "Steps",
   tabs: "Tabs",
+  "tabs-default": "Tabs（種類を省略）",
   breadcrumbs: "Breadcrumbs",
   pagination: "Pagination",
   sidebar: "Sidebar",
@@ -94,15 +99,16 @@ export type ScreenName = keyof typeof screens;
 
 /* ---- 部品の一覧 ---------------------------------------------------------- */
 
-export const tones = ["neutral", "accent", "success", "danger", "warning", "info"] as const;
-export const emphases = ["solid", "outline", "ghost"] as const;
+/** primary は、今の kohaku では accent */
+export const tones = ["neutral", "primary", "success", "danger", "warning", "info"] as const;
+export const variants = ["solid", "outline", "ghost"] as const;
 export const buttonSizes = ["xs", "sm", "md", "lg"] as const;
 export const inputSizes = ["sm", "md", "lg"] as const;
 export const iconSizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
 export const badges = [
   ["neutral", "下書き"],
-  ["accent", "新着"],
+  ["primary", "新着"],
   ["success", "承認済み"],
   ["danger", "差し戻し"],
   ["warning", "承認待ち"],
@@ -151,6 +157,22 @@ export const fields = {
   amount: { label: "金額", value: "12800", unit: "円", error: "金額を入力してください。" },
   password: { label: "パスワード", value: "abcd1234", error: "8 文字以上で入力してください。" },
   placeholder: "例: 株式会社サンプル",
+} as const;
+
+export const fieldsets = {
+  name: {
+    legend: "氏名",
+    last: { label: "姓", value: "山田" },
+    first: { label: "名", value: "太郎" },
+    helper: "本人確認書類と同じ表記で入力してください。",
+    error: "名を入力してください。",
+  },
+  address: {
+    legend: "請求先",
+    postal: { label: "郵便番号", value: "530-0001" },
+    street: { label: "住所", value: "大阪府大阪市北区梅田 1-1" },
+    helper: "会社の所在地と同じ場合は変更できません。",
+  },
 } as const;
 
 export const plans = [
@@ -204,7 +226,7 @@ export const switches = { off: "オフ", on: "オン" } as const;
 export const files = { label: "領収書", accept: "image/*,application/pdf" } as const;
 
 export const alerts = [
-  ["accent", "集計画面を公開しました", "部署ごとの支出を月別に比較できます。"],
+  ["primary", "集計画面を公開しました", "部署ごとの支出を月別に比較できます。"],
   ["info", "メンテナンスのお知らせ", "11 月 12 日 2:00〜4:00 は一部の機能を利用できません。"],
   ["success", "取り込みが完了しました", "24 件の明細を登録しました。"],
   ["warning", "保存容量が残りわずかです", "不要なファイルを削除してください。"],
