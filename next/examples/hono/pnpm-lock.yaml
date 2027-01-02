@@ -49,7 +49,7 @@ packages:
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
   '@kerf-ui/hono@file:../../packages/.tarballs/kerf-ui-hono-0.0.0.tgz':
-    resolution: {integrity: sha512-0eookEi7qi2ZinfqSuDrfG9WfsA4yMMdt+SJmLgSfr2BCYxtkH5Q0vZSnExq/WIYnK36aNpf24ODBF20N4nCNA==, tarball: file:../../packages/.tarballs/kerf-ui-hono-0.0.0.tgz}
+    resolution: {integrity: sha512-dT32YXUXK1oQD+He2ZS/ZUfqiVlbnHFKPgad1nBM6x/m6VCAkY+awhYjs9ijJkIVbSqTDp5kql7pSaCKUYLL1A==, tarball: file:../../packages/.tarballs/kerf-ui-hono-0.0.0.tgz}
     version: 0.0.0
     peerDependencies:
       hono: ^5.0.6
